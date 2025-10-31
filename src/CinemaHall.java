@@ -33,7 +33,7 @@ public class CinemaHall implements TheaterRoom {
                 int rowIndex = i + 1; // Row index starts from 1
 
                 int seatNumber = j + 1; // Seat numbers start from 1
-                Seat seat = new Seat(rowLabel, i, seatNumber, theaterRoomNumber);
+                Seat seat = new Seat(rowLabel, rowIndex, seatNumber, theaterRoomNumber);
                 row.add(seat);
             }
         }
