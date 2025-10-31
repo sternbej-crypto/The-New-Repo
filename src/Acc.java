@@ -1,4 +1,4 @@
-public class Account {
+public class Acc {
     private String username;
     private String password;
     private Reservation[] reservations;
