@@ -1,5 +1,5 @@
 public class Reservation {
-    private String seat;
+    private String seat; //todo: change later
     private String time;
 
     public Reservation(String seat, String time) {
