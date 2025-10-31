@@ -1,4 +1,6 @@
 public interface MovieMethods {
+    // TODO: Add comments for each method. Include information about parameters(if needed),
+    // expected behavior, and return values.
     String getUserAccount();
     void setUserAccount(String userAccount);
     String getPassword();
