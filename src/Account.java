@@ -1,9 +1,9 @@
 public class Account {
     private String username;
     private String password;
-    private Reservation[] reservations;
+    private Seat[] reservations;
 
-    public Account(String username, String password, Reservation[] reservations) {
+    public Account(String username, String password, Seat[] reservations) {
         this.username = username;
         this.password = password;
         this.reservations = reservations;
