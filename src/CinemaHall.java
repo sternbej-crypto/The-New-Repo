@@ -103,7 +103,7 @@ public class CinemaHall implements TheaterRoom {
              Seat targetSeat = getSeat(row, seat); 
              return targetSeat.toString();
         } catch (Exception e) {
-            return "Seat not found.";
+            return "Seat Not Found.";
         }
 
     }
