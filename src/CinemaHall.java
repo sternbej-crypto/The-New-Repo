@@ -1,5 +1,10 @@
-import java.lang.reflect.Array;
+
 import java.util.ArrayList;
+
+/**
+ * CinemaHall class implementing TheaterRoom interface
+ * Manages seating arrangement, booking, and cancellation of seats in a cinema hall
+ */
 
 public class CinemaHall implements TheaterRoom {
 
@@ -73,16 +78,27 @@ public class CinemaHall implements TheaterRoom {
      * Getter method to get details of a specific seat
      * @param row String representing the row of the seat
      * @param seat integer representing the seat number
-     * @return String representing the seat details
+     * @return Returns requested Seat object
      */
 
-    public String getSeat(String row, int seat) {
+    public Seat getSeat(String row, int seat) {
         row = row.toUpperCase(); // Converts the row label to uppercase to maintain consistency
         int rowIndex = getRowIndex(row);
         // Calls the get rowIndex method to convert the row label to its corresponding index
-        System.out.println("Row Index: " + rowIndex); // Debugging line to check the row index value
         Seat targetSeat = seatsArray.get(rowIndex).get(seat - 1);
         // Accesses the seat from the 2D ArrayList using the rowIndex and seat number (adjusted for 0-based index)
+        return targetSeat;
+    }
+
+    /**
+     * Getter method to get details of a specific seat as a String
+     * @param row String representing the row of the seat
+     * @param seat integer representing the seat number
+     * @return Returns requested Seat details as a String
+     */
+
+    public String getSeatString(String row, int seat) {
+        Seat targetSeat = getSeat(row, seat);
         return targetSeat.toString();
     }
 
@@ -101,41 +117,120 @@ public class CinemaHall implements TheaterRoom {
         char rowLetter = row.charAt(i);
         // shift previous value by 26 and add current character value
         index = index * 26 + (rowLetter - 'A' + 1);
-    }
+        }
     return index - 1; // convert to zero-based index
-}
-
-
-    public void displaySeatingChart() {
-        // Implementation here
-    }
-
-    public void viewAvailableSeats() {
-        // Implementation here
     }
     
-    public boolean bookSeats(String row, int seat) {
-        // Implementation here
-        return false;
+    /**
+     * Method to display the seating chart of the cinema hall
+     * 'O' indicates available seats, 'X' indicates booked seats
+     */
+
+    public void displaySeatingChart() {
+
+        for (int i = 0; i < seatsArray.size(); i++) {
+            ArrayList<Seat> row = seatsArray.get(i);
+            for (int j = 0; j < row.size(); j++) {
+                Seat seat = row.get(j);
+                String availiability = "[O]";
+                if (!seat.isAvailable) {
+                    // If the seat is not available, mark it as booked
+                    availiability = "[X]";
+                }
+                System.out.print(String.format("%s%d: %s ", seat.row, seat.seatNumber, availiability));
+            }
+            System.out.println(); // New line after each row
+        }
+        
     }
+    
+/**
+ * Method to book selected seats. Returns true if booking is successful and false if not.
+ * @param row String representing the row of the seat
+ * @param seat integer representing the seat number
+ * @return Returns true if booking is successful, false otherwise
+ * 
+ * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+ * May need error handling in the future to account for some invalid inputs.
+ */
+    
+    public boolean bookSeats(String row, int seat) {
+        try {
+            // First try to get the seat to ensure it exists
+            Seat targetSeat = getSeat(row, seat);
+        } catch (Exception e) {
+            return false;
+        }
+
+        if (!getSeat(row, seat).isAvailable()) {
+            // If the seat is not available, return false
+            return false;
+        }
+        getSeat(row, seat).setAvailability(false); // Mark the seat as booked
+        return true;
+    }
+
+    /**
+     * Method to cancel a booking. Returns true if cancellation is successful and false if not.
+     * @param row String representing the row of the seat
+     * @param seat integer representing the seat number
+     * @return Returns true if cancellation is successful, false otherwise
+     * 
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * May need error handling in the future to account for some invalid inputs.
+     */
 
     public boolean cancelBooking(String row, int seat) {
-        // Implementation here
-        return false;
+        try {
+            // First try to get the seat to ensure it exists
+            Seat targetSeat = getSeat(row, seat);
+        } catch (Exception e) {
+            return false;
+        }
+
+        if (getSeat(row, seat).isAvailable()) {
+            // If the seat is not available, return false
+            return false;
+        }
+        getSeat(row, seat).setAvailability(true); // Mark the seat as booked
+        return true;
     }
+
+    /**
+     * Method to check if a specific seat is available. Returns true if available, false otherwise.
+     * @param row String representing the row of the seat
+     * @param seat integer representing the seat number
+     * @return Returns true if the seat is available, false otherwise
+     * 
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * May need error handling in the future to account for some invalid inputs.
+     */
 
     public boolean isSeatAvailable(String row, int seat) {
-        // Implementation here
-        return false;
+        // No error checking
+        return getSeat(row, seat).isAvailable();
     }
 
 
-
+    /**
+     * Main method for testing purposes
+     */
     public static void main(String[] args) {
         System.out.println("Cinema Hall is operational.");
         CinemaHall hall = new CinemaHall(12, 30, 20);
-        System.out.println(hall.getSeat("AC", 15));
-        
+        System.out.println(hall.getSeatString("AC", 15));
+        hall.displaySeatingChart();
+        boolean booking = hall.bookSeats("AD",10);
+        System.out.println(booking); // expected true
+        hall.displaySeatingChart();
+        boolean booking2 = hall.bookSeats("AD",10);
+        System.out.println(booking2); // expected false
+        boolean cancel = hall.cancelBooking("AD",10);
+        System.out.println(cancel); // expected true
+        hall.displaySeatingChart();
+        boolean cancel2 = hall.cancelBooking("AD",10);
+        System.out.println(cancel2); // expected false
+
     }
     
 }
