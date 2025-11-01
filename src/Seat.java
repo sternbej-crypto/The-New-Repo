@@ -14,9 +14,10 @@ public class Seat {
 
     /**
      * Seat constructor which initializes the row, seat number and theater room number
-     * @param row String representing the row of the seat
-     * @param rowIndex integer representing the index of the row
-     * @param seatNumber integer representing the seat number
+     *
+     * @param row               String representing the row of the seat
+     * @param rowIndex          integer representing the index of the row
+     * @param seatNumber        integer representing the seat number
      * @param theaterRoomNumber integer representing the theater room number
      */
 
@@ -33,13 +34,15 @@ public class Seat {
      */
     public Seat() {
         this.row = "Invalid";
+        this.rowIndex = 0;
         this.seatNumber = -1;
         this.theaterRoomNumber = -1;
-        this.isAvailable = true; 
+        this.isAvailable = true;
     }
 
     /**
      * Simple getter method which returns the row of the seat
+     *
      * @return String representing the row of the seat
      */
 
@@ -49,6 +52,7 @@ public class Seat {
 
     /**
      * Simple getter method which returns the seat number
+     *
      * @return integer representing the seat number
      */
 
@@ -58,6 +62,7 @@ public class Seat {
 
     /**
      * Simple getter method which returns the theater room number
+     *
      * @return integer representing the theater room number
      */
 
@@ -67,6 +72,7 @@ public class Seat {
 
     /**
      * Simple getter method which returns the index of the row
+     *
      * @return integer representing the index of the row
      */
 
@@ -76,6 +82,7 @@ public class Seat {
 
     /**
      * Simple getter method which returns if the seat is available or not
+     *
      * @return boolean representing if the seat is available or not
      */
 
@@ -85,6 +92,7 @@ public class Seat {
 
     /**
      * Simple setter method which sets the row of the seat
+     *
      * @param row String representing the row of the seat
      */
 
@@ -94,6 +102,7 @@ public class Seat {
 
     /**
      * Simple setter method which sets the seat number
+     *
      * @param seatNumber integer representing the seat number
      */
 
@@ -104,24 +113,27 @@ public class Seat {
 
     /**
      * Simple setter method which sets the theater room number
+     *
      * @param theaterRoomNumber integer representing the theater room number
      */
 
     public void setTheaterRoomNumber(int theaterRoomNumber) {
         this.theaterRoomNumber = theaterRoomNumber;
     }
-    
+
     /**
      * Simple setter method which sets the availability of the seat
+     *
      * @param isAvailable boolean representing if the seat is available or not
      */
-    
+
     public void setAvailability(boolean isAvailable) {
         this.isAvailable = isAvailable;
     }
 
     /**
      * Simple setter method which sets the index of the row
+     *
      * @param rowIndex integer representing the index of the row
      */
 
@@ -131,6 +143,7 @@ public class Seat {
 
     /**
      * Override toString method to provide a string representation of the seat
+     *
      * @return String representing the seat
      */
     @Override // Override toString method to provide a string representation of the seat
@@ -145,17 +158,18 @@ public class Seat {
         // Example output: "Seat A1 in Theater Room 1\nAvailable: true"
     }
 
-    
-
-
-    // Main program for testing
     /**
-    public static void main(String[] args) {
-        Seat seat1 = new Seat("A", 1, 1, 1);
-        seat1.setAvailability(true);
-        System.out.println(seat1.toString());
-    }
-        */
+     * Method to check if this seat object is the same as the one given in the parameter
+     * @param seat seat to check if it is equal to this seat
+     * @return true if seats are equal and false if not
+     */
 
+    public boolean isSeatEqual(Seat seat) {
+        if (this.getSeatNumber() == seat.getSeatNumber() && theaterRoomNumber == seat.getTheaterRoomNumber()
+                && this.getRow().equals(seat.getRow()) && this.getRowIndex() == seat.getRowIndex()) {
+            return true;
+        }
+        return false;
+    }
 
 }

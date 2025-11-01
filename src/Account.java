@@ -39,4 +39,8 @@ public class Account {
     public String getPassword() {
         return password;
     }
+
+    //: TODO create a simple getter method for reservations
+    // Read the AccountTestCases program to ensure that your pass these tests
+
 }
