@@ -1,3 +1,9 @@
+/**
+ * Seat class representing a seat in a theater
+ * Attributes include row, seat number, theater room number, availability, and seat type
+ * Provides methods to get and set these attributes, as well as a toString method for representation 
+ */
+
 public class Seat {
     String row; // String representing the row of the seat
     int rowIndex; // integer representing the index of the row
