@@ -1,4 +1,4 @@
-public interface MovieMethods {
+public interface MovieInterface {
     String getUserAccount();
     void setUserAccount(String userAccount);
     String getPassword();
