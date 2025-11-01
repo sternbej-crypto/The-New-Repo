@@ -98,8 +98,14 @@ public class CinemaHall implements TheaterRoom {
      */
 
     public String getSeatString(String row, int seat) {
-        Seat targetSeat = getSeat(row, seat);
-        return targetSeat.toString();
+
+        try {
+             Seat targetSeat = getSeat(row, seat); 
+             return targetSeat.toString();
+        } catch (Exception e) {
+            return "Seat not found.";
+        }
+
     }
 
     /**
@@ -200,7 +206,7 @@ public class CinemaHall implements TheaterRoom {
      * Method to check if a specific seat is available. Returns true if available, false otherwise.
      * @param row String representing the row of the seat
      * @param seat integer representing the seat number
-     * @return Returns true if the seat is available, false otherwise
+     * @return Returns true if the seat is available, false if booked
      * 
      * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
      * May need error handling in the future to account for some invalid inputs.
@@ -212,25 +218,5 @@ public class CinemaHall implements TheaterRoom {
     }
 
 
-    /**
-     * Main method for testing purposes
-     */
-    public static void main(String[] args) {
-        System.out.println("Cinema Hall is operational.");
-        CinemaHall hall = new CinemaHall(12, 30, 20);
-        System.out.println(hall.getSeatString("AC", 15));
-        hall.displaySeatingChart();
-        boolean booking = hall.bookSeats("AD",10);
-        System.out.println(booking); // expected true
-        hall.displaySeatingChart();
-        boolean booking2 = hall.bookSeats("AD",10);
-        System.out.println(booking2); // expected false
-        boolean cancel = hall.cancelBooking("AD",10);
-        System.out.println(cancel); // expected true
-        hall.displaySeatingChart();
-        boolean cancel2 = hall.cancelBooking("AD",10);
-        System.out.println(cancel2); // expected false
-
-    }
     
 }
