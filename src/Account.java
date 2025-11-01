@@ -40,7 +40,11 @@ public class Account {
         return password;
     }
 
-    //: TODO create a simple getter method for reservations
-    // Read the AccountTestCases program to ensure that your pass these tests
-
+    /**
+     * Simple getter for an account's reservations
+     * @return a Seat List containing all of an account's reserved seats
+     */
+    public List<Seat> getReservations() {
+        return reservations;
+    }
 }
