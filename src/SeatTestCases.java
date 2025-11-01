@@ -10,6 +10,7 @@ public class SeatTestCases {
 
     @BeforeEach
     public void setup() {
+        // Setting up the seat objects before each test
         Seat seat1 = new Seat("A", 1, 15, 36);
         Seat seat2 = new Seat("D", 4, 4, 2);
         Seat seat3 = new Seat();
