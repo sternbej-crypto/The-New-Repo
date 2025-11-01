@@ -10,7 +10,6 @@ public class CinemaHallMovieEvent {
      * @param movieLength // integer representation of the length of the movie(minutes)
      */
 
-
     public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength) {
         this.cinemaHall = cinemaHall;
         this.availableSeats = cinemaHall.getTotalSeats();

@@ -2,11 +2,12 @@ import java.util.ArrayList;
 
 public class CinemaHallReservations extends CinemaHall {
 
-    int availableSeats;
+    int availableSeats; // Integer represents the amount of unbooked seats left
 
     CinemaHallReservations(int theaterNumber, int totalRows, int seatsPerRow) {
         super(theaterNumber, totalRows, seatsPerRow);
-        availableSeats = getTotalSeats();
+        availableSeats = getTotalSeats(); // total amount of unbooked seats should be equal to total seats in the
+        // theater as no one has booked seats initially
     }
 
 
