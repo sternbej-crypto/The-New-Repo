@@ -1,0 +1,116 @@
+import java.util.ArrayList;
+
+public class CinemaHallReservations extends CinemaHall {
+
+    int availableSeats;
+
+    CinemaHallReservations(int theaterNumber, int totalRows, int seatsPerRow) {
+        super(theaterNumber, totalRows, seatsPerRow);
+        availableSeats = getTotalSeats();
+    }
+
+
+    /**
+     * Method to display the seating chart of the cinema hall
+     * 'O' indicates available seats, 'X' indicates booked seats
+     */
+    @Override
+    public void displaySeatingChart() {
+
+        for (int i = 0; i < seatsArray.size(); i++) {
+            ArrayList<Seat> row = seatsArray.get(i);
+            for (int j = 0; j < row.size(); j++) {
+                Seat seat = row.get(j);
+                String availiability = "[O]";
+                if (!seat.isAvailable) {
+                    // If the seat is not available, mark it as booked
+                    availiability = "[X]";
+                }
+                System.out.print(String.format("%s%d: %s ", seat.row, seat.seatNumber, availiability));
+            }
+            System.out.println(); // New line after each row
+        }
+    }
+
+    /**
+     * Method to book selected seats. Returns true if booking is successful and false if not.
+     * @param row String representing the row of the seat
+     * @param seat integer representing the seat number
+     * @return Returns true if booking is successful, false otherwise
+     *
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * May need error handling in the future to account for some invalid inputs.
+     */
+
+    public boolean bookSeats(String row, int seat) {
+        try {
+            // First try to get the seat to ensure it exists
+            Seat targetSeat = getSeat(row, seat);
+        } catch (Exception e) {
+            return false;
+        }
+
+        if (!getSeat(row, seat).isAvailable()) {
+            // If the seat is not available, return false
+            return false;
+        }
+        getSeat(row, seat).setAvailability(false); // Mark the seat as booked
+        availableSeats =  availableSeats - 1;
+        return true;
+    }
+
+    /**
+     * Method to cancel a booking. Returns true if cancellation is successful and false if not.
+     * @param row String representing the row of the seat
+     * @param seat integer representing the seat number
+     * @return Returns true if cancellation is successful, false otherwise
+     *
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * May need error handling in the future to account for some invalid inputs.
+     */
+
+    public boolean cancelBooking(String row, int seat) {
+        try {
+            // First try to get the seat to ensure it exists
+            Seat targetSeat = getSeat(row, seat);
+        } catch (Exception e) {
+            return false;
+        }
+
+
+        if (getSeat(row, seat).isAvailable()) {
+            // If the seat is available, return false
+            return false;
+        }
+
+
+        getSeat(row, seat).setAvailability(true); // Mark the seat as booked
+        availableSeats = availableSeats + 1;
+        return true;
+
+    }
+
+    /**
+     * Method to check if a specific seat is available. Returns true if available, false otherwise.
+     * @param row String representing the row of the seat
+     * @param seat integer representing the seat number
+     * @return Returns true if the seat is available, false if booked
+     *
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * May need error handling in the future to account for some invalid inputs.
+     */
+
+    public boolean isSeatAvailable(String row, int seat) {
+        // No error checking
+        return getSeat(row, seat).isAvailable();
+    }
+
+    /**
+     * Simple getter method to get the total available seats in the theater
+     * @return integer represents the total available seats in the theater
+     */
+
+    public int getAvailableSeats() {
+        return availableSeats;
+    }
+}
