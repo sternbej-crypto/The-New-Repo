@@ -1,7 +1,23 @@
-// TODO: Add a JavaDoc
+/**
+ * CS 18000 Group Project -- CinemaHallMovieEvent class
+ *
+ * Each CinemaHallMovieEvent object represents one Cinema Hall movie screening
+ *
+ * The CinemaHallMovieEvent class contains attributes such as the CinemaHall it is taking place in, however it uses
+ * a subclass of cinemaHall(cinemaHallReservations) which has additional methods to keep track of which seats are
+ * reserved and available. It also has values of movie length, available seats, start times, end times and the date.
+ * It has a reserveSeats method to reserve seats in the cinemaHallReservations class. It will throw oen of two errors
+ * depending on the type of error which occurs
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 2, 2025
+ *
+ */
 
 public class CinemaHallMovieEvent {
-    protected CinemaHallReservations cinemaHallReservations; // CinemaHall object to represent the cinemaObject that the movie is taking place in
+    protected CinemaHallReservations cinemaHallReservations; // CinemaHall object to represent the
+    // cinemaObject that the movie is taking place in
     // Need to implement a Event time
     protected int movieLength; // integer represents the length of the movie(minutes)
     protected int availableSeats; // integer represents the amount of unbooked seats in the event
@@ -27,8 +43,21 @@ public class CinemaHallMovieEvent {
         this.date = date;
     }
 
+    /**
+     * Simple getter method to get the CinemaHallResevations object
+     * @return CinemaHallResevations object
+     */
 
-     public int getAvailableSeats() {
+    public CinemaHallReservations getCinemaHallReservations() {
+        return cinemaHallReservations;
+    }
+
+    /**
+     * Simple getter method to get the current amount of unreserved seats
+     * @return integer represents the amount of unbooked seats
+     */
+
+    public int getAvailableSeats() {
         return cinemaHallReservations.getAvailableSeats();
      }
 
@@ -60,21 +89,22 @@ public class CinemaHallMovieEvent {
      }
 
     /**
-     * Seat Getter method
-     * @param row
-     * @param seatNumber
-     * @return
-     * @throws SeatNotFoundException
+     * Method reserves a seat in the cinemaHallResevations field and returns the Seat which was reserved if it is
+     * sucessful
+     * @param row row of the Seat
+     * @param seatNumber number of the seat
+     * @return Seat object which was sucessfully reserved
+     * @throws SeatNotFoundException Seat was not found/did not exist
+     * @throws SeatUnavailableException Seat was already reserved and could not be booked
      */
 
-     public Seat getSeat(String row, int seatNumber) throws SeatNotFoundException{
-        try {
-            Seat seat = cinemaHallReservations.getSeat(row, seatNumber);
-            return seat;
-        } catch (SeatNotFoundException e) {
-            throw new SeatNotFoundException(e.getMessage());
-        }
-     }
+    public Seat seatReserver(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
+        cinemaHallReservations.bookSeats(row, seatNumber);
+        availableSeats = cinemaHallReservations.getAvailableSeats();
+        return cinemaHallReservations.getSeat(row, seatNumber);
+
+
+    }
 
 
 

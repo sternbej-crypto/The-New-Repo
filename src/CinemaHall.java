@@ -12,7 +12,7 @@ import java.util.ArrayList;
  *
  * @author Jacob Young, L27
  *
- * @version November 1, 2025
+ * @version November 2, 2025
  *
  */
 
@@ -224,6 +224,15 @@ public class CinemaHall implements TheaterRoom {
 
     public int getTotalRows() {
         return totalRows;
+    }
+
+    /**
+     * Simple getter method to return the seats array
+     * @return SeatsArray which represents to seat in the theater
+     */
+
+    public ArrayList<ArrayList<Seat>> getSeatsArray() {
+        return seatsArray;
     }
 
 }
