@@ -17,7 +17,9 @@ public interface TheaterRoom {
     void displaySeatingChart(); // Display the seating arrangement, prints the output to the console
     String rowLabelGenerator(int rowIndex); // Generates row lables. For rows beyond 26, will generate them as such.
     // Ex. 27th row would be 'AA', 28th 'AB', etc.
-    Seat getSeat(String row, int seat); // Get details of a specific seat, returns seat details as a String.
+    Seat getSeat(String row, int seat) throws SeatNotFoundException; // Get details of a specific seat,
+    // returns seat details as a String.
+    // Must throw a SeatNotFoundException if it does not exist
     String getSeatString(String row, int seat); // Get details of a specific seat using row index, returns seat
     // details as a String.
 
