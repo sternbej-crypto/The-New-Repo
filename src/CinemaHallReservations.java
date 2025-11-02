@@ -13,7 +13,7 @@ import java.util.ArrayList;
  *
  * @author Jacob Young, L27
  *
- * @version November 1, 2025
+ * @version November 2, 2025
  *
  */
 
@@ -61,13 +61,8 @@ public class CinemaHallReservations extends CinemaHall {
      */
 
     public void bookSeats(String row, int seat) throws SeatNotFoundException, SeatUnavailableException {
-        try {
-            // First try to get the seat to ensure it exists
-            Seat targetSeat = getSeat(row, seat);
-
-        } catch (SeatNotFoundException e) {
-            throw new SeatNotFoundException(e.getMessage());
-        }
+        // First try to get the seat to ensure it exists
+        Seat targetSeat = getSeat(row, seat); // Will throw a SeatNotFoundException if the method runs into that error
 
         if (!getSeat(row, seat).isAvailable()) {
             // If the seat is not available, throw the SeatUnavailableException
@@ -90,20 +85,15 @@ public class CinemaHallReservations extends CinemaHall {
      */
 
     public void cancelBooking(String row, int seat) throws SeatNotFoundException, SeatUnavailableException {
-        try {
-            // First try to get the seat to ensure it exists
-            Seat targetSeat = getSeat(row, seat);
-        } catch (SeatNotFoundException e) {
-            throw new SeatNotFoundException(e.getMessage());
-        }
+        // First try to get the seat to ensure it exists
+        Seat targetSeat = getSeat(row, seat); // Will throw a SeatNotFoundException if the method runs into that error
 
 
         if (getSeat(row, seat).isAvailable()) {
             throw new SeatUnavailableException("Seat is not not booked, cannot cancel reservation on an open seat.");
         }
 
-
-        getSeat(row, seat).setAvailability(true); // Mark the seat as booked
+        getSeat(row, seat).setAvailability(true); // Mark the seat as unbooked
         availableSeats = availableSeats + 1;
 
     }
@@ -119,12 +109,7 @@ public class CinemaHallReservations extends CinemaHall {
      */
 
     public boolean isSeatAvailable(String row, int seat) throws SeatNotFoundException {
-        try {
-            return getSeat(row, seat).isAvailable();
-        } catch (SeatNotFoundException e) {
-            throw new SeatNotFoundException(e.getMessage());
-        }
-
+        return getSeat(row, seat).isAvailable(); // Will throw a SeatNotFoundException if seat is not found
     }
 
     /**
