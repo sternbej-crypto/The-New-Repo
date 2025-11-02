@@ -40,8 +40,7 @@ public class AccountTestCases {
         // Test to ensure that Account object has the reserved seats and returns the right reservations List object
         Seat seat1Test =  new Seat("AD", 29, 8, 2);
         Seat seat2Test =  new Seat("D", 4, 4, 12);
-        List<Seat> seatsTest = new ArrayList<>();
-        seatsTest = account1.getReservations();
+        List<Seat> seatsTest = account1.getReservations();
 
         assertTrue(seat1Test.isSeatEqual(seatsTest.get(0)), "Expected result: True");
         assertTrue(seat2Test.isSeatEqual(seatsTest.get(1)), "Expected result: True");

@@ -1,8 +1,25 @@
 import java.util.ArrayList;
 
+/**
+ * CS 18000 Group Project -- CinemaHallReservations class
+ *
+ * CinemaHallReservations object represents a cinema hall, but has additional methods for tracking which sits have
+ * been reserved.
+ *
+ * As it extends the CinemaHall object, it contains much of the methods and attributes of its superclass, however it
+ * has an additional field which represents the amount of unbooked seats in the theater. It also overrides the display
+ * seating arrangement to display which seats are reserved and which are not. There are also methods to book, cancel
+ * and display which seats are available to reserve.
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 1, 2025
+ *
+ */
+
 public class CinemaHallReservations extends CinemaHall {
 
-    int availableSeats; // Integer represents the amount of unbooked seats left
+    protected int availableSeats; // Integer represents the amount of unbooked seats left
 
     CinemaHallReservations(int theaterNumber, int totalRows, int seatsPerRow) {
         super(theaterNumber, totalRows, seatsPerRow);

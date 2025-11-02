@@ -1,18 +1,28 @@
-
 import java.util.ArrayList;
 
 /**
- * CinemaHall class implementing TheaterRoom interface
- * Manages seating arrangement, booking, and cancellation of seats in a cinema hall
+ * CS 18000 Group Project -- CinemaHall class
+ *
+ * Each CinemaHall object represents a specific CinemaHall and its seating arrangement
+ *
+ * The CinemaHall object stores attributes such as its theater room number, its total rows, its seats per row, and the
+ * theater's total seats. Rows have a string value such as A, B, ... AA, AB value associated with them. This class also
+ * contains basic methods to get attributes, but to also compare Cinema hall objects. It also has methods to get
+ * specifically requested seats from its seating arrangement and to display its seating arrangement.
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 1, 2025
+ *
  */
 
 public class CinemaHall implements TheaterRoom {
 
-    int TheaterRoomNumber; // Theater room number
-    int totalRows; // Total number of rows in the cinema hall
-    int seatsPerRow; // Number of seats per row
-    ArrayList<ArrayList<Seat>> seatsArray; // 2D ArrayList representing the seating arrangement
-    int totalSeats; // Represents the total amount of seats available in the CinemaHall
+    protected int theaterRoomNumber; // Theater room number
+    protected int totalRows; // Total number of rows in the cinema hall
+    protected int seatsPerRow; // Number of seats per row
+    protected ArrayList<ArrayList<Seat>> seatsArray; // 2D ArrayList representing the seating arrangement
+    protected int totalSeats; // Represents the total amount of seats available in the CinemaHall
 
     /**
      * Constructor to initialize CinemaHall with given theater room number, total rows, and seats per row
@@ -23,7 +33,7 @@ public class CinemaHall implements TheaterRoom {
 
 
     public CinemaHall(int theaterRoomNumber, int totalRows, int seatsPerRow) {
-        this.TheaterRoomNumber = theaterRoomNumber;
+        this.theaterRoomNumber = theaterRoomNumber;
         this.totalRows = totalRows;
         this.totalSeats = seatsPerRow * totalRows;
         this.seatsArray = new ArrayList<>();
@@ -54,7 +64,7 @@ public class CinemaHall implements TheaterRoom {
      */
 
     public CinemaHall() {
-        this.TheaterRoomNumber = -1;
+        this.theaterRoomNumber = -1;
         this.totalRows = -1;
         this.seatsArray = new ArrayList<>();
         this.seatsPerRow = -1;
@@ -156,7 +166,7 @@ public class CinemaHall implements TheaterRoom {
      */
 
     public int getTheaterRoomNumber() {
-        return TheaterRoomNumber;
+        return theaterRoomNumber;
     }
 
     /**

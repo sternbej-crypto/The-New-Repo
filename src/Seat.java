@@ -1,15 +1,25 @@
 /**
- * Seat class representing a seat in a theater
- * Attributes include row, seat number, theater room number, availability, and seat type
- * Provides methods to get and set these attributes, as well as a toString method for representation 
+ * CS 18000 Group Project -- Seat class
+ *
+ * Each Seat class object represents a seat within a cinema hall.
+ *
+ * The Seat object stores information on its row, seat number, theater room number and whether it is available and
+ * has been booked. The seat object also contains basic methods for checking and getting its attributes. There is an
+ * overidden toString method  which returns a more detailed String representation of the seat. Another added is a method
+ * to compare 2 seats and check if they are the same.
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 1, 2025
+ *
  */
 
 public class Seat {
-    String row; // String representing the row of the seat
-    int rowIndex; // integer representing the index of the row
-    int seatNumber; // integer representing the seat number
-    int theaterRoomNumber; // integer representing the theater room number
-    boolean isAvailable; // boolean representing if the seat is available or not
+    protected String row; // String representing the row of the seat
+    protected int rowIndex; // integer representing the index of the row
+    protected int seatNumber; // integer representing the seat number
+    protected int theaterRoomNumber; // integer representing the theater room number
+    protected boolean isAvailable; // boolean representing if the seat is available or not
     String seatType; // String representing the type of seat (e.g., Regular, VIP, etc.) (not implemented yet)
 
     /**
