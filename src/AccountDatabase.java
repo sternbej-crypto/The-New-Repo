@@ -98,7 +98,7 @@ public class AccountDatabase {
                 }
             }
         }
-        return new Account(); //todo: possibly create AccountNotFoundException
+        return new Account(); //todo: create AccountNotFoundException
     }
 
     /**
