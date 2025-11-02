@@ -1,8 +1,10 @@
+// TODO: Add a JavaDoc
+
 public class CinemaHallMovieEvent {
-    CinemaHall cinemaHall; // CinemaHall object to represent the cinemaObject that the movie is taking place in
+    protected CinemaHall cinemaHall; // CinemaHall object to represent the cinemaObject that the movie is taking place in
     // Need to implement a Event time
-    int movieLength; // integer represents the length of the movie(minutes)
-    int availableSeats; // integer represents the amount of unbooked seats in the event
+    protected int movieLength; // integer represents the length of the movie(minutes)
+    protected int availableSeats; // integer represents the amount of unbooked seats in the event
 
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
