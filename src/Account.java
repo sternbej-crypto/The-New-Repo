@@ -25,7 +25,7 @@ public class Account {
     }
 
     /**
-     * Getter for Username
+     * Getter for Account Username
      * @return username
      */
     public String getUsername() {
@@ -33,14 +33,33 @@ public class Account {
     }
 
     /**
-     * Getter for Password
+     * Getter for Account Password
      * @return password
      */
     public String getPassword() {
         return password;
     }
 
-    //: TODO create a simple getter method for reservations
-    // Read the AccountTestCases program to ensure that your pass these tests
+    /**
+     * Simple getter for an account's reservations
+     * @return a Seat List containing all of an account's reserved seats
+     */
+    public List<Seat> getReservations() {
+        return reservations;
+    }
 
+    /**
+     * Converts Account to String
+     * @return [username]|[password]|[reservation1Seat],[reservation1Time];[r2Seat],[r2Time];...;|
+     */
+    public String toString() {
+        String s = username + "|" + password + "|";
+        for (int i = 0; i < reservations.size(); i++) {
+            s += reservations.get(i).toString() + ";";
+            if (i == reservations.size() - 1) {
+                s += "|";
+            }
+        }
+        return s;
+    }
 }
