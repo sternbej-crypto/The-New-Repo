@@ -38,6 +38,37 @@ public class Account {
     }
 
     /**
+     * Constructor to create an account from a line of text
+     * To be used in tandem with AccountDatabase's toFile method and File constructor
+     * @param line Line of text to generate account from
+     */
+    public Account(String line) {
+        try {
+            int userIndex = line.indexOf("|");
+            String username = line.substring(0, userIndex);
+            String temp = line.substring(userIndex + 1);
+            int passwordIndex = temp.indexOf("|");
+            String password = temp.substring(0, passwordIndex);
+            List<Seat> reservations = new ArrayList<>();
+            while (true) {
+                if (temp.indexOf("|") == temp.length() - 1) {
+                    break;
+                }
+                temp = temp.substring(temp.indexOf("|") + 1);
+                //todo: read seat from file and add to reservations
+            }
+            this.username = username;
+            this.password = password;
+            this.reservations = reservations;
+        } catch (Exception e) {
+            this.username = "";
+            this.password = "";
+            this.reservations = new ArrayList<>();
+        }
+
+    }
+
+    /**
      * Getter for Account Username
      * @return username
      */
