@@ -64,9 +64,9 @@ public class Reservation {
 
     /**
      * Converts a reservation to a string
-     * @return String representing the seat and time, separated by ,
+     * @return String representing the seat, time, and theater number, separated by ;
      */
     public String toString() {
-        return seat.toString() + "," + time;
+        return seat.toString() + ";" + time + ";" + seat.getTheaterRoomNumber();
     }
 }
