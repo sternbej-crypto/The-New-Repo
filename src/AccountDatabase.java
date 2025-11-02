@@ -88,17 +88,23 @@ public class AccountDatabase {
      * @param password
      * @return Account matching the given username and password, or blank account
      */
-    public Account getAccount(String username, String password) {
+    public Account getAccount(String username, String password) throws AccountNotFoundException {
         //returns the account with the given username and password
         //if no account exists, returns blank (new) account
+        boolean userFound = false;
         for (int i = 0; i < accounts.size(); i++) {
             if (accounts.get(i).getUsername().equals(username)) {
+                userFound = true;
                 if (accounts.get(i).getPassword().equals(password)) {
                     return accounts.get(i);
                 }
             }
         }
-        return new Account(); //todo: create AccountNotFoundException
+        if (userFound) {
+            throw new AccountNotFoundException("Error: Incorrect Password");
+        } else {
+            throw new AccountNotFoundException("Error: Account Not Found");
+        }
     }
 
     /**
