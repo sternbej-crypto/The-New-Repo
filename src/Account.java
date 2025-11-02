@@ -1,8 +1,5 @@
 import java.util.*;
-
-// TODO: JavaDoc
-
-public class Account {
+public class Account implements AccountMethods{
     private String username;
     private String password;
     private List<Seat> reservations;
@@ -49,6 +46,13 @@ public class Account {
      */
     public List<Seat> getReservations() {
         return reservations;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     /**
