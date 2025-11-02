@@ -51,11 +51,11 @@ public class Account {
             String password = temp.substring(0, passwordIndex);
             List<Seat> reservations = new ArrayList<>();
             while (true) {
+                temp = temp.substring(temp.indexOf("|") + 1);
+                //todo: read seat from file and add to reservations
                 if (temp.indexOf("|") == temp.length() - 1) {
                     break;
                 }
-                temp = temp.substring(temp.indexOf("|") + 1);
-                //todo: read seat from file and add to reservations
             }
             this.username = username;
             this.password = password;
