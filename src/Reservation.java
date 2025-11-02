@@ -1,3 +1,5 @@
+// TODO: JavaDoc
+
 public class Reservation {
     private Seat seat; //todo: change later
     private String time;
