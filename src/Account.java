@@ -63,7 +63,7 @@ public class Account {
 
     /**
      * Converts Account to String
-     * @return [username]|[password]|[reservation1Seat],[reservation1Time];[r2Seat],[r2Time];...;|
+     * @return [username]|[password]|[reservation1Seat];[r2Seat];...;|
      */
     public String toString() {
         String s = username + "|" + password + "|";
