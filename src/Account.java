@@ -1,6 +1,16 @@
 import java.util.*;
 
-// TODO: JavaDoc
+/**
+ * Account Class
+ *
+ * Class to hold Account information
+ *
+ * Each account has a username and password (both Strings) and reservations (Seat List)
+ *
+ * @author Jade Driscoll, L27
+ *
+ * @version Nov. 2, 2025
+ */
 
 public class Account {
     private String username;
@@ -9,9 +19,9 @@ public class Account {
 
     /**
      * Make an account with given username, password, and reservations
-     * @param username
-     * @param password
-     * @param reservations
+     * @param username Username of account
+     * @param password Password of account
+     * @param reservations Seats to be reserved by account
      */
     public Account(String username, String password, List<Seat> reservations) {
         this.username = username;

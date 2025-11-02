@@ -1,7 +1,15 @@
 import java.util.*;
 
-// TODO: JavaDoc
-
+/**
+ * AccountDatabase Class
+ *
+ * This class holds a list of Accounts to be managed by the server.
+ * It includes methods to lookup and log into different accounts.
+ *
+ * @author Jade Driscoll, L27
+ *
+ * @version Nov. 2, 2025
+ */
 
 public class AccountDatabase {
     private List<Account> accounts;
