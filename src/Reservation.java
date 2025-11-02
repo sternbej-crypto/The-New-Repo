@@ -31,6 +31,23 @@ public class Reservation {
     }
 
     /**
+     * Constructor to create a reservation from a String
+     * Used in tandem with toString in Reservation class
+     * @param line String created by Reservation's toString method
+     */
+    public Reservation(String line) {
+        String row = line.substring(0, line.indexOf(';'));
+        line = line.substring(line.indexOf(';') + 1);
+        int seatNumber = Integer.parseInt(line.substring(0, line.indexOf(';')));
+        line = line.substring(line.indexOf(';') + 1);
+        String time = line.substring(0, line.indexOf(';'));
+        line = line.substring(line.indexOf(';') + 1);
+        int theaterRoom = Integer.parseInt(line.substring(0));
+        //todo: call CinemaHall to get seat
+        this.time = time;
+    }
+
+    /**
      * Getter for a reservation's seat
      * @return The reservation's seat
      */
@@ -64,9 +81,9 @@ public class Reservation {
 
     /**
      * Converts a reservation to a string
-     * @return String representing the seat and time, separated by ,
+     * @return String in this format: [row];[seatNumber];[time];[theaterRoom]
      */
     public String toString() {
-        return seat.toString() + "," + time;
+        return seat.getRow() + ";" + seat.getSeatNumber() + ";" + time + ";" + seat.getTheaterRoomNumber();
     }
 }

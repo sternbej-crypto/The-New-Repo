@@ -15,7 +15,7 @@ import java.util.*;
 public class Account {
     private String username;
     private String password;
-    private List<Seat> reservations;
+    private List<Reservation> reservations;
 
     /**
      * Make an account with given username, password, and reservations
@@ -23,7 +23,7 @@ public class Account {
      * @param password Password of account
      * @param reservations Seats to be reserved by account
      */
-    public Account(String username, String password, List<Seat> reservations) {
+    public Account(String username, String password, List<Reservation> reservations) {
         this.username = username;
         this.password = password;
         this.reservations = reservations;
@@ -49,13 +49,13 @@ public class Account {
             String temp = line.substring(userIndex + 1);
             int passwordIndex = temp.indexOf("|");
             String password = temp.substring(0, passwordIndex);
-            List<Seat> reservations = new ArrayList<>();
+            List<Reservation> reservations = new ArrayList<>();
             while (true) {
+                temp = temp.substring(temp.indexOf("|") + 1);
+                //todo: read seat from file and add to reservations
                 if (temp.indexOf("|") == temp.length() - 1) {
                     break;
                 }
-                temp = temp.substring(temp.indexOf("|") + 1);
-                //todo: read seat from file and add to reservations
             }
             this.username = username;
             this.password = password;
@@ -88,7 +88,7 @@ public class Account {
      * Simple getter for an account's reservations
      * @return a Seat List containing all of an account's reserved seats
      */
-    public List<Seat> getReservations() {
+    public List<Reservation> getReservations() {
         return reservations;
     }
 
