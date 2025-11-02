@@ -85,7 +85,8 @@ public class CinemaHall implements TheaterRoom {
             return String.valueOf((char) ('A' + rowIndex));
         } else {
             return rowLabelGenerator(rowIndex/26 - 1) + String.valueOf((char) ('A' + (rowIndex % 26)));
-                // Contacatenates the result of the next recursive call with the character for the current rowIndex mod 26
+                // Contacatenates the result of the next recursive call with the character for the current rowIndex
+                // mod 26
         }
     }
 
@@ -96,13 +97,29 @@ public class CinemaHall implements TheaterRoom {
      * @return Returns requested Seat object
      */
 
-    public Seat getSeat(String row, int seat) {
-        row = row.toUpperCase(); // Converts the row label to uppercase to maintain consistency
-        int rowIndex = getRowIndex(row);
-        // Calls the get rowIndex method to convert the row label to its corresponding index
-        Seat targetSeat = seatsArray.get(rowIndex).get(seat - 1);
-        // Accesses the seat from the 2D ArrayList using the rowIndex and seat number (adjusted for 0-based index)
-        return targetSeat;
+    public Seat getSeat(String row, int seat) throws SeatNotFoundException {
+        try {
+            row = row.toUpperCase(); // Converts the row label to uppercase to maintain consistency
+            int rowIndex = getRowIndex(row);
+            // Calls the get rowIndex method to convert the row label to its corresponding index
+            if (rowIndex < 0 || rowIndex >= totalRows) {
+                throw new SeatNotFoundException("Row '" + row + "' does not exist in this cinema hall.");
+            }
+
+            // Validate seat number
+            if (seat <= 0 || seat > seatsPerRow) {
+                throw new SeatNotFoundException("Seat number " + seat + " in row " + row + " does not exist in " +
+                        "this cinema hall.");
+            }
+
+
+            Seat targetSeat = seatsArray.get(rowIndex).get(seat - 1);
+            // Accesses the seat from the 2D ArrayList using the rowIndex and seat number (adjusted for 0-based index)
+            return targetSeat;
+        } catch (IndexOutOfBoundsException e) {
+            throw new SeatNotFoundException("Row '" + row + "' does not exist in this cinema hall.");
+        }
+
     }
 
     /**
@@ -115,10 +132,10 @@ public class CinemaHall implements TheaterRoom {
     public String getSeatString(String row, int seat) {
 
         try {
-             Seat targetSeat = getSeat(row, seat); 
-             return targetSeat.toString();
-        } catch (Exception e) {
-            return "Seat Not Found.";
+            Seat targetSeat = getSeat(row, seat);
+            return targetSeat.toString();
+        } catch (SeatNotFoundException e) {
+            return "Error: " + e.getMessage();
         }
 
     }
@@ -191,5 +208,22 @@ public class CinemaHall implements TheaterRoom {
         return totalSeats;
     }
 
+    /**
+     * Simple getter method which returns the seats per row in CinemaHall
+     * @return integer value that represents the seats per row
+     */
+
+    public int getSeatsPerRow() {
+        return seatsPerRow;
+    }
+
+    /**
+     * Simple getter method which returns total rows in the CinemaHall
+     * @return integer value that represents the total amount of rows in the CinemaHall
+     */
+
+    public int getTotalRows() {
+        return totalRows;
+    }
 
 }
