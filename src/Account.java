@@ -47,4 +47,19 @@ public class Account {
     public List<Seat> getReservations() {
         return reservations;
     }
+
+    /**
+     * Converts Account to String
+     * @return [username]|[password]|[reservation1Seat],[reservation1Time];[r2Seat],[r2Time];...;|
+     */
+    public String toString() {
+        String s = username + "|" + password + "|";
+        for (int i = 0; i < reservations.size(); i++) {
+            s += reservations.get(i).toString() + ";";
+            if (i == reservations.size() - 1) {
+                s += "|";
+            }
+        }
+        return s;
+    }
 }
