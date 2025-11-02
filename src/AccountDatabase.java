@@ -1,7 +1,16 @@
 import java.util.*;
+import java.io.*;
 
-// TODO: JavaDoc
-
+/**
+ * AccountDatabase Class
+ *
+ * This class holds a list of Accounts to be managed by the server.
+ * It includes methods to lookup and log into different accounts.
+ *
+ * @author Jade Driscoll, L27
+ *
+ * @version Nov. 2, 2025
+ */
 
 public class AccountDatabase {
     private List<Account> accounts;
@@ -19,6 +28,31 @@ public class AccountDatabase {
      */
     public AccountDatabase() {
         this.accounts = new ArrayList<>();
+    }
+
+    /**
+     * Creates AccountDatabase from file generated in toFile
+     * If an error is caught, creates a new (blank) AccountDatabase
+     * @param file File to read from
+     */
+    public AccountDatabase(String file) {
+        try {
+            FileReader fr = new FileReader(file);
+            BufferedReader bfr = new BufferedReader(fr);
+            List<Account> accounts = new ArrayList<>();
+            while (true) {
+                String line = bfr.readLine();
+                if (line == null) {
+                    break;
+                }
+                accounts.add(new Account(line));
+            }
+            this.accounts = accounts;
+        } catch (FileNotFoundException e) { //todo: implement better catches
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -65,5 +99,23 @@ public class AccountDatabase {
             }
         }
         return new Account(); //todo: possibly create AccountNotFoundException
+    }
+
+    /**
+     * Writes all accounts in the AccountDatabase to a file
+     * Formatted in accordance to Account's toString method, with each account on a new line
+     * @param filename Filename (including extension) to write the accounts to
+     * @return Returns true if write is successful. Returns false if an error is thrown
+     */
+    public boolean toFile(String filename) {
+        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)){
+            for (Account account : accounts) {
+                pw.println(account.toString());
+            }
+            return true;
+        } catch (IOException e) { //todo: better catches
+            e.printStackTrace();
+            return false;
+        }
     }
 }
