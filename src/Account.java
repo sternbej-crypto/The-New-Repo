@@ -25,7 +25,7 @@ public class Account {
     }
 
     /**
-     * Getter for Username
+     * Getter for Account Username
      * @return username
      */
     public String getUsername() {
@@ -33,7 +33,7 @@ public class Account {
     }
 
     /**
-     * Getter for Password
+     * Getter for Account Password
      * @return password
      */
     public String getPassword() {
