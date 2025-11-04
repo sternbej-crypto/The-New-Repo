@@ -109,6 +109,18 @@ public class AccountDatabase {
     }
 
     /**
+     * Deletes an account from the AccountDatabase.
+     * @param delete Account to be deleted.
+     * @throws AccountNotFoundException If account is not in the database, it throws this exception.
+     */
+    public void deleteAccount(Account delete) throws AccountNotFoundException {
+        if (!accounts.contains(delete)) {
+            throw new AccountNotFoundException("Error: Account Not Found");
+        }
+        accounts.remove(accounts.indexOf(delete));
+    }
+
+    /**
      * Writes all accounts in the AccountDatabase to a file
      * Formatted in accordance to Account's toString method, with each account on a new line
      * @param filename Filename (including extension) to write the accounts to
