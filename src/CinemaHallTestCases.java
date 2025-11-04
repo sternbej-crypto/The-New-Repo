@@ -9,7 +9,7 @@ public class CinemaHallTestCases {
     @BeforeEach
     public void setUp() {
         // Set up a CinemaHall instance before each test
-        hall = new CinemaHall(12, 30, 20);  // Assuming a hall is theater 12, has 30 rows, 20 seats per row
+        hall = new CinemaHall(12, 30, 20, );  // Assuming a hall is theater 12, has 30 rows, 20 seats per row
     }
 
     @Test
