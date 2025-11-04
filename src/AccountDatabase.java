@@ -12,7 +12,7 @@ import java.io.*;
  * @version Nov. 2, 2025
  */
 
-public class AccountDatabase {
+public class AccountDatabase implements Serializable {
     private List<Account> accounts;
 
     /**
@@ -119,4 +119,22 @@ public class AccountDatabase {
             return false;
         }
     }
+
+    public AccountDatabase writeObject() {
+        try {
+            File f = new File("DatabaseObjects.ser");
+            FileReader fr = new FileReader(f);
+            FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser");
+            ObjectOutputStream out = new ObjectOutputStream(fos);
+            for (int i = 0; i < this.accounts.size(); i++) {
+                out.writeObject(this.accounts.get(i));
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            //tentative;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }
