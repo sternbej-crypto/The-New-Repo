@@ -9,7 +9,7 @@ import java.util.*;
  *
  * @author Jade Driscoll, L27
  *
- * @version Nov. 2, 2025
+ * @version Nov. 4, 2025
  */
 
 public class Account implements MovieMethods {
@@ -102,11 +102,36 @@ public class Account implements MovieMethods {
         return reservations;
     }
 
+    /**
+     * Getter for if an Account has admin privileges
+     * @return True for admin, false if not
+     */
+    public boolean isAdmin() {
+        return admin;
+    }
+
+    /**
+     * Setter method for password
+     * @param password New Password
+     */
     public void setPassword(String password) {
         this.password = password;
     }
+
+    /**
+     * Setter method for username
+     * @param username New Username
+     */
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    /**
+     * Setter method for admin privileges
+     * @param admin True for admin, false for user
+     */
+    public void setAdmin(boolean admin) {
+        this.admin = admin;
     }
 
     /**
