@@ -69,6 +69,7 @@ public class AccountDatabase {
      * @param password
      * @return true if the account exists, false if it does not
      */
+
     public boolean isLoginValid(String username, String password) {
         //Returns true if username and password match existing account
         //todo: possibly return index for existing account and -1 if not found

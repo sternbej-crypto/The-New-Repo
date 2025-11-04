@@ -1,4 +1,7 @@
 import java.util.*;
+<<<<<<< HEAD
+public class Account implements AccountMethods{
+=======
 
 /**
  * Account Class
@@ -13,6 +16,7 @@ import java.util.*;
  */
 
 public class Account {
+>>>>>>> b2fc16391add2bcbbd0488493d948bdec184eb85
     private String username;
     private String password;
     private List<Reservation> reservations;
@@ -90,6 +94,13 @@ public class Account {
      */
     public List<Reservation> getReservations() {
         return reservations;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     /**

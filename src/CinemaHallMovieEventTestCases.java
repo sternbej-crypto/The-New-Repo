@@ -1,8 +1,86 @@
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
+import static org.junit.jupiter.api.Assertions.*;
+
 public class CinemaHallMovieEventTestCases {
+
+    private CinemaHallMovieEvent cinemaHallMovieEvent;
+    private CinemaHall cinemaHall;
+
+    @BeforeEach
+    public void setUp() {
+        cinemaHall = new CinemaHall(5, 12, 5);
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25");
+    }
+
+    @Test
+    public void testGetMovieLength() {
+        // Test ensures that the Movie Length fields was instantiated correctly
+        assertEquals(75, cinemaHallMovieEvent.getMovieLength(), "Movie length is not equal to 75.");
+    }
+
+    @Test
+    public void testGetStartTime() {
+        // Test ensures that the start time field was instantiated correctly
+        assertEquals("15:45", cinemaHallMovieEvent.getStartTime(), "Movie start time is not equal" +
+                " to 15:45.");
+    }
+
+    @Test
+    public void testResevationMethodFail() throws SeatUnavailableException, SeatNotFoundException {
+        // test ensures that the cinemaHallMovie throws the SeatUnavailable error assuming that the seat was already
+        // reserved
+        cinemaHallMovieEvent.seatReserver("C", 4);
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver
+                        ("C", 4)
+                , "Method should throw SeatUnavailableException");
+    }
+
+
+    @Test
+    public void testReservationMethodSuccess() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure reservations fo valid seats is successful and that available seats decreases properly
+        // Ensure the seat is available before booking
+        Seat seatToCompare = cinemaHall.getSeat("C", 4);
+        seatToCompare.setAvailability(false); // make sure seat is available
+
+        // Reserve the seat
+        Seat reservedSeat = cinemaHallMovieEvent.seatReserver("C", 4);
+
+
+        CinemaHallReservations reservationsTheater =  cinemaHallMovieEvent.getCinemaHallReservations();
+        assertTrue(reservedSeat.isSeatEqual(seatToCompare), "reserved Seat should be the same as the one" +
+                "in the cinemaHall object");
+        assertEquals(59, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 59.");
+
+        Seat reservedSeat2 = cinemaHallMovieEvent.seatReserver("D", 4);
+
+        assertEquals(58, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 58.(Second seat was reserved)");
+    }
+
+    @Test
+    public void testResevationMethodFail2() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure that errors are thrown when invalid seats are given as parameters(SeatNotFoundException)
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatReserver("Z", 4));
+        assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 60.");
+    }
+
+    @Test
+    public void testResevationMethodFail3() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure that errors are thrown when invalid seats are given as parameters(SeatNotFoundException)
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatReserver("A", 6));
+        assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 60.");
+    }
 
 
 }

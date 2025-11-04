@@ -13,7 +13,7 @@ import java.util.ArrayList;
  *
  * @author Jacob Young, L27
  *
- * @version November 1, 2025
+ * @version November 2, 2025
  *
  */
 
@@ -60,21 +60,16 @@ public class CinemaHallReservations extends CinemaHall {
      * May need error handling in the future to account for some invalid inputs.
      */
 
-    public boolean bookSeats(String row, int seat) {
-        try {
-            // First try to get the seat to ensure it exists
-            Seat targetSeat = getSeat(row, seat);
-        } catch (Exception e) {
-            return false;
-        }
+    public void bookSeats(String row, int seat) throws SeatNotFoundException, SeatUnavailableException {
+        // First try to get the seat to ensure it exists
+        Seat targetSeat = getSeat(row, seat); // Will throw a SeatNotFoundException if the method runs into that error
 
         if (!getSeat(row, seat).isAvailable()) {
-            // If the seat is not available, return false
-            return false;
+            // If the seat is not available, throw the SeatUnavailableException
+            throw new SeatUnavailableException("Seat is not available, cannot book");
         }
         getSeat(row, seat).setAvailability(false); // Mark the seat as booked
         availableSeats =  availableSeats - 1;
-        return true;
     }
 
     /**
@@ -82,29 +77,24 @@ public class CinemaHallReservations extends CinemaHall {
      * @param row String representing the row of the seat
      * @param seat integer representing the seat number
      * @return Returns true if cancellation is successful, false otherwise
+     * @throws SeatNotFoundException Throws a seat not found exception is a seat is not found(does not exist)
+     * @throws SeatUnavailableException Throws seat unavailable exception
      *
      * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
      * May need error handling in the future to account for some invalid inputs.
      */
 
-    public boolean cancelBooking(String row, int seat) {
-        try {
-            // First try to get the seat to ensure it exists
-            Seat targetSeat = getSeat(row, seat);
-        } catch (Exception e) {
-            return false;
-        }
+    public void cancelBooking(String row, int seat) throws SeatNotFoundException, SeatUnavailableException {
+        // First try to get the seat to ensure it exists
+        Seat targetSeat = getSeat(row, seat); // Will throw a SeatNotFoundException if the method runs into that error
 
 
         if (getSeat(row, seat).isAvailable()) {
-            // If the seat is available, return false
-            return false;
+            throw new SeatUnavailableException("Seat is not not booked, cannot cancel reservation on an open seat.");
         }
 
-
-        getSeat(row, seat).setAvailability(true); // Mark the seat as booked
+        getSeat(row, seat).setAvailability(true); // Mark the seat as unbooked
         availableSeats = availableSeats + 1;
-        return true;
 
     }
 
@@ -113,14 +103,13 @@ public class CinemaHallReservations extends CinemaHall {
      * @param row String representing the row of the seat
      * @param seat integer representing the seat number
      * @return Returns true if the seat is available, false if booked
+     * @throws SeatNotFoundException Throws a seat not found exception is a seat is not found(does not exist)
      *
-     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
-     * May need error handling in the future to account for some invalid inputs.
+     *
      */
 
-    public boolean isSeatAvailable(String row, int seat) {
-        // No error checking
-        return getSeat(row, seat).isAvailable();
+    public boolean isSeatAvailable(String row, int seat) throws SeatNotFoundException {
+        return getSeat(row, seat).isAvailable(); // Will throw a SeatNotFoundException if seat is not found
     }
 
     /**
