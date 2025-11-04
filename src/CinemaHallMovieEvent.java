@@ -24,6 +24,7 @@ public class CinemaHallMovieEvent {
     protected String startTime; // String value which represents the time the movie starts
     protected String endTime; // String value which represents the time the movie ends
     protected String date; // String value which represents the date
+    protected String movieName; // String value which represents the name of the movie being played
 
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
@@ -31,16 +32,18 @@ public class CinemaHallMovieEvent {
      * @param movieLength // integer representation of the length of the movie(minutes)
      */
 
-    public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date) {
+    public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date, String movieName) {
         int theaterNumber = cinemaHall.getTheaterRoomNumber();
         int theaterRows = cinemaHall.getTotalRows();
         int theaterSeatsPerRow = cinemaHall.getSeatsPerRow();
+
 
         this.cinemaHallReservations = new CinemaHallReservations(theaterNumber, theaterRows, theaterSeatsPerRow);
         this.availableSeats = cinemaHall.getTotalSeats();
         this.movieLength = movieLength;
         this.startTime = startTime;
         this.date = date;
+        this.movieName = movieName;
     }
 
     /**
@@ -104,6 +107,14 @@ public class CinemaHallMovieEvent {
         return cinemaHallReservations.getSeat(row, seatNumber);
 
 
+    }
+
+    public String getMovieName() {
+        return movieName;
+    }
+
+    public void setMovieName(String movieName) {
+        this.movieName = movieName;
     }
 
 
