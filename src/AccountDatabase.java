@@ -122,7 +122,7 @@ public class AccountDatabase implements Serializable {
 //@ author Matthew Titzer
 // This method takes the list of accounts and writes the to the object file, so that it
 // can be accessed later
-    public AccountDatabase writeObject() {
+    public void writeObject() {
         try {
             File f = new File("DatabaseObjects.ser");
             FileReader fr = new FileReader(f);
@@ -138,5 +138,26 @@ public class AccountDatabase implements Serializable {
             e.printStackTrace();
         }
     }
+
+    //@ author Matthew Titzer
+    //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
+    //each account stored there via the account toString method
+    public String getObject() {
+        String toReturn = "";
+        try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis);) {
+            for (int i = 0; i < this.accounts.size(); i++) {
+                Account myAccount = (Account) ois.readObject();
+                toReturn = toReturn + myAccount.toString();
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return toReturn;
+        }
+    }// TODO: find/write JUnit test case to test to see if a/the correct accounts are
+    //TODO: written back to the user when both these methods are called
 
 }
