@@ -56,8 +56,18 @@ public class Reservation {
         line = line.substring(line.indexOf(';') + 1);
         String time = line.substring(0, line.indexOf(';'));
         line = line.substring(line.indexOf(';') + 1);
-        int theaterRoom = Integer.parseInt(line.substring(0));
-        //todo: call CinemaHall to get seat
+        int theaterRoom = Integer.parseInt(line.substring(0), line.indexOf(';'));
+        line = line.substring(line.indexOf(';') + 1);
+        double price = Double.parseDouble(line);
+        int rowIndex = -1;
+        if (row.length() == 1) {
+            char rowLetter = row.charAt(0);
+            rowIndex = rowLetter - 64;
+        } else {
+            int temp = ((row.charAt(0) - 64) * 26) - 1;
+            rowIndex = temp + (row.charAt(1) - 64);
+        }
+        this.seat = new Seat(row, rowIndex, seatNumber, theaterRoom);
         this.time = time;
     }
 
@@ -113,6 +123,7 @@ public class Reservation {
 
     /**
      * Converts a reservation to a string
+     * Price is listed as a double with two decimals (ex.: x.xx), no $
      * @return String in this format: [row];[seatNumber];[time];[theaterRoom];[price]
      */
     public String toString() {

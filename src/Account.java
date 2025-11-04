@@ -12,7 +12,7 @@ import java.util.*;
  * @version Nov. 4, 2025
  */
 
-public class Account implements MovieMethods {
+public class Account {
 
     private String username;
     private String password;
