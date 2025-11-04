@@ -11,15 +11,29 @@
 public class Reservation {
     private Seat seat;
     private String time;
+    private double price;
 
     /**
-     * Creates new reservation of one given seat and time
+     * Creates new reservation of one given seat and time, with price set to 0
      * @param seat Seat to be included on the reservation
      * @param time Time of the reservation
      */
     public Reservation(Seat seat, String time) {
         this.seat = seat;
         this.time = time;
+        price = 0;
+    }
+
+    /**
+     * Creates new reservation of one given seat, time, and price paid
+     * @param seat Seat to be included on the reservation
+     * @param time Time of the reservation
+     * @param price Price paid by the user (will be used for refunds)
+     */
+    public Reservation(Seat seat, String time, double price) {
+        this.seat = seat;
+        this.time = time;
+        this.price = price;
     }
 
     /**
@@ -64,9 +78,18 @@ public class Reservation {
     }
 
     /**
+     * Getter for the price paid for a reservation
+     * @return Price paid
+     */
+    public double getPrice() {
+        return price;
+    }
+
+    /**
      * Setter to set a reservation's seat
      * @param seat Seat of reservation
      */
+
     public void setSeat(Seat seat) {
         this.seat = seat;
     }
@@ -80,10 +103,20 @@ public class Reservation {
     }
 
     /**
+     * Setter to set a reservation's price
+     * Will likely go unused
+     * @param price Price of reservation
+     */
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    /**
      * Converts a reservation to a string
-     * @return String in this format: [row];[seatNumber];[time];[theaterRoom]
+     * @return String in this format: [row];[seatNumber];[time];[theaterRoom];[price]
      */
     public String toString() {
-        return seat.getRow() + ";" + seat.getSeatNumber() + ";" + time + ";" + seat.getTheaterRoomNumber();
+        return seat.getRow() + ";" + seat.getSeatNumber() + ";" + time + ";" + seat.getTheaterRoomNumber() +
+                String.format("%.2f", price);
     }
 }
