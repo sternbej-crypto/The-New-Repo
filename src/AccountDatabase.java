@@ -119,7 +119,9 @@ public class AccountDatabase implements Serializable {
             return false;
         }
     }
-
+//@ author Matthew Titzer
+// This method takes the list of accounts and writes the to the object file, so that it
+// can be accessed later
     public AccountDatabase writeObject() {
         try {
             File f = new File("DatabaseObjects.ser");
