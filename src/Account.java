@@ -1,7 +1,4 @@
 import java.util.*;
-<<<<<<< HEAD
-public class Account implements AccountMethods{
-=======
 
 /**
  * Account Class
@@ -15,11 +12,12 @@ public class Account implements AccountMethods{
  * @version Nov. 2, 2025
  */
 
-public class Account {
->>>>>>> b2fc16391add2bcbbd0488493d948bdec184eb85
+public class Account implements MovieMethods {
+
     private String username;
     private String password;
     private List<Reservation> reservations;
+    private boolean admin;
 
     /**
      * Make an account with given username, password, and reservations
@@ -31,6 +29,14 @@ public class Account {
         this.username = username;
         this.password = password;
         this.reservations = reservations;
+        admin = false;
+    }
+
+    public Account(String username, String password, List<Reservation> reservations, boolean admin) {
+        this.username = username;
+        this.password = password;
+        this.reservations = reservations;
+        this.admin = admin;
     }
 
     /**
