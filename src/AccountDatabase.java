@@ -168,12 +168,11 @@ public class AccountDatabase implements Serializable {
                 Account myAccount = (Account) ois.readObject();
                 toReturn = toReturn + myAccount.toString();
             }
+            return toReturn;
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (Exception e) {
             e.printStackTrace();
-        } finally {
-            return toReturn;
         }
     }// TODO: find/write JUnit test case to test to see if a/the correct accounts are
     //TODO: written back to the user when both these methods are called
