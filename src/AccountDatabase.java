@@ -99,7 +99,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
         }
         accounts.remove(accounts.indexOf(delete));
     }
-
+/*
     public boolean toFile(String filename) {
         try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)){
             for (Account account : accounts) {
@@ -111,16 +111,16 @@ public class AccountDatabase implements AccountDatabaseInterface {
             return false;
         }
     }
+
+    */
     //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
     //when retrieving it
     //here was my idea for a toFile method:
-    /*
-    public void writeObject() {
+ 
+    public void toObject() {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
             ObjectOutputStream out = new ObjectOutputStream(fos)) {
-            for (int i = 0; i < this.accounts.size(); i++) {
-                out.writeObject(this.accounts.get(i));
-            }
+            out.writeObject(this.accounts);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
             //tentative;
@@ -128,7 +128,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
             e.printStackTrace();
         }
     }
-    */
+   
     
     //@ author Matthew Titzer
     //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
@@ -137,12 +137,10 @@ public class AccountDatabase implements AccountDatabaseInterface {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
              ObjectInputStream ois = new ObjectInputStream(fis);) {
-            
-            for (int i = 0; i < this.accounts.size(); i++) {
-                Account myAccount = (Account) ois.readObject();
-                toReturn = toReturn + myAccount.toString();
+            List<Account> myAccounts = (List<Account>) ois.readObject();
+            for (int i = 0; i < myAccounts.size(); i++) {
+                toReturn = toReturn + myAccounts.get(i).toString();
             }
-            return toReturn;
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (Exception e) {
