@@ -49,7 +49,7 @@ public class Reservation implements ReservationInterface {
      * Used in tandem with toString in Reservation class
      * @param line String created by Reservation's toString method
      */
-    public Reservation(String line) {
+    public Reservation(String line, CinemaHall cinema) throws SeatNotFoundException {
         String row = line.substring(0, line.indexOf(';'));
         line = line.substring(line.indexOf(';') + 1);
         int seatNumber = Integer.parseInt(line.substring(0, line.indexOf(';')));
@@ -67,7 +67,7 @@ public class Reservation implements ReservationInterface {
             int temp = ((row.charAt(0) - 64) * 26) - 1;
             rowIndex = temp + (row.charAt(1) - 64);
         }
-        this.seat = new Seat(row, rowIndex, seatNumber, theaterRoom);
+        this.seat = cinema.getSeat(row, seatNumber);
         this.time = time;
     }
 
