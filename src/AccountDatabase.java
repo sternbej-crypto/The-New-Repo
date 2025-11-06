@@ -114,7 +114,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
     //when retrieving it
     //here was my idea for a toFile method:
-    /*
+
     public void writeObject() {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
             ObjectOutputStream out = new ObjectOutputStream(fos)) {
@@ -128,9 +128,8 @@ public class AccountDatabase implements AccountDatabaseInterface {
             e.printStackTrace();
         }
     }
-    */
     
-    //@ author Matthew Titzer
+    //@author Matthew Titzer, L27
     //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
     //each account stored there via the account toString method
     public String getObject() {
