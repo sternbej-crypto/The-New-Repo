@@ -112,7 +112,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
         }
     }
 
-    //@ author Matthew Titzer
+    //@author Matthew Titzer
     //This method stores the account objects in the DatabaseObjects.ser file
     public void toObject() {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
@@ -127,7 +127,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     }
    
     
-    //@ author Matthew Titzer
+    //@author Matthew Titzer
     //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
     //each account stored there via the account toString method
     public String getObject() {
