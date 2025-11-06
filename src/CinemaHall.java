@@ -74,7 +74,7 @@ public class CinemaHall implements TheaterRoom {
     }
 
     /**
-     * Helper method to generate row labels beyond 'Z'
+     * Method to generate row labels
      * Ex. 26th row would be 'AA', 27th 'AB', etc.
      * Uses recursion to build the additional row labels. 
      * Keeps calling the itself until the rowIndex is less than 26.
@@ -87,7 +87,7 @@ public class CinemaHall implements TheaterRoom {
             return String.valueOf((char) ('A' + rowIndex));
         } else {
             return rowLabelGenerator(rowIndex/26 - 1) + String.valueOf((char) ('A' + (rowIndex % 26)));
-                // Contacatenates the result of the next recursive call with the character for the current rowIndex
+                // Concatenates the result of the next recursive call with the character for the current rowIndex
                 // mod 26
         }
     }

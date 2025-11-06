@@ -1,10 +1,24 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * CS 18000 Group Project -- CinemaHallMovieEventTestCases class
+ *
+ * Class which uses JUnit testing for the CinemaHallMovieEvent class.
+ *
+ * This class creates multiple seat objects in order to conduct a comprehensive set of tests on many of the
+ * CinemaHallMovieEvent methods
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 6, 2025
+ *
+ */
+import java.beans.Transient;
+
 public class CinemaHallMovieEventTestCases {
+
 
     private CinemaHallMovieEvent cinemaHallMovieEvent;
     private CinemaHall cinemaHall;
@@ -12,7 +26,7 @@ public class CinemaHallMovieEventTestCases {
     @BeforeEach
     public void setUp() {
         cinemaHall = new CinemaHall(5, 12, 5);
-        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25");
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25", "Superman", 12.50);
     }
 
     @Test
@@ -80,6 +94,32 @@ public class CinemaHallMovieEventTestCases {
         assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
                 +
                 " 60.");
+    }
+
+    @Test
+    public void testResevationMethodFail4() throws SeatUnavailableException, SeatNotFoundException {
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatReserver("AB", 6));
+
+    }
+
+    @Test
+    public void testSeatCancellationSuccess() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure that seat cancellation works properly
+        cinemaHallMovieEvent.seatReserver("B", 3);
+        assertEquals(59, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 59.");
+
+        cinemaHallMovieEvent.seatCancellation("B", 3);
+        assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 60.(After cancellation)");
+    }
+
+    @Test
+    public void testSeatCancellationFail() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure that seat cancellation throws the SeatNotFoundException when invalid seats are given
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatCancellation("Z", 3));
     }
 
 
