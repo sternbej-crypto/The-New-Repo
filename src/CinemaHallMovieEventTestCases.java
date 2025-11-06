@@ -12,7 +12,7 @@ public class CinemaHallMovieEventTestCases {
     @BeforeEach
     public void setUp() {
         cinemaHall = new CinemaHall(5, 12, 5);
-        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25");
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25", "Superman");
     }
 
     @Test
@@ -80,6 +80,12 @@ public class CinemaHallMovieEventTestCases {
         assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
                 +
                 " 60.");
+    }
+
+    @Test
+    public void testResevationMethodFail4() throws SeatUnavailableException, SeatNotFoundException {
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatReserver("AB", 6));
+
     }
 
 
