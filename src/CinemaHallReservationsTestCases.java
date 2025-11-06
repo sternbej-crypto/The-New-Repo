@@ -21,6 +21,7 @@ public class CinemaHallReservationsTestCases {
 
     @BeforeEach
     public void setUp() {
+        
         cinemaHallReservations = new CinemaHallReservations(12, 30, 20);
     }
 
