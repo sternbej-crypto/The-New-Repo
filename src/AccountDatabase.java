@@ -121,6 +121,13 @@ public class AccountDatabase implements AccountDatabaseInterface {
             for (int i = 0; i < this.accounts.size(); i++) {
                 out.writeObject(this.accounts.get(i));
             }
+
+    //@author Matthew Titzer
+    //This method stores the account objects in the DatabaseObjects.ser file
+    public void toObject() {
+        try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
+            ObjectOutputStream out = new ObjectOutputStream(fos)) {
+            out.writeObject(this.accounts);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
             //tentative;
@@ -136,12 +143,10 @@ public class AccountDatabase implements AccountDatabaseInterface {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
              ObjectInputStream ois = new ObjectInputStream(fis);) {
-            
-            for (int i = 0; i < this.accounts.size(); i++) {
-                Account myAccount = (Account) ois.readObject();
-                toReturn = toReturn + myAccount.toString();
+            List<Account> myAccounts = (List<Account>) ois.readObject();
+            for (int i = 0; i < myAccounts.size(); i++) {
+                toReturn = toReturn + myAccounts.get(i).toString();
             }
-            return toReturn;
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (Exception e) {

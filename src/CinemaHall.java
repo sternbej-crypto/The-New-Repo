@@ -1,5 +1,6 @@
+import java.util.List;
+import java.io.*;
 import java.util.ArrayList;
-
 /**
  * CS 18000 Group Project -- CinemaHall class
  *
@@ -23,7 +24,7 @@ public class CinemaHall implements TheaterRoom {
     protected int seatsPerRow; // Number of seats per row
     protected ArrayList<ArrayList<Seat>> seatsArray; // 2D ArrayList representing the seating arrangement
     protected int totalSeats; // Represents the total amount of seats available in the CinemaHall
-
+    
     /**
      * Constructor to initialize CinemaHall with given theater room number, total rows, and seats per row
      * @param theaterRoomNumber integer representing the theater room number
@@ -38,7 +39,7 @@ public class CinemaHall implements TheaterRoom {
         this.totalSeats = seatsPerRow * totalRows;
         this.seatsArray = new ArrayList<>();
         this.seatsPerRow = seatsPerRow;
-
+        
         // Initialize seats
 
         for (int i = 0; i < totalRows; i++) {
@@ -69,6 +70,7 @@ public class CinemaHall implements TheaterRoom {
         this.seatsArray = new ArrayList<>();
         this.seatsPerRow = -1;
         this.totalSeats = 0;
+        
     }
 
     /**
@@ -233,6 +235,27 @@ public class CinemaHall implements TheaterRoom {
 
     public ArrayList<ArrayList<Seat>> getSeatsArray() {
         return seatsArray;
+    }
+
+    public void movieWrite() {
+        try {
+            File f = new File("CinemaHall" + theaterRoomNumber + ".txt");
+            BufferedWriter bw = new BufferedWriter(new FileWriter(f));
+            List<String> movies = new ArrayList<>();
+
+            for (String movie : this.movies) {
+                movies.add(movie);
+            }
+
+            for (String movie : movies) {
+                bw.write(movie);
+                bw.newLine();
+            }
+            bw.close();
+            
+        } catch (IOException e) {
+            System.out.println("An error occurred while writing to the file: " + e.getMessage());
+        }
     }
 
 }
