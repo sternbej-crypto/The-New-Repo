@@ -14,7 +14,7 @@
  *
  */
 
-public class Seat {
+public class Seat implements Serializable{
     protected String row; // String representing the row of the seat
     protected int rowIndex; // integer representing the index of the row
     protected int seatNumber; // integer representing the seat number
