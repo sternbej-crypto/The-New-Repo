@@ -237,14 +237,19 @@ public class CinemaHall implements TheaterRoom {
         return seatsArray;
     }
 
+
+
+
     public void movieWrite() {
         try {
             File f = new File("CinemaHall" + theaterRoomNumber + ".txt");
+            BufferedReader bfr = new BufferedReader(new FileReader(f));
             BufferedWriter bw = new BufferedWriter(new FileWriter(f));
             List<String> movies = new ArrayList<>();
-
-            for (String movie : this.movies) {
-                movies.add(movie);
+            String line = bfr.readLine();
+            while (line != null) {
+                movies.add(line);
+                line = bfr.readLine();
             }
 
             for (String movie : movies) {
