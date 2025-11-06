@@ -116,9 +116,8 @@ public class AccountDatabase implements AccountDatabaseInterface {
     //here was my idea for a toFile method:
     /*
     public void writeObject() {
-        try {
-            FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
-            ObjectOutputStream out = new ObjectOutputStream(fos);
+        try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
+            ObjectOutputStream out = new ObjectOutputStream(fos)) {
             for (int i = 0; i < this.accounts.size(); i++) {
                 out.writeObject(this.accounts.get(i));
             }
