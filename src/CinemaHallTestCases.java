@@ -2,6 +2,19 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * CS 18000 Group Project -- CinemaHallTest class
+ *
+ * CinemaHallTestClass uses JUnit testing for the CinemaHallTest class
+ *
+ * This class uses Junit testing in order to conduct a comprehensive test on the methods within the CinemaHall object
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 6, 2025
+ *
+ */
+
 public class CinemaHallTestCases {
 
     private CinemaHall hall;
@@ -9,7 +22,8 @@ public class CinemaHallTestCases {
     @BeforeEach
     public void setUp() {
         // Set up a CinemaHall instance before each test
-        hall = new CinemaHall(12, 30, 20);  // Assuming a hall is theater 12, has 30 rows, 20 seats per row
+        hall = new CinemaHall(12, 30, 20);
+        // Assuming a hall is theater 12, has 30 rows, 20 seats per row
     }
 
     @Test

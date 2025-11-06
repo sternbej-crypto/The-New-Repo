@@ -1,12 +1,24 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * CS 18000 Group Project -- CinemaHallMovieEventTestCases class
+ *
+ * Class which uses JUnit testing for the CinemaHallMovieEvent class.
+ *
+ * This class creates multiple seat objects in order to conduct a comprehensive set of tests on many of the
+ * CinemaHallMovieEvent methods
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 6, 2025
+ *
+ */
 import java.beans.Transient;
 
 public class CinemaHallMovieEventTestCases {
+
 
     private CinemaHallMovieEvent cinemaHallMovieEvent;
     private CinemaHall cinemaHall;
