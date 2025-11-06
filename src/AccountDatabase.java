@@ -111,6 +111,27 @@ public class AccountDatabase implements AccountDatabaseInterface {
             return false;
         }
     }
+    //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
+    //when retrieving it
+    //here was my idea for a toFile method:
+    /*
+    public void writeObject() {
+        try {
+            File f = new File("DatabaseObjects.ser"); //can be any file
+            FileReader fr = new FileReader(f);
+            FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser");
+            ObjectOutputStream out = new ObjectOutputStream(fos);
+            for (int i = 0; i < this.accounts.size(); i++) {
+                out.writeObject(this.accounts.get(i));
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            //tentative;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    */
     
     //@ author Matthew Titzer
     //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
@@ -119,8 +140,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
              ObjectInputStream ois = new ObjectInputStream(fis);) {
-            //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
-            //when retrieving it
+            
             for (int i = 0; i < this.accounts.size(); i++) {
                 Account myAccount = (Account) ois.readObject();
                 toReturn = toReturn + myAccount.toString();
