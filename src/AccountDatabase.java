@@ -9,10 +9,10 @@ import java.io.*;
  *
  * @author Jade Driscoll, L27
  *
- * @version Nov. 2, 2025
+ * @version Nov. 4, 2025
  */
 
-public class AccountDatabase implements Serializable {
+public class AccountDatabase implements AccountDatabaseInterface {
     private List<Account> accounts;
 
     /**
@@ -55,20 +55,9 @@ public class AccountDatabase implements Serializable {
         }
     }
 
-    /**
-     * Simple getter for account list
-     * @return list of accounts in AccountDatabase
-     */
     public List<Account> getAccounts() {
         return accounts;
     }
-
-    /**
-     * Checks if an account with the given credentials exists
-     * @param username
-     * @param password
-     * @return true if the account exists, false if it does not
-     */
 
     public boolean isLoginValid(String username, String password) {
         //Returns true if username and password match existing account
@@ -83,12 +72,7 @@ public class AccountDatabase implements Serializable {
         return false;
     }
 
-    /**
-     * Gets account based on a username and password input
-     * @param username
-     * @param password
-     * @return Account matching the given username and password, or blank account
-     */
+
     public Account getAccount(String username, String password) throws AccountNotFoundException {
         //returns the account with the given username and password
         //if no account exists, returns blank (new) account
@@ -108,11 +92,7 @@ public class AccountDatabase implements Serializable {
         }
     }
 
-    /**
-     * Deletes an account from the AccountDatabase.
-     * @param delete Account to be deleted.
-     * @throws AccountNotFoundException If account is not in the database, it throws this exception.
-     */
+
     public void deleteAccount(Account delete) throws AccountNotFoundException {
         if (!accounts.contains(delete)) {
             throw new AccountNotFoundException("Error: Account Not Found");
@@ -120,12 +100,6 @@ public class AccountDatabase implements Serializable {
         accounts.remove(accounts.indexOf(delete));
     }
 
-    /**
-     * Writes all accounts in the AccountDatabase to a file
-     * Formatted in accordance to Account's toString method, with each account on a new line
-     * @param filename Filename (including extension) to write the accounts to
-     * @return Returns true if write is successful. Returns false if an error is thrown
-     */
     public boolean toFile(String filename) {
         try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)){
             for (Account account : accounts) {
@@ -137,44 +111,4 @@ public class AccountDatabase implements Serializable {
             return false;
         }
     }
-//@ author Matthew Titzer
-// This method takes the list of accounts and writes the to the object file, so that it
-// can be accessed later
-    public void writeObject() {
-        try {
-            File f = new File("DatabaseObjects.ser");
-            FileReader fr = new FileReader(f);
-            FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser");
-            ObjectOutputStream out = new ObjectOutputStream(fos);
-            for (int i = 0; i < this.accounts.size(); i++) {
-                out.writeObject(this.accounts.get(i));
-            }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-            //tentative;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    //@ author Matthew Titzer
-    //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
-    //each account stored there via the account toString method
-    public String getObject() {
-        String toReturn = "";
-        try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
-            for (int i = 0; i < this.accounts.size(); i++) {
-                Account myAccount = (Account) ois.readObject();
-                toReturn = toReturn + myAccount.toString();
-            }
-            return toReturn;
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }// TODO: find/write JUnit test case to test to see if a/the correct accounts are
-    //TODO: written back to the user when both these methods are called
-
 }
