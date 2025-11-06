@@ -8,7 +8,7 @@
  * @version Nov. 4, 2025
  */
 
-public class Reservation {
+public class Reservation implements ReservationInterface {
     private Seat seat;
     private String time;
     private double price;
@@ -71,61 +71,30 @@ public class Reservation {
         this.time = time;
     }
 
-    /**
-     * Getter for a reservation's seat
-     * @return The reservation's seat
-     */
     public Seat getSeat() {
         return seat;
     }
 
-    /**
-     * Getter for a reservation's time
-     * @return The reservation's time
-     */
     public String getTime() {
         return time;
     }
 
-    /**
-     * Getter for the price paid for a reservation
-     * @return Price paid
-     */
     public double getPrice() {
         return price;
     }
-
-    /**
-     * Setter to set a reservation's seat
-     * @param seat Seat of reservation
-     */
 
     public void setSeat(Seat seat) {
         this.seat = seat;
     }
 
-    /**
-     * Setter to set a reservation's time
-     * @param time Time of reservation
-     */
     public void setTime(String time) {
         this.time = time;
     }
 
-    /**
-     * Setter to set a reservation's price
-     * Will likely go unused
-     * @param price Price of reservation
-     */
     public void setPrice(double price) {
         this.price = price;
     }
 
-    /**
-     * Converts a reservation to a string
-     * Price is listed as a double with two decimals (ex.: x.xx), no $
-     * @return String in this format: [row];[seatNumber];[time];[theaterRoom];[price]
-     */
     public String toString() {
         return seat.getRow() + ";" + seat.getSeatNumber() + ";" + time + ";" + seat.getTheaterRoomNumber() +
                 String.format("%.2f", price);

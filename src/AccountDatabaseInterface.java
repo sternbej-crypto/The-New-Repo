@@ -1,5 +1,14 @@
 import java.util.*;
-import java.io.*;
+
+/**
+ * AccountDatabaseInterface
+ *
+ * Interface containing methods used by AccountDatabase
+ *
+ * @author Jade Driscoll, L27
+ *
+ * @version Nov. 5, 2025
+ */
 public interface AccountDatabaseInterface {
     /**
      * Simple getter for account list
