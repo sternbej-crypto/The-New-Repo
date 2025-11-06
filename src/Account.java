@@ -9,10 +9,10 @@ import java.util.*;
  *
  * @author Jade Driscoll, L27
  *
- * @version Nov. 4, 2025
+ * @version Nov. 5, 2025
  */
 
-public class Account implements MovieMethods {
+public class Account implements AccountsInterface {
 
     private String username;
     private String password;
@@ -78,66 +78,39 @@ public class Account implements MovieMethods {
 
     }
 
-    /**
-     * Getter for Account Username
-     * @return username
-     */
+
     public String getUsername() {
         return username;
     }
 
-    /**
-     * Getter for Account Password
-     * @return password
-     */
     public String getPassword() {
         return password;
     }
 
-    /**
-     * Simple getter for an account's reservations
-     * @return a Seat List containing all of an account's reserved seats
-     */
     public List<Reservation> getReservations() {
         return reservations;
     }
 
-    /**
-     * Getter for if an Account has admin privileges
-     * @return True for admin, false if not
-     */
     public boolean isAdmin() {
         return admin;
     }
 
-    /**
-     * Setter method for password
-     * @param password New Password
-     */
     public void setPassword(String password) {
         this.password = password;
     }
 
-    /**
-     * Setter method for username
-     * @param username New Username
-     */
     public void setUsername(String username) {
         this.username = username;
     }
 
-    /**
-     * Setter method for admin privileges
-     * @param admin True for admin, false for user
-     */
+    public void setReservations(List<Reservation> reservations) {
+        this.reservations = reservations;
+    }
+
     public void setAdmin(boolean admin) {
         this.admin = admin;
     }
 
-    /**
-     * Converts Account to String
-     * @return [username]|[password]|[reservation1Seat];[r2Seat];...;|
-     */
     public String toString() {
         String s = username + "|" + password + "|";
         for (int i = 0; i < reservations.size(); i++) {
