@@ -35,6 +35,7 @@ public class ReservationTestCases {
 
     @Test
     public void checkReservation() {
-        assertTrue (reservation1.getSeat().equals(seat1), "Seats should equal each other but don't");
+        assertTrue (reservation1.getSeat().equals(seat1), "Reservation has: " +
+                reservation1.getSeat().toString() + "but Seat has:" + seat1.toString());
     }
 }
