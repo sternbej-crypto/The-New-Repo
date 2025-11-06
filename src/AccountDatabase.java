@@ -119,6 +119,8 @@ public class AccountDatabase implements AccountDatabaseInterface {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
              ObjectInputStream ois = new ObjectInputStream(fis);) {
+            //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
+            //when retrieving it
             for (int i = 0; i < this.accounts.size(); i++) {
                 Account myAccount = (Account) ois.readObject();
                 toReturn = toReturn + myAccount.toString();
