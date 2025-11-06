@@ -117,9 +117,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     /*
     public void writeObject() {
         try {
-            File f = new File("DatabaseObjects.ser"); //can be any file
-            FileReader fr = new FileReader(f);
-            FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser");
+            FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
             ObjectOutputStream out = new ObjectOutputStream(fos);
             for (int i = 0; i < this.accounts.size(); i++) {
                 out.writeObject(this.accounts.get(i));
