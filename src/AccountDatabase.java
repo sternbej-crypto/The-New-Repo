@@ -111,4 +111,25 @@ public class AccountDatabase implements AccountDatabaseInterface {
             return false;
         }
     }
+    
+    //@ author Matthew Titzer
+    //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
+    //each account stored there via the account toString method
+    public String getObject() {
+        String toReturn = "";
+        try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis);) {
+            for (int i = 0; i < this.accounts.size(); i++) {
+                Account myAccount = (Account) ois.readObject();
+                toReturn = toReturn + myAccount.toString();
+            }
+            return toReturn;
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return toReturn;
+        }
+    }
 }
