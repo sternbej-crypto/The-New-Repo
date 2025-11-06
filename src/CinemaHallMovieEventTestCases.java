@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @version November 6, 2025
  *
  */
+import java.beans.Transient;
 
 public class CinemaHallMovieEventTestCases {
 
@@ -25,7 +26,7 @@ public class CinemaHallMovieEventTestCases {
     @BeforeEach
     public void setUp() {
         cinemaHall = new CinemaHall(5, 12, 5);
-        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25", "Superman");
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25", "Superman", 12.50);
     }
 
     @Test
@@ -99,6 +100,26 @@ public class CinemaHallMovieEventTestCases {
     public void testResevationMethodFail4() throws SeatUnavailableException, SeatNotFoundException {
         assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatReserver("AB", 6));
 
+    }
+
+    @Test
+    public void testSeatCancellationSuccess() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure that seat cancellation works properly
+        cinemaHallMovieEvent.seatReserver("B", 3);
+        assertEquals(59, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 59.");
+
+        cinemaHallMovieEvent.seatCancellation("B", 3);
+        assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
+                +
+                " 60.(After cancellation)");
+    }
+
+    @Test
+    public void testSeatCancellationFail() throws SeatUnavailableException, SeatNotFoundException {
+        // Test to ensure that seat cancellation throws the SeatNotFoundException when invalid seats are given
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatCancellation("Z", 3));
     }
 
 

@@ -19,12 +19,14 @@ public class CinemaHallMovieEvent {
     protected CinemaHallReservations cinemaHallReservations; // CinemaHall object to represent the
     // cinemaObject that the movie is taking place in
     // Need to implement a Event time
-    protected int movieLength; // integer represents the length of the movie(minutes)
+    protected int movieLength; // integer represents the length of the movie(minutes)end
     protected int availableSeats; // integer represents the amount of unbooked seats in the event
     protected String startTime; // String value which represents the time the movie starts
     protected String endTime; // String value which represents the time the movie ends
     protected String date; // String value which represents the date
     protected String movieName; // String value which represents the name of the movie being played
+    protected double baseTicketPrice; // double value which represents the base ticket price for the movie event
+    protected double currentTicketPrice; // double value which represents the current ticket price for the movie event
 
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
@@ -32,7 +34,7 @@ public class CinemaHallMovieEvent {
      * @param movieLength // integer representation of the length of the movie(minutes)
      */
 
-    public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date, String movieName) {
+    public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date, String movieName, double baseTicketPrice) {
         int theaterNumber = cinemaHall.getTheaterRoomNumber();
         int theaterRows = cinemaHall.getTotalRows();
         int theaterSeatsPerRow = cinemaHall.getSeatsPerRow();
@@ -44,6 +46,38 @@ public class CinemaHallMovieEvent {
         this.startTime = startTime;
         this.date = date;
         this.movieName = movieName;
+        this.baseTicketPrice = baseTicketPrice;
+        this.endTime = endTimeCalculator(startTime, movieLength);
+        
+    }
+
+    /**
+     * Method which calculates the end time from the startTime string the the movieLength(in minutes)
+     * Ex. A movie with a length of 90 minutes with a startTime of 11:30 should end at 12:00
+     * Ex. A movie with a length of 85 minutes whith a start time of 12:00 ends at 13:25
+     * @param startTime String which represents the start time of the movie
+     * @param movieLength integer which represents the length of the movie in minutes
+     * @return String the end time of the movie in HH:mm format
+     */
+
+    public String endTimeCalculator(String startTime, int movieLength) {
+
+        String[] timeParts = startTime.split(":");
+        int startHour = Integer.parseInt(timeParts[0]);
+        int startMinute = Integer.parseInt(timeParts[1]);
+
+        // Add the movie length to the start time in minutes
+        int totalMinutes = startHour * 60 + startMinute + movieLength;
+
+        // Calculate the end hour and minute
+        int endHour = totalMinutes / 60;
+        int endMinute = totalMinutes % 60;
+
+        // Adjust the hour if it exceeds 23 (wrap around for 24-hour format)
+        endHour = endHour % 24;
+
+        // Return the end time in HH:mm format
+        return String.format("%02d:%02d", endHour, endMinute);
     }
 
     /**
@@ -109,12 +143,80 @@ public class CinemaHallMovieEvent {
 
     }
 
+    /**
+     * Method cancels a seat reservation in the cinemaHallReservations field
+     * @param row row of the Seat
+     * @param seatNumber number of the seat
+     * @throws SeatNotFoundException Seat was not found/did not exist
+     * @throws SeatUnavailableException Seat was not reserved and could not be cancelled
+     */
+
+    public void seatCancellation(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
+        cinemaHallReservations.cancelBooking(row, seatNumber);
+        availableSeats = cinemaHallReservations.getAvailableSeats();
+    }
+
+    /**
+     * Simple getter method which returns the movie name
+     * @return String value which represents the name of the movie being played
+     */
+
     public String getMovieName() {
         return movieName;
     }
 
+    /**
+     * Simple setter method which sets the movie name
+     * @param movieName String value which represents the name of the movie being played
+     */
+
     public void setMovieName(String movieName) {
         this.movieName = movieName;
+    }
+
+    /**
+     * Simple getter method to get the CinemaHallReservations object
+     * @return CinemaHallReservations object
+     */
+
+    public CinemaHallReservations getCinemaHallResevations() {
+        return cinemaHallReservations;
+    }
+
+    /**
+     * Simple getter method which returns the base ticket price for the movie event
+     * @return double value which represents the base ticket price for the movie event
+     */
+
+    public double getBaseTicketPrice() {
+        return baseTicketPrice;
+    }
+
+    /**
+     * Simple setter method which sets the base ticket price for the movie event
+     * @param baseTicketPrice double value which represents the base ticket price for the movie event
+     */
+
+    public void setBaseTicketPrice(double baseTicketPrice) {
+        this.baseTicketPrice = baseTicketPrice;
+    }
+
+    /**
+     * Simple getter method which returns the current ticket price for the movie event
+     * @return double value which represents the current ticket price for the movie event
+     */
+
+    public double getCurrentTicketPrice() {
+        return currentTicketPrice;
+    }
+
+    /**
+     * Simple getter method which returns the end time for the movie event
+     * @return String value in HH:MM which represents the end time of the movie
+     */
+
+    public String getEndtimeString() {
+        return endTime;
     }
 
 
