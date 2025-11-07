@@ -238,6 +238,7 @@ public class CinemaHall implements TheaterRoom {
     }
 
 
+    //TODO: Add a comment that explains what the purpose of the methods and what it is for
 
 
     public void movieWrite() {

@@ -14,7 +14,7 @@ import java.util.*;
  * @version Nov. 4, 2025
  */
 
-/**
+
 public class ReservationTestCases {
     private Reservation reservation1;
     private Reservation reservation2;
@@ -41,8 +41,7 @@ public class ReservationTestCases {
     public void checkReservation() {
             assertTrue(reservation1.getSeat().equals(seat1), "Reservation has: " +
                     reservation1.getSeat().toString() + "but Seat has:" + seat1.toString());
-            assertThrows(SeatNotFoundException.class, () -> reservatio
+            assertThrows(SeatNotFoundException.class, () -> reservation);
         }
 
 }
-**/
