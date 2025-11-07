@@ -1,0 +1,92 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.*;
+
+/**
+ * CS 18000 Group Project -- CinemaHallMovieScheduleTest class
+ *
+ * Class which uses JUnit testing for the CinemaHallMovieSchedule class.
+ *
+ * This class creates multiple seat objects in order to conduct a comprehensive set of tests on many of the
+ * CinemaHallMovieSchedule methods
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 6, 2025
+ *
+ */
+
+public class CinemaHallMovieScheduleTest {
+    // Fields for three CinemaHall Objects
+    private CinemaHall cinemaHall1;
+    private CinemaHall cinemaHall2;
+    private CinemaHall cinemaHall3;
+
+    // Fields for the five cinemaHall objects
+    private CinemaHallMovieEvent cinemaHallMovieEvent;
+    private CinemaHallMovieEvent cinemaHallMovieEvent2;
+    private CinemaHallMovieEvent cinemaHallMovieEvent3;
+    private CinemaHallMovieEvent cinemaHallMovieEvent4;
+    private CinemaHallMovieEvent cinemaHallMovieEvent5;
+
+    // ArrayList which holds cinemaHallMovieVetns
+    private ArrayList<CinemaHallMovieEvent> cinemaHallMovieEvents;
+
+    // Cinema Hall Movie Schedule
+    private CinemaHallMovieSchedule cinemaHallMovieSchedule;
+
+    @BeforeEach
+    public void setUp() {
+        cinemaHall1 = new CinemaHall(1, 12, 5);
+        cinemaHall2 = new CinemaHall(2, 12, 5);
+        cinemaHall3 = new CinemaHall(3, 12, 5);
+
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall1, 75, "15:45", "10-25-25",
+                "Superman", 12.50);
+        cinemaHallMovieEvent2 = new CinemaHallMovieEvent(cinemaHall2, 100, "13:45",
+                "10-25-25", "Fallen Empire", 12.75);
+        cinemaHallMovieEvent3 = new CinemaHallMovieEvent(cinemaHall3, 75, "15:45", "10-25-25",
+                "Superman", 12.50);
+        cinemaHallMovieEvent4 = new CinemaHallMovieEvent(cinemaHall1, 86, "8:45", "10-25-25",
+                "Once More", 11.50);
+        cinemaHallMovieEvent5 = new CinemaHallMovieEvent(cinemaHall2, 75, "18:45", "10-25-25",
+                "Jade's Minion Memes ", 13.99);
+
+        cinemaHallMovieEvents = new ArrayList();
+        cinemaHallMovieEvents.add(cinemaHallMovieEvent);
+        cinemaHallMovieEvents.add(cinemaHallMovieEvent2);
+        cinemaHallMovieEvents.add(cinemaHallMovieEvent3);
+        cinemaHallMovieEvents.add(cinemaHallMovieEvent4);
+        cinemaHallMovieEvents.add(cinemaHallMovieEvent5);
+        File movieTestFile = new File("MovieTest.txt");
+
+        cinemaHallMovieSchedule = new CinemaHallMovieSchedule(cinemaHallMovieEvents, movieTestFile);
+    }
+
+    @Test
+    public void testCinemaHallMovieSchedule() {
+        CinemaHallMovieEvent test1 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Superman","10-" +
+                        "25-25",
+                "15:45");
+        CinemaHallMovieEvent test2 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Fallen Empire",
+                "10-25-25", "13:45");
+        assertEquals(cinemaHallMovieEvent, test1, "This Event should equal the test case event!");
+        assertEquals(cinemaHallMovieEvent2, test2, "This Event should equal the test case event!");
+    }
+
+    @Test void testFindCinemaHallMovieEventFail1() {
+        assertThrows(CinemaHallEventNotFoundException.class, () -> cinemaHallMovieSchedule
+                        .findCinemaHallMovieEvent("Jade's Memes", "NOT A REAL DATE",
+                                "NOT A REAL TIME"),
+                "Make sure that CinemaHallMovieEvent is " +
+                "throwing the right Exception(CinemaHallEventNotFoundException)!");
+    }
+
+
+
+}
