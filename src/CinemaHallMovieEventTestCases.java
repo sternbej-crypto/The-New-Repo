@@ -15,7 +15,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * @version November 6, 2025
  *
  */
-import java.beans.Transient;
 
 public class CinemaHallMovieEventTestCases {
 
@@ -26,7 +25,8 @@ public class CinemaHallMovieEventTestCases {
     @BeforeEach
     public void setUp() {
         cinemaHall = new CinemaHall(5, 12, 5);
-        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25", "Superman", 12.50);
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25",
+                "Superman", 12.50);
     }
 
     @Test
