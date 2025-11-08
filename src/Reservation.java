@@ -8,7 +8,7 @@
  * @version Nov. 4, 2025
  */
 
-public class Reservation implements ReservationInterface, Serializable {
+public class Reservation implements ReservationInterface { // TODO: add serializable
     private Seat seat;
     private String time;
     private double price;

@@ -17,6 +17,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
 
     /**
      * Constructor with parameter to add accounts
+     *
      * @param accounts
      */
     public AccountDatabase(List<Account> accounts) {
@@ -33,6 +34,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     /**
      * Creates AccountDatabase from file generated in toFile
      * If an error is caught, creates a new (blank) AccountDatabase
+     *
      * @param file File to read from
      */
     public AccountDatabase(String file) {
@@ -101,7 +103,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     }
 
     public boolean toFile(String filename) {
-        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)){
+        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)) {
             for (Account account : accounts) {
                 pw.println(account.toString());
             }
@@ -111,6 +113,10 @@ public class AccountDatabase implements AccountDatabaseInterface {
             return false;
         }
     }
+}
+  //TODO: fix/add functionality to the actual saving part of the program
+  // Current code does not compile so it is commented out right now
+    /**
     //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
     //when retrieving it
     //here was my idea for a toFile method:
@@ -156,3 +162,4 @@ public class AccountDatabase implements AccountDatabaseInterface {
         }
     }
 }
+     **/

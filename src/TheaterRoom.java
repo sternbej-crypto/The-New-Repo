@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * CS 18000 Group Project -- TheaterRoom interface
  *
@@ -7,20 +9,41 @@
  *
  * @author Jacob Young, L27
  *
- * @version November 2, 2025
+ * @version November 8, 2025
  *
  */
 
 public interface TheaterRoom {
     // Interface for managing theater room functionalities. 
-    
-    void displaySeatingChart(); // Display the seating arrangement, prints the output to the console
-    String rowLabelGenerator(int rowIndex); // Generates row labels. For rows beyond 26, will generate them as such.
-    // Ex. 27th row would be 'AA', 28th 'AB', etc.
-    Seat getSeat(String row, int seat) throws SeatNotFoundException; // Get details of a specific seat,
-    // returns seat details as a String.
-    // Must throw a SeatNotFoundException if it does not exist
-    String getSeatString(String row, int seat); // Get details of a specific seat using row index, returns seat
-    // details as a String.
+
+    // Gets a specific seat object based on row label and seat number
+    Seat getSeat(String row, int seat) throws SeatNotFoundException;
+
+    // Returns the seat information as a String
+    String getSeatString(String row, int seat);
+
+    // Displays the entire seating chart for the cinema hall
+    void displaySeatingChart();
+
+    // Returns the theater room number
+    int getTheaterRoomNumber();
+
+    // Checks if the given CinemaHall object is the same as this one
+    boolean checkIfSameCinemaHall(CinemaHall cinemaHall);
+
+    // Returns the total number of seats in the cinema hall
+    int getTotalSeats();
+
+    // Returns how many seats there are per row
+    int getSeatsPerRow();
+
+    // Returns the total number of rows in the cinema hall
+    int getTotalRows();
+
+    // Returns the 2D seat array representing all seats in the cinema hall
+    ArrayList<ArrayList<Seat>> getSeatsArray();
+
+    // Writes the movie information for this cinema hall to a file
+    void movieWrite();
 
 }
