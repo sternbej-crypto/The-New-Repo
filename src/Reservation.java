@@ -56,11 +56,11 @@ public class Reservation implements ReservationInterface, Serializable {
         line = line.substring(line.indexOf(';') + 1);
         int seatNumber = Integer.parseInt(line.substring(0, line.indexOf(';')));
         line = line.substring(line.indexOf(';') + 1);
-        String time = line.substring(0, line.indexOf(';'));
+        time = line.substring(0, line.indexOf(';'));
         line = line.substring(line.indexOf(';') + 1);
-        int theaterRoom = Integer.parseInt(line.substring(0), line.indexOf(';'));
+        int theaterRoom = Integer.parseInt(line.substring(0, line.indexOf(';')));
         line = line.substring(line.indexOf(';') + 1);
-        double price = Double.parseDouble(line);
+        price = Double.parseDouble(line);
         int rowIndex = -1;
         if (row.length() == 1) {
             char rowLetter = row.charAt(0);
