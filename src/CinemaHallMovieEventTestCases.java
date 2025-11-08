@@ -122,5 +122,36 @@ public class CinemaHallMovieEventTestCases {
         assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatCancellation("Z", 3));
     }
 
+    @Test
+    public void testSeatLock() throws SeatUnavailableException, SeatNotFoundException {
+
+        CinemaHallReservations theaterTest = cinemaHallMovieEvent.getCinemaHallResevations();
+        cinemaHallMovieEvent.seatLock("C", 4);
+
+        Seat seat = theaterTest.getSeat("C", 4);
+        assertTrue(seat.isLockedOut(), "Seat should be locked out!");
+        theaterTest.displaySeatingChart();
+    }
+
+    @Test
+    public void testSeatLockFail1() throws SeatUnavailableException, SeatNotFoundException {
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatLock("Z", 4));
+    }
+
+    @Test
+    public void testBookOnLockedSeat() throws SeatUnavailableException, SeatNotFoundException {
+        cinemaHallMovieEvent.seatLock("B", 4);
+        cinemaHallMovieEvent.seatLock("C", 4);
+        cinemaHallMovieEvent.seatReserver("B", 6);
+        CinemaHallReservations theaterTest = cinemaHallMovieEvent.getCinemaHallResevations();
+        theaterTest.displaySeatingChart();
+
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4));
+
+    }
+
+
+
+
 
 }

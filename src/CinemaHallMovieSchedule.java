@@ -16,10 +16,11 @@ import java.util.*;
  *
  */
 
-public class CinemaHallMovieSchedule {
+public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface {
 
     ArrayList<CinemaHallMovieEvent> movieEvents;
     File movieFile;
+
 
 
     /**
@@ -100,12 +101,5 @@ public class CinemaHallMovieSchedule {
     public void removeMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.remove(event);
     }
-
-
-
-
-
-
-
     
 }

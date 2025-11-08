@@ -30,6 +30,7 @@ public class CinemaHallReservationsTestCases {
         cinemaHallReservations.bookSeats("B", 6);
         assertEquals(cinemaHallReservations.getTotalSeats() - 1, cinemaHallReservations.getAvailableSeats(),
                 "Should have 599 seats left");
+        cinemaHallReservations.displaySeatingChart();
 
     }
 
@@ -65,9 +66,12 @@ public class CinemaHallReservationsTestCases {
         assertThrows(SeatNotFoundException.class, () -> cinemaHallReservations.bookSeats("AZ", 5));
     }
 
+    @Test
     public void seatDoesntExistsTestFail(){
         assertThrows(SeatNotFoundException.class, () -> cinemaHallReservations.isSeatAvailable("AZ", 5));
     }
+
+
 
 
 }

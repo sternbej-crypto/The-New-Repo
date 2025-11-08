@@ -81,10 +81,6 @@ public class CinemaHallDriver {
         } catch (IOException e) {
             System.out.println("An error occurred while reading the file: " + e.getMessage());
         }
-
-
-
-
     }
 }
 
