@@ -12,7 +12,7 @@ import java.io.*;
  * @version Nov. 4, 2025
  */
 
-public class AccountDatabase implements AccountDatabaseInterface {
+public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     private List<Account> accounts;
 
     /**
