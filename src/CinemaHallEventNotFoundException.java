@@ -9,7 +9,6 @@
  * @version Nov. 8, 2025
  */
 
-
 public class CinemaHallEventNotFoundException extends RuntimeException {
     public CinemaHallEventNotFoundException(String message) {
         super(message);
