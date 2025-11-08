@@ -17,6 +17,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
 
     /**
      * Constructor with parameter to add accounts
+     *
      * @param accounts
      */
     public AccountDatabase(List<Account> accounts) {
@@ -33,6 +34,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     /**
      * Creates AccountDatabase from file generated in toFile
      * If an error is caught, creates a new (blank) AccountDatabase
+     *
      * @param file File to read from
      */
     public AccountDatabase(String file) {
@@ -101,7 +103,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     }
 
     public boolean toFile(String filename) {
-        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)){
+        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)) {
             for (Account account : accounts) {
                 pw.println(account.toString());
             }
@@ -117,42 +119,47 @@ public class AccountDatabase implements AccountDatabaseInterface {
 
     public void writeObject() {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
-            ObjectOutputStream out = new ObjectOutputStream(fos)) {
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
             for (int i = 0; i < this.accounts.size(); i++) {
                 out.writeObject(this.accounts.get(i));
             }
-
-    //@author Matthew Titzer
-    //This method stores the account objects in the DatabaseObjects.ser file
-    public void toObject() {
-        try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
-            ObjectOutputStream out = new ObjectOutputStream(fos)) {
-            out.writeObject(this.accounts);
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
-            //tentative;
-        } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
-    
-    //@author Matthew Titzer, L27
-    //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
-    //each account stored there via the account toString method
-    public String getObject() {
-        String toReturn = "";
-        try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
-            List<Account> myAccounts = (List<Account>) ois.readObject();
-            for (int i = 0; i < myAccounts.size(); i++) {
-                toReturn = toReturn + myAccounts.get(i).toString();
+            //@author Matthew Titzer
+            //This method stores the account objects in the DatabaseObjects.ser file
+            public void toObject () {
+                try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
+                     ObjectOutputStream out = new ObjectOutputStream(fos)) {
+                    out.writeObject(this.accounts);
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                    //tentative;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            return toReturn;
+
+            //@author Matthew Titzer, L27
+            //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
+            //each account stored there via the account toString method
+            public String getObject() {
+                String toReturn = "";
+                try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
+                     ObjectInputStream ois = new ObjectInputStream(fis);) {
+                    List<Account> myAccounts = (List<Account>) ois.readObject();
+                    for (int i = 0; i < myAccounts.size(); i++) {
+                        toReturn = toReturn + myAccounts.get(i).toString();
+                    }
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } finally {
+                    return toReturn;
+                }
+            }
         }
-    }
-}
