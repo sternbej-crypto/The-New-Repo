@@ -1,4 +1,3 @@
-import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -13,7 +12,7 @@ import java.util.*;
  * @version Nov. 5, 2025
  */
 
-public class Account implements AccountsInterface {
+public class Account implements AccountInterface {
 
     private String username;
     private String password;
@@ -96,12 +95,12 @@ public class Account implements AccountsInterface {
         return admin;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public void setReservations(List<Reservation> reservations) {

@@ -46,8 +46,6 @@ public class Reservation implements ReservationInterface, Serializable {
         time = "";
     }
 
-
-
     /**
      * Constructor to create a reservation from a String
      * Used in tandem with toString in Reservation class
