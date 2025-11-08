@@ -2,11 +2,13 @@ import java.util.Scanner;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.time.Clock;
+
 /* 
  * 
  * 
 */
+
+//TODO: Add a Javadoc header similar to the other classes
 
 public class CinemaHallDriver {
     public static void main(String[] args) {
@@ -31,8 +33,8 @@ public class CinemaHallDriver {
         CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
         CinemaHallReservations cinemaHallReservations = new CinemaHallReservations(theaterRoomNumber, totalRows, seatsPerRow);
         Reservation reservation = new Reservation();
-        File movieFile = new File("Movies.txt");
-        BufferedReader br = new BufferedReader(new FileReader("Movies.txt"));
+        File movieFile = new File(".vscode/Movies.txt");
+        BufferedReader br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
         String line = br.readLine();
         while (line != null) {
             movieList.add(line);
@@ -49,6 +51,10 @@ public class CinemaHallDriver {
         }
 
         System.out.println("Enter Movie Name from the list above: ");
+        for (String movie : movieList) {
+            String[] ma = movie.split(",");
+            System.out.println(ma[0]);
+        }
         String movieName = scanner.nextLine();
         for (int i = 0; i < movieList.size(); i++) {
             String[] ma = movieList.get(i).split(",");
@@ -69,7 +75,8 @@ public class CinemaHallDriver {
 
         System.out.println("Enter Movie Date: (e.g., 2023-11-25): ");
         String date = scanner.nextLine();
-        CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime, date);
+        CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime, date, movieName, 10);
+
         br.close();
         } catch (IOException e) {
             System.out.println("An error occurred while reading the file: " + e.getMessage());

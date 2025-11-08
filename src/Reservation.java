@@ -8,7 +8,7 @@
  * @version Nov. 4, 2025
  */
 
-public class Reservation implements ReservationInterface {
+public class Reservation implements ReservationInterface, Serializable {
     private Seat seat;
     private String time;
     private double price;
@@ -43,6 +43,8 @@ public class Reservation implements ReservationInterface {
         seat = new Seat();
         time = "";
     }
+
+
 
     /**
      * Constructor to create a reservation from a String

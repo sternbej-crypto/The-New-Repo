@@ -31,7 +31,7 @@ public class CinemaHallMovieEvent {
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
      * @param cinemaHall cinemaHall object of where the event takes place
-     * @param movieLength // integer representation of the length of the movie(minutes)
+     * @param movieLength integer representation of the length of the movie(minutes)
      */
 
     public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date, String movieName, double baseTicketPrice) {
@@ -139,8 +139,6 @@ public class CinemaHallMovieEvent {
         cinemaHallReservations.bookSeats(row, seatNumber);
         availableSeats = cinemaHallReservations.getAvailableSeats();
         return cinemaHallReservations.getSeat(row, seatNumber);
-
-
     }
 
     /**

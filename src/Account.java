@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -12,7 +13,7 @@ import java.util.*;
  * @version Nov. 5, 2025
  */
 
-public class Account implements AccountsInterface, Serializable {
+public class Account implements AccountsInterface {
 
     private String username;
     private String password;
