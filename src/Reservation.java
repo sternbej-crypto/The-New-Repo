@@ -1,3 +1,5 @@
+import java.io.Serializable;
+
 /**
  * Reservation class
  *
@@ -5,7 +7,7 @@
  *
  * @author Jade Driscoll, L27
  *
- * @version Nov. 4, 2025
+ * @version Nov. 8, 2025
  */
 
 public class Reservation implements ReservationInterface, Serializable {
@@ -43,8 +45,6 @@ public class Reservation implements ReservationInterface, Serializable {
         seat = new Seat();
         time = "";
     }
-
-
 
     /**
      * Constructor to create a reservation from a String

@@ -1,7 +1,7 @@
 import java.util.*;
 
 /**
- * AccountsInterface
+ * AccountInterface
  *
  * Methods used in Account.java
  *
@@ -9,7 +9,7 @@ import java.util.*;
  *
  * @version Nov. 5, 2025
  */
-public interface AccountsInterface {
+public interface AccountInterface {
 
     /**
      * Getter for Account Username

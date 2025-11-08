@@ -3,11 +3,11 @@ import java.util.*;
 /**
  * AccountDatabaseInterface
  *
- * Interface containing methods used by AccountDatabase
+ * Interface containing methods used by AccountDatabase.java
  *
  * @author Jade Driscoll, L27
  *
- * @version Nov. 5, 2025
+ * @version Nov. 8, 2025
  */
 public interface AccountDatabaseInterface {
     /**
@@ -42,4 +42,23 @@ public interface AccountDatabaseInterface {
      * @return Returns true if write is successful. Returns false if an error is thrown
      */
     public boolean toFile(String filename);
+
+    /**
+     * This method only calls toObject and is still in the program for legacy compatibility.
+     * See documentation for toObject below.
+     */
+    public void writeObject();
+
+    /**
+     * This method stores the account objects in the DatabaseObjects.ser file
+     * @author Matthew Titzer, L27
+     */
+    public void toObject();
+    
+    /**
+     * This method accesses the account objects stored in DatabaseObjects.ser and returns them
+     * @return Returns each account stored there via the account toString method
+     * @author Matthew Titzer, L27
+     */
+    public String getObject();
 }
