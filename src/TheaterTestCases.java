@@ -3,6 +3,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 
+/**
+ * CS 18000 Group Project -- Theater Test class
+ *
+ * Test cases to check various methods in Theater.java
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 8, 2025
+ *
+ */
 
 public class TheaterTestCases {
 

@@ -9,6 +9,7 @@ import java.util.List;
 */
 
 //TODO: Add a Javadoc header similar to the other classes
+//TODO: Add a interface which this class implements
 
 public class CinemaHallDriver {
     public static void main(String[] args) {
@@ -81,6 +82,9 @@ public class CinemaHallDriver {
         } catch (IOException e) {
             System.out.println("An error occurred while reading the file: " + e.getMessage());
         }
+
+        // TODO: needs to add operational hours
+        // TODO: Needs a way to be able to lockout seats for specific movie events(Methods already implemented)
     }
 }
 
