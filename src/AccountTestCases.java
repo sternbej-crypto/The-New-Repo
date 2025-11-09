@@ -4,7 +4,19 @@ import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
-// TODO: Add a Java doc
+/**
+ * CS 18000 Group Project -- AccountTestCases class
+ *
+ * Class which uses JUnit testing for the AccountTestCases class.
+ *
+ * This class creates account objects and does a compressive suite of tests, making sure that the program functions as
+ * intended in all cases
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 6, 2025
+ *
+ */
 
 public class AccountTestCases {
 

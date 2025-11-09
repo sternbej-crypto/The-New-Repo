@@ -1,6 +1,7 @@
 import java.util.List;
 import java.io.*;
 import java.util.ArrayList;
+
 /**
  * CS 18000 Group Project -- CinemaHall class
  *
