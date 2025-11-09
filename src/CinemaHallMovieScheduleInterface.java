@@ -54,4 +54,33 @@ public interface CinemaHallMovieScheduleInterface {
      * @param event CinemaHallMovieEvent object to be removed
      */
     void removeMovieEvent(CinemaHallMovieEvent event);
+
+
+    /**
+     * Simple getter method which returns the opening hours of the theater
+     * @return Returns the opening hours of the theater
+     */
+    String getOpeningHours();
+
+    /**
+     * Simple getter method which returns the closing hours of the theater
+     * @return returns the closing hours of the theater
+     */
+    String getClosingHours();
+
+    /**
+     * Simple setter method which sets the opening hours of the theater
+     * @param openingHours String which represents the opening hours
+     * @throws IllegalArgumentException Throws exception when Illegal argument was thrown
+     */
+    void setOpeningHours(String openingHours) throws IllegalArgumentException;
+
+
+    /**
+     * Seimple setter method which sets the opening hours of the theater
+     * @param closingHours String which represents the closing hours
+     * @throws IllegalArgumentException throws exception when illegal argument is thrown
+     */
+
+    void setClosingHours(String closingHours) throws IllegalArgumentException;
 }

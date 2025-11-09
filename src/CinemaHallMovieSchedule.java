@@ -21,6 +21,9 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
     ArrayList<CinemaHallMovieEvent> movieEvents;
     File movieFile;
 
+    String openingHours;
+    String closingHours;
+
 
 
     /**
@@ -30,9 +33,12 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param movieFile file with movie information
      */
 
-    public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> movieEvents, File movieFile) {
+    public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> movieEvents, File movieFile, String openingHours,
+                                   String closingHours) {
         this.movieEvents = movieEvents;
         this.movieFile = movieFile;
+        this.openingHours = openingHours;
+        this.closingHours = closingHours;
     }
 
     /**
@@ -100,6 +106,76 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
     public void removeMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.remove(event);
+    }
+
+
+    /**
+     * Simple getter value which gets the opening hours
+     * @return String which represents the opening hours of the theater
+     */
+
+    public String getOpeningHours() {
+        return openingHours;
+    }
+
+    /**
+     * Simple setter method for the opening hours of the theater
+     * @param openingHours String which represents the opening hours
+     * @throws IllegalArgumentException Throws this error when the time is not a valid time imput
+     */
+
+    public void setOpeningHours(String openingHours) throws IllegalArgumentException {
+        // Regular expression to match HH:mm format
+        if (openingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
+            // Split the input time into hours and minutes
+            String[] timeParts = openingHours.split(":");
+            int hours = Integer.parseInt(timeParts[0]);
+            int minutes = Integer.parseInt(timeParts[1]);
+
+            // Check if hours are between 00 and 23
+            if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
+                this.openingHours = openingHours; // Set the time if valid
+            } else {
+                throw new IllegalArgumentException("Invalid time input. Hours must be between " +
+                        "00 and 23, and minutes between 00 and 59.");
+            }
+        }
+        throw new IllegalArgumentException("Invalid time input. Hours must be between " +
+                "00 and 23, and minutes between 00 and 59.");
+    }
+
+    /**
+     * Simple getter method which sets the closing hours
+     * @return String which represents the closing hours
+     */
+
+    public String getClosingHours() {
+        return closingHours;
+    }
+
+    /**
+     * Simple setter method which sets the closing hours
+     * @param closingHours String which represents the closing hours
+     * @throws IllegalArgumentException Exception thrown when inputs is invalid
+     */
+
+    public void setClosingHours(String closingHours) throws IllegalArgumentException {
+        if (closingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
+            // Split the input time into hours and minutes
+            String[] timeParts = closingHours.split(":");
+            int hours = Integer.parseInt(timeParts[0]);
+            int minutes = Integer.parseInt(timeParts[1]);
+
+            // Check if hours are between 00 and 23
+            if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
+                this.closingHours = closingHours; // Set the time if valid
+            } else {
+                throw new IllegalArgumentException("Invalid time input. Hours must be between " +
+                        "00 and 23, and minutes between 00 and 59.");
+            }
+        }
+        throw new IllegalArgumentException("Invalid time input. Hours must be between " +
+                "00 and 23, and minutes between 00 and 59.");
     }
     
 }
