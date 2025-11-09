@@ -68,5 +68,5 @@ public interface AccountDatabaseInterface {
      * @return Returns each account stored there via the account toString method
      * @author Matthew Titzer, L27
      */
-    public String getObject();
+    public Account getObject(String username, String password);
 }

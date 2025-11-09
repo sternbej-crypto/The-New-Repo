@@ -11,12 +11,7 @@ import java.time.Clock;
  * @version November 9, 2025
 */
 
-//TODO: Add a Javadoc header similar to the other classes
-//TODO: Add a interface which this class implements
-//TODO: Make sure that when you take inputs for constructors, that inputs are vali
-// Ex. for dates for a movie event constructor, make sure that the dates are actually valid dates
 
-//TODO: This should be a complete server side implementation without the gui and multi threading
 
 
 public class CinemaHallDriver implements MainInterface {
@@ -30,6 +25,7 @@ public class CinemaHallDriver implements MainInterface {
             String openingHours = "00:00";
             String closingHours = "23:59";
             BufferedReader bReader = new BufferedReader(new FileReader("DatabaseObjects.ser"));
+
             BufferedWriter bfw =  new BufferedWriter(new FileWriter("DatabaseObjects.ser"));
             do {
                 int movieLen = 0;
@@ -136,13 +132,20 @@ public class CinemaHallDriver implements MainInterface {
                     cif.add(movieEvent);
 
                 }
-                System.out.println("Choose Your Seat: ");
+                List<Seat> maxSeat = new ArrayList<>();
+                System.out.println("How Many Seats?");
+                int totalSeats = scanner.nextInt();
+                System.out.println("Choose Your Seat(s): ");
                 cinemaHallReservations.displaySeatingChart();
-                String row = scanner.next();
-                int col = scanner.nextInt();
-                cinemaHallReservations.bookSeats(row, col);
+                for (int i = 0; i < totalSeats; i++) {
 
-                LocalDate eventDate = LocalDate.parse(date);
+                    String row = scanner.next();
+                    int col = scanner.nextInt();
+
+                    cinemaHallReservations.bookSeats(row, col);
+
+                }
+
 
 
 
@@ -176,10 +179,6 @@ public class CinemaHallDriver implements MainInterface {
 
     }
 
-    public void process(LocalDate eventDate) {
-        if (eventDate.isAfter(LocalDate.now(clock))) {
-            throw new CinemaHallNotFound("That time has already passed.");
-        }
-    }
+
 }
 
