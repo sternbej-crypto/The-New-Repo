@@ -29,7 +29,7 @@ public interface TheaterInterface {
      * @return CinemaHall which with the inputted number(if found)
      */
 
-    CinemaHall findCinemaHall(int theaterNumber) throws CinemaHallNotFound;
+    CinemaHall findCinemaHall(int theaterNumber) throws CinemaHallNotFoundException;
 
     /**
      * Adds the CinemaHall object into the array storing the CinemaHallObjects
@@ -41,10 +41,10 @@ public interface TheaterInterface {
     /**
      * Method which removes the specified CinemaHall based on its TheaterNumber
      * @param theaterNumber Theater Number to remove
-     * @throws CinemaHallNotFound Error if the given CinemaHall does not found.
+     * @throws CinemaHallNotFoundException Error if the given CinemaHall does not found.
      */
 
-    void removeCinemaHall(int theaterNumber) throws CinemaHallNotFound;
+    void removeCinemaHall(int theaterNumber) throws CinemaHallNotFoundException;
 
 
     // Basic setters and getters for the field theaterName
