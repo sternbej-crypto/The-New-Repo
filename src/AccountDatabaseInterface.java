@@ -36,13 +36,13 @@ public interface AccountDatabaseInterface {
      * @param password password of account
      * @return Returns account if username and password match; otherwise throws an AccountNotFoundException
      */
-    public Account getAccount(String username, String password);
+    public Account getAccount(String username, String password) throws AccountNotFoundException;
     /**
      * Deletes an account from the AccountDatabase.
      * @param delete Account to be deleted.
      * @throws AccountNotFoundException If account is not in the database, it throws this exception.
      */
-    public void deleteAccount(Account delete);
+    public void deleteAccount(Account delete) throws  AccountNotFoundException;
     /**
      * Writes all accounts in the AccountDatabase to a file
      * Formatted in accordance to Account's toString method, with each account on a new line
