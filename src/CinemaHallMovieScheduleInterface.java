@@ -38,6 +38,7 @@ public interface CinemaHallMovieScheduleInterface {
      * @return CinemaHallMovieEvent object if found
      * @throws CinemaHallEventNotFoundException if no matching event is found
      */
+
     CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
             throws CinemaHallEventNotFoundException;
 
@@ -77,10 +78,18 @@ public interface CinemaHallMovieScheduleInterface {
 
 
     /**
-     * Seimple setter method which sets the opening hours of the theater
+     * Simple setter method which sets the opening hours of the theater
      * @param closingHours String which represents the closing hours
      * @throws IllegalArgumentException throws exception when illegal argument is thrown
      */
 
     void setClosingHours(String closingHours) throws IllegalArgumentException;
+
+    /**
+     * String method which prints out the entire schedule of movie events as a String.
+     * @return String which represents the schedule of movies
+     */
+
+    String toString();
+    // Should display the information of the CinemaHallMovieEvents row by row
 }

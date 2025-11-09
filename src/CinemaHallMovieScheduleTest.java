@@ -67,6 +67,7 @@ public class CinemaHallMovieScheduleTest {
 
         cinemaHallMovieSchedule = new CinemaHallMovieSchedule(cinemaHallMovieEvents, movieTestFile, "8:00",
                 "11:00");
+        System.out.println(cinemaHallMovieSchedule.toString());
     }
 
     @Test

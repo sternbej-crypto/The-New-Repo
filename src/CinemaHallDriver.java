@@ -10,8 +10,11 @@ import java.util.List;
 
 //TODO: Add a Javadoc header similar to the other classes
 //TODO: Add a interface which this class implements
+//TODO: Make sure that when you take inputs for constructors, that inputs are vali
+// Ex. for dates for a movie event constructor, make sure that the dates are actually valid dates
 
 //TODO: This should be a complete server side implementation without the gui and multi threading
+
 
 public class CinemaHallDriver {
     public static void main(String[] args) {
@@ -98,11 +101,13 @@ public class CinemaHallDriver {
 
         // TODO: needs to add operational hours
         // TODO: Validation for hours to be a valid time(just need to validate for the first time when creating a constructor for the CinemahallMovieSchedule
-        // subsequent setting with stter methods of the operational hours has logic which double checks if the new hours are actually valid hours 0:00-23:59
-        // TODO: Needs a way to be able to lockout seats for specific movie events(Methods already implemented)
+        // subsequent setting with setter methods of the operational hours has logic which double checks if the new hours are actually valid hours 0:00-23:59
+        // TODO: Needs a way to be able to lockout seats for specific movie events(Methods already implemented in classes)
         // TODO: Add a more comprehensive set of error checking. This is especially true as some classes which have been
         // implemented WILL throw errors
         // TODO: Needs to be in an infinite loop until the user decides to leave/quit the program
+
+
 
     }
 }
