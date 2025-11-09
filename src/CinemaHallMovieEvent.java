@@ -2,6 +2,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+
 /**
  * CS 18000 Group Project -- CinemaHallMovieEvent class
  *
@@ -19,12 +20,16 @@ import java.util.List;
  *
  */
 
+
+
 public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
     protected CinemaHallReservations cinemaHallReservations; // CinemaHall object to represent the
     // cinemaObject that the movie is taking place in
     // Need to implement a Event time
     protected int movieLength; // integer represents the length of the movie(minutes)end
     protected int availableSeats; // integer represents the amount of unbooked seats in the event
+    protected int totalSeats;
+
     protected String startTime; // String value which represents the time the movie starts
     protected String endTime; // String value which represents the time the movie ends
     protected String date; // String value which represents the date
@@ -52,7 +57,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         this.movieName = movieName;
         this.baseTicketPrice = baseTicketPrice;
         this.endTime = endTimeCalculator(startTime, movieLength);
-        
+        this.currentTicketPrice = baseTicketPrice;
+        this.totalSeats = cinemaHall.getTotalSeats();
     }
 
     /**
@@ -176,7 +182,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         }
 
         cinemaHallReservations.reduceSeats();
-        cinemaHallReservations.getAvailableSeats();
+        availableSeats = cinemaHallReservations.getAvailableSeats();
+        totalSeats =  cinemaHallReservations.getTotalSeats();
         lockSeat.setLockedOut(true);
 
     }
@@ -196,7 +203,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         }
 
         cinemaHallReservations.increaseSeats();
-        cinemaHallReservations.getAvailableSeats();
+        availableSeats = cinemaHallReservations.getAvailableSeats();
+        totalSeats = cinemaHallReservations.getTotalSeats();
         unlockSeat.setLockedOut(false);
     }
 
@@ -274,10 +282,21 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
                 ", End Time: '" + endTime + '\'' +
                 ", Movie Length: " + movieLength + " minutes" +
                 ", Available Seats: " + availableSeats +
+                ", Total Seats: " + totalSeats +
                 ", Base Ticket Price: $" + baseTicketPrice +
                 ", Current Ticket Price: $" + currentTicketPrice +
                 '}';
     }
+
+    /**
+     * Simple setter method which sets the ticket price for the method
+     * @param currentTicketPrice Integer which represents the current price of the tickets
+     */
+
+    public void setCurrentTicketPrice(double currentTicketPrice) {
+        this.currentTicketPrice = currentTicketPrice;
+    }
+
 
 
 

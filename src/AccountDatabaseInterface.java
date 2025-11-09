@@ -9,6 +9,7 @@ import java.util.*;
  *
  * @version Nov. 8, 2025
  */
+
 public interface AccountDatabaseInterface {
     /**
      * Simple getter for account list

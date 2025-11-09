@@ -140,6 +140,7 @@ public class CinemaHallReservations extends CinemaHall implements CinemaHallRese
 
     public void reduceSeats() {
         this.availableSeats = this.availableSeats - 1;
+        this.totalSeats = this.totalSeats - 1;
     }
 
     /**
@@ -148,7 +149,9 @@ public class CinemaHallReservations extends CinemaHall implements CinemaHallRese
 
     public void increaseSeats() {
         this.availableSeats = this.availableSeats + 1;
+        this.totalSeats = this.totalSeats + 1;
     }
+
 
 
 }

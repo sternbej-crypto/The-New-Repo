@@ -70,6 +70,7 @@ public class CinemaHallDriver {
                 String[] ma = movie.split(",");
                 System.out.println(ma[0]);
             }
+
             String movieName = scanner.nextLine();
             for (int i = 0; i < movieList.size(); i++) {
                 String[] ma = movieList.get(i).split(",");
