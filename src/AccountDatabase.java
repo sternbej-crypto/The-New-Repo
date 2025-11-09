@@ -7,7 +7,7 @@ import java.io.*;
  * This class holds a list of Accounts to be managed by the server.
  * It includes methods to lookup and log into different accounts.
  *
- * @author Jade Driscoll, L27
+ * @author Jade Driscoll & Matthew Titzer, L27
  *
  * @version Nov. 4, 2025
  */

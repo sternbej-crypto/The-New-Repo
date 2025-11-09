@@ -5,7 +5,7 @@ import java.util.*;
  *
  * Interface containing methods used by AccountDatabase.java
  *
- * @author Jade Driscoll, L27
+ * @author Jade Driscoll & Matthew Titzer, L27
  *
  * @version Nov. 8, 2025
  */
