@@ -298,7 +298,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         this.currentTicketPrice = currentTicketPrice;
     }
 
-    public List<Seat> massBookMethod(int numberOfSeats) throws SeatNotFoundException, SeatUnavailableException {
+    public List<Seat> massBookMethod(int numberOfSeats)throws SeatUnavailableException {
         List<Seat> reservedSeats = new ArrayList<>();
         // Check if there are enough available seats
         if (numberOfSeats > availableSeats) {
@@ -332,6 +332,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         }
 
         return reservedSeats;
+    }
+
     /**
      * Updates the price based on days until reservation and availability of theater
      * P1 = 1.1B | T <= 28 days
@@ -358,7 +360,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         } else {
             price1 = baseTicketPrice;
         }
-        price2 = (((availableSeats/totalSeats) * 0.002) + 0.9) * baseTicketPrice;
-        currentTicketPrice = (price1 + price2) / 2;
+        price2 = ((((totalSeats - availableSeats) / totalSeats) * 0.002) + 0.9) * baseTicketPrice;
+        double totalPrice = (price1 + price2) / 2;
+        currentTicketPrice = Double.parseDouble(String.format("%.2f", totalPrice));
     }
 }
