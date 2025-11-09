@@ -130,14 +130,31 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
-    public String getObject() {
-        String toReturn = "";
+    public Account getObject(String username, String password) throws AccountNotFoundException {
+        Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
              ObjectInputStream ois = new ObjectInputStream(fis);) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
+            boolean userFound = false;
+            for (int i = 0; i < myAccounts.size(); i++) {
+                if (myAccounts.get(i).getUsername().equals(username)) {
+                    userFound = true;
+                    if (myAccounts.get(i).getPassword().equals(password)) {
+                        toReturn = myAccounts.get(i);
+                    }
+                }
+            }
+            if (userFound) {
+                throw new AccountNotFoundException("Error: Incorrect Password");
+            } else {
+                throw new AccountNotFoundException("Error: Account Not Found");
+            }
+            /*
             for (int i = 0; i < myAccounts.size(); i++) {
                 toReturn = toReturn + myAccounts.get(i).toString();
             }
+            */
+            return toReturn;
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (Exception e) {
