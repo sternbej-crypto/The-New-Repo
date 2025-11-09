@@ -74,7 +74,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         return false;
     }
 
-
+/* In theory, this method shouldn't be needed, already implemented into getObject method
     public Account getAccount(String username, String password) throws AccountNotFoundException {
         //returns the account with the given username and password
         //if no account exists, returns blank (new) account
@@ -93,7 +93,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
     }
-
+*/
 
     public void deleteAccount(Account delete) throws AccountNotFoundException {
         if (!accounts.contains(delete)) {
@@ -102,6 +102,8 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         accounts.remove(accounts.indexOf(delete));
     }
 
+
+    /* In theory, not needed, implemented into toObject method (can still improve upon that method, though)
     public boolean toFile(String filename) {
         try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)) {
             for (Account account : accounts) {
@@ -113,6 +115,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             return false;
         }
     }
+    */
 
     public void writeObject() {
         toObject();
