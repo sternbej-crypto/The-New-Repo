@@ -14,69 +14,77 @@ import java.util.List;
 public class CinemaHallDriver {
     public static void main(String[] args) {
         try {
-        int movieLen = 0;
-        System.out.println(System.currentTimeMillis());
-        Scanner scanner = new Scanner(System.in);
-        List<String> movieList = new ArrayList<>();
-        System.out.println("Welcome to Not Your Mom's Cinema!");
-        System.out.print("Enter Theater Room Number: ");
-        int theaterRoomNumber = scanner.nextInt();
-        scanner.nextLine();
-        System.out.print("Enter Total Rows: ");
-        int totalRows = scanner.nextInt();
-        scanner.nextLine();
-        System.out.print("Enter Seats Per Row: ");
-        int seatsPerRow = scanner.nextInt();
-        scanner.nextLine();
-        
-    
-        
-        CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
-        CinemaHallReservations cinemaHallReservations = new CinemaHallReservations(theaterRoomNumber, totalRows, seatsPerRow);
-        Reservation reservation = new Reservation();
-        File movieFile = new File(".vscode/Movies.txt");
-        BufferedReader br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
-        String line = br.readLine();
-        while (line != null) {
-            movieList.add(line);
-            line = br.readLine();
-            
-        }
-        // We can insert a movie event object implementation here later
-        System.out.println("Available Movies:");
-        for (String movie : movieList) {
-            String[] ma = movie.split(",");
-            int runTime = Integer.parseInt(ma[1]);
+            int movieLen = 0;
+            System.out.println(System.currentTimeMillis());
+            Scanner scanner = new Scanner(System.in);
+            List<String> movieList = new ArrayList<>();
+            System.out.println("Welcome to Not Your Mom's Cinema!");
+            System.out.print("Enter Theater Room Number: ");
+            int theaterRoomNumber = scanner.nextInt();
+            scanner.nextLine();
+            System.out.print("Enter Total Rows: ");
+            int totalRows = scanner.nextInt();
+            scanner.nextLine();
+            System.out.print("Enter Seats Per Row: ");
+            int seatsPerRow = scanner.nextInt();
+            scanner.nextLine();
 
-            System.out.println("- " + ma[0] + " (Runtime: " + runTime + " minutes)");
-        }
 
-        System.out.println("Enter Movie Name from the list above: ");
-        for (String movie : movieList) {
-            String[] ma = movie.split(",");
-            System.out.println(ma[0]);
-        }
-        String movieName = scanner.nextLine();
-        for (int i = 0; i < movieList.size(); i++) {
-            String[] ma = movieList.get(i).split(",");
-            if (ma[0].equalsIgnoreCase(movieName)) {
-                System.out.println("You have selected: " + ma[0]);
-                movieLen = Integer.parseInt(ma[1]);
-                break;
-            } else {
-                if (i == movieList.size() - 1) {
-                    System.out.println("Movie not found. Please restart and select a movie from the list.");
-                    return;
+
+            CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
+            CinemaHallReservations cinemaHallReservations = new CinemaHallReservations(theaterRoomNumber, totalRows, seatsPerRow);
+            //TODO: fix syntactical errors like lines longer than 120 characters
+            //TODO: Add an implementation to add the CinemaHall objects into the Theater
+            Reservation reservation = new Reservation();
+            File movieFile = new File(".vscode/Movies.txt");
+            BufferedReader br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
+            String line = br.readLine();
+            while (line != null) {
+                movieList.add(line);
+                line = br.readLine();
+
+            }
+            // We can insert a movie event object implementation here later
+            // TODO: Finish this
+            // TODO: Add the movie event ot the schedule class
+            System.out.println("Available Movies:");
+            for (String movie : movieList) {
+                String[] ma = movie.split(",");
+                int runTime = Integer.parseInt(ma[1]);
+
+                System.out.println("- " + ma[0] + " (Runtime: " + runTime + " minutes)");
+            }
+
+            // TODO: add an implementation to add the
+
+            System.out.println("Enter Movie Name from the list above: ");
+            for (String movie : movieList) {
+                String[] ma = movie.split(",");
+                System.out.println(ma[0]);
+            }
+            String movieName = scanner.nextLine();
+            for (int i = 0; i < movieList.size(); i++) {
+                String[] ma = movieList.get(i).split(",");
+                if (ma[0].equalsIgnoreCase(movieName)) {
+                    System.out.println("You have selected: " + ma[0]);
+                    movieLen = Integer.parseInt(ma[1]);
+                    break;
+                } else {
+                    if (i == movieList.size() - 1) {
+                        System.out.println("Movie not found. Please restart and select a movie from the list.");
+                        return;
+                    }
+
+
                 }
             }
-        }
 
-        System.out.println("Enter Movie Start Time (e.g., 14:30): ");
-        String startTime = scanner.nextLine();
+            System.out.println("Enter Movie Start Time (e.g., 14:30): ");
+            String startTime = scanner.nextLine();
 
-        System.out.println("Enter Movie Date: (e.g., 2023-11-25): ");
-        String date = scanner.nextLine();
-        CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime, date, movieName, 10);
+            System.out.println("Enter Movie Date: (e.g., 2023-11-25): ");
+            String date = scanner.nextLine();
+            CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime, date, movieName, 10);
 
         br.close();
         } catch (IOException e) {
@@ -85,6 +93,10 @@ public class CinemaHallDriver {
 
         // TODO: needs to add operational hours
         // TODO: Needs a way to be able to lockout seats for specific movie events(Methods already implemented)
+        // TODO: Add a more comprehensive set of error checking. This is especially true as some classes which have been
+        // implemented WILL throw errors
+        // TODO: Needs to be in an infinite loop until the user decides to leave/quit the program
+
     }
 }
 

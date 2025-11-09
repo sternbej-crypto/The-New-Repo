@@ -65,7 +65,8 @@ public class CinemaHallMovieScheduleTest {
         cinemaHallMovieEvents.add(cinemaHallMovieEvent5);
         File movieTestFile = new File("MovieTest.txt");
 
-        cinemaHallMovieSchedule = new CinemaHallMovieSchedule(cinemaHallMovieEvents, movieTestFile);
+        cinemaHallMovieSchedule = new CinemaHallMovieSchedule(cinemaHallMovieEvents, movieTestFile, "8:00",
+                "11:00");
     }
 
     @Test
@@ -79,13 +80,42 @@ public class CinemaHallMovieScheduleTest {
         assertEquals(cinemaHallMovieEvent2, test2, "This Event should equal the test case event!");
     }
 
-    @Test void testFindCinemaHallMovieEventFail1() {
+    @Test
+    void testFindCinemaHallMovieEventFail1() {
         assertThrows(CinemaHallEventNotFoundException.class, () -> cinemaHallMovieSchedule
                         .findCinemaHallMovieEvent("Jade's Memes", "NOT A REAL DATE",
                                 "NOT A REAL TIME"),
                 "Make sure that CinemaHallMovieEvent is " +
                 "throwing the right Exception(CinemaHallEventNotFoundException)!");
     }
+
+    @Test
+    void testSetHours() {
+        cinemaHallMovieSchedule.setOpeningHours("10:00");
+        assertEquals("10:00", cinemaHallMovieSchedule.getOpeningHours(), "Opening hours " +
+                "should equal the test case event(10:00)!");
+        cinemaHallMovieSchedule.setClosingHours("21:00");
+        assertEquals("21:00", cinemaHallMovieSchedule.getClosingHours(), "Closing hours should equal "
+                + "21:00!");
+
+    }
+
+    @Test
+    void testSetHoursFail() {
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setOpeningHours("25:00"),
+                "Opening hours should throw IllegalArgumentException!");
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("25:00"),
+                "Closing hours should throw IllegalArgumentException!");
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setOpeningHours("21:93"),
+                "Opening hours should throw IllegalArgumentException!");
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("18:61"),
+                "Closing hours should throw IllegalArgumentException!");
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setOpeningHours("NOT A REAL TIME"),
+                "Opening hours should throw IllegalArgumentException!");
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("FAKE"),
+                "Closing hours should throw IllegalArgumentException!");
+    }
+
 
 
 
