@@ -10,11 +10,11 @@
  *
  * @author Jacob Young, L27
  *
- * @version November 1, 2025
+ * @version November 8, 2025
  *
  */
 
-public class Seat implements SeatInterface{ //TODO: add serializable
+public class Seat implements SeatInterface{
     protected String row; // String representing the row of the seat
     protected int rowIndex; // integer representing the index of the row
     protected int seatNumber; // integer representing the seat number

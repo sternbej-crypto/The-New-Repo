@@ -115,6 +115,10 @@ public class CinemaHallMovieScheduleTest {
                 "Opening hours should throw IllegalArgumentException!");
         assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("FAKE"),
                 "Closing hours should throw IllegalArgumentException!");
+        assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("1:00"),
+                "Closing hours should throw IllegalArgumentException as it is before opening hours!");
+
+
     }
 
 
