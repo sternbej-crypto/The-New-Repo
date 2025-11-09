@@ -240,28 +240,44 @@ public class CinemaHall implements TheaterRoom {
 
     //TODO: Add a comment that explains what the purpose of the methods and what it is for
 
+    /**
+     * Stores
+     */
 
-    public void movieWrite() {
-        try {
-            File f = new File("CinemaHall" + theaterRoomNumber + ".txt");
-            BufferedReader bfr = new BufferedReader(new FileReader(f));
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-            List<String> movies = new ArrayList<>();
-            String line = bfr.readLine();
-            while (line != null) {
-                movies.add(line);
-                line = bfr.readLine();
-            }
-
-            for (String movie : movies) {
-                bw.write(movie);
-                bw.newLine();
-            }
-            bw.close();
-            
-        } catch (IOException e) {
-            System.out.println("An error occurred while writing to the file: " + e.getMessage());
+    public void cinemaHallWrite () {
+        try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
+            out.writeObject(this);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            //tentative;
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
+
+     public String cinemaHallGet() {
+         String toReturn = "";
+         try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
+              ObjectInputStream ois = new ObjectInputStream(fis);) {
+             List<CinemaHall> hall = new ArrayList<>();
+             while(true) {
+                 CinemaHall myHall = (CinemaHall) ois.readObject();
+                 if(myHall == null) {
+                     break;
+                 }
+                 hall.add(myHall);
+             }
+             for (int i = 0; i < hall.size(); i++) {
+                 toReturn = toReturn + hall.get(i).toString();
+             }
+         } catch (FileNotFoundException e) {
+             e.printStackTrace();
+         } catch (Exception e) {
+             e.printStackTrace();
+         } finally {
+             return toReturn;
+         }
+     }
 
 }

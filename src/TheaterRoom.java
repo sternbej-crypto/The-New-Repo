@@ -44,6 +44,11 @@ public interface TheaterRoom {
     ArrayList<ArrayList<Seat>> getSeatsArray();
 
     // Writes the movie information for this cinema hall to a file
-    void movieWrite();
+
+
+    void cinemaHallWrite();
+
+    String cinemaHallGet();
+
 
 }
