@@ -241,7 +241,8 @@ public class CinemaHall implements TheaterRoom {
     //TODO: Add a comment that explains what the purpose of the methods and what it is for
 
     /**
-     * Stores
+     * Stores cinemaHall objects in a .ser file (as of now, this method assumes we are writing
+     * cinemaHall objects one at a time, rather than from a list of cinemaHall objects)
      */
 
     public void cinemaHallWrite () {
@@ -255,7 +256,12 @@ public class CinemaHall implements TheaterRoom {
             e.printStackTrace();
         }
     }
-
+    
+    /**
+     * Retrieves cinemaHall objects from CinemaHallObjects.ser file and returns all cinemaHalls
+     * w/ their toString
+     */
+    
      public String cinemaHallGet() {
          String toReturn = "";
          try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
