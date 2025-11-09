@@ -12,11 +12,12 @@ import java.io.*;
  * @version Nov. 4, 2025
  */
 
-public class AccountDatabase implements AccountDatabaseInterface {
+public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     private List<Account> accounts;
 
     /**
      * Constructor with parameter to add accounts
+     *
      * @param accounts
      */
     public AccountDatabase(List<Account> accounts) {
@@ -33,6 +34,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
     /**
      * Creates AccountDatabase from file generated in toFile
      * If an error is caught, creates a new (blank) AccountDatabase
+     *
      * @param file File to read from
      */
     public AccountDatabase(String file) {
@@ -99,9 +101,9 @@ public class AccountDatabase implements AccountDatabaseInterface {
         }
         accounts.remove(accounts.indexOf(delete));
     }
-/*
+
     public boolean toFile(String filename) {
-        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)){
+        try (FileOutputStream fos = new FileOutputStream(filename); PrintWriter pw = new PrintWriter(fos)) {
             for (Account account : accounts) {
                 pw.println(account.toString());
             }
@@ -112,14 +114,13 @@ public class AccountDatabase implements AccountDatabaseInterface {
         }
     }
 
-    */
-    //my idea was that if you wrote the objects themself to the file, you could access each individual object easier later
-    //when retrieving it
-    //here was my idea for a toFile method:
- 
-    public void toObject() {
+    public void writeObject() {
+        toObject();
+    }
+
+    public void toObject () {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
-            ObjectOutputStream out = new ObjectOutputStream(fos)) {
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.accounts);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -128,11 +129,7 @@ public class AccountDatabase implements AccountDatabaseInterface {
             e.printStackTrace();
         }
     }
-   
-    
-    //@ author Matthew Titzer
-    //This method accesses the account objects stored in DatabaseObjects.ser and gives the user
-    //each account stored there via the account toString method
+
     public String getObject() {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");

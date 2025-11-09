@@ -8,7 +8,8 @@
  *
  * @version Nov. 2, 2025
  */
-public class AccountNotFoundException extends RuntimeException {
+
+public class AccountNotFoundException extends RuntimeException implements CustomErrorInterface {
     public AccountNotFoundException(String message) {
         super(message);
     }

@@ -1,12 +1,23 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.beans.Transient;
+/**
+ * CS 18000 Group Project -- CinemaHallMovieEventTestCases class
+ *
+ * Class which uses JUnit testing for the CinemaHallMovieEvent class.
+ *
+ * This class creates multiple seat objects in order to conduct a comprehensive set of tests on many of the
+ * CinemaHallMovieEvent methods
+ *
+ * @author Jacob Young, L27
+ *
+ * @version November 6, 2025
+ *
+ */
 
 public class CinemaHallMovieEventTestCases {
+
 
     private CinemaHallMovieEvent cinemaHallMovieEvent;
     private CinemaHall cinemaHall;
@@ -14,7 +25,8 @@ public class CinemaHallMovieEventTestCases {
     @BeforeEach
     public void setUp() {
         cinemaHall = new CinemaHall(5, 12, 5);
-        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25", "Superman", 12.50);
+        cinemaHallMovieEvent = new CinemaHallMovieEvent(cinemaHall, 75, "15:45", "10-25-25",
+                "Superman", 12.50);
     }
 
     @Test
@@ -109,6 +121,37 @@ public class CinemaHallMovieEventTestCases {
         // Test to ensure that seat cancellation throws the SeatNotFoundException when invalid seats are given
         assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatCancellation("Z", 3));
     }
+
+    @Test
+    public void testSeatLock() throws SeatUnavailableException, SeatNotFoundException {
+
+        CinemaHallReservations theaterTest = cinemaHallMovieEvent.getCinemaHallResevations();
+        cinemaHallMovieEvent.seatLock("C", 4);
+
+        Seat seat = theaterTest.getSeat("C", 4);
+        assertTrue(seat.isLockedOut(), "Seat should be locked out!");
+        theaterTest.displaySeatingChart();
+    }
+
+    @Test
+    public void testSeatLockFail1() throws SeatUnavailableException, SeatNotFoundException {
+        assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatLock("Z", 4));
+    }
+
+    @Test
+    public void testBookOnLockedSeat() throws SeatUnavailableException, SeatNotFoundException {
+        cinemaHallMovieEvent.seatLock("B", 4);
+        cinemaHallMovieEvent.seatLock("C", 4);
+        cinemaHallMovieEvent.seatReserver("B", 6);
+        CinemaHallReservations theaterTest = cinemaHallMovieEvent.getCinemaHallResevations();
+        theaterTest.displaySeatingChart();
+
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4));
+
+    }
+
+
+
 
 
 }

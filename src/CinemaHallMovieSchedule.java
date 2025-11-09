@@ -16,10 +16,11 @@ import java.util.*;
  *
  */
 
-public class CinemaHallMovieSchedule {
+public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface {
 
     ArrayList<CinemaHallMovieEvent> movieEvents;
     File movieFile;
+
 
 
     /**
@@ -71,7 +72,8 @@ public class CinemaHallMovieSchedule {
      * @return CinemaHallMovieEvent object if found, null otherwise
      */
 
-    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime) {
+    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
+            throws CinemaHallEventNotFoundException {
         for (CinemaHallMovieEvent event : movieEvents) {
             if (event.getMovieName().equals(movieName) &&
                 event.getDate().equals(date) &&
@@ -79,7 +81,7 @@ public class CinemaHallMovieSchedule {
                 return event;
             }
         }
-        return null; // Return null if no matching event is found
+        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist"); // Return null if no matching event is found
     }
 
     /**
@@ -99,12 +101,5 @@ public class CinemaHallMovieSchedule {
     public void removeMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.remove(event);
     }
-
-
-
-
-
-
-
     
 }

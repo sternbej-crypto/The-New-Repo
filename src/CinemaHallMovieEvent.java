@@ -1,3 +1,6 @@
+import java.io.Serializable;
+import java.util.List;
+
 /**
  * CS 18000 Group Project -- CinemaHallMovieEvent class
  *
@@ -15,7 +18,7 @@
  *
  */
 
-public class CinemaHallMovieEvent {
+public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
     protected CinemaHallReservations cinemaHallReservations; // CinemaHall object to represent the
     // cinemaObject that the movie is taking place in
     // Need to implement a Event time
@@ -31,7 +34,7 @@ public class CinemaHallMovieEvent {
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
      * @param cinemaHall cinemaHall object of where the event takes place
-     * @param movieLength // integer representation of the length of the movie(minutes)
+     * @param movieLength integer representation of the length of the movie(minutes)
      */
 
     public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date, String movieName, double baseTicketPrice) {
@@ -80,6 +83,7 @@ public class CinemaHallMovieEvent {
         return String.format("%02d:%02d", endHour, endMinute);
     }
 
+
     /**
      * Simple getter method to get the CinemaHallResevations object
      * @return CinemaHallResevations object
@@ -126,11 +130,11 @@ public class CinemaHallMovieEvent {
      }
 
     /**
-     * Method reserves a seat in the cinemaHallResevations field and returns the Seat which was reserved if it is
-     * sucessful
+     * Method reserves a seat in the cinemaHallReservations field and returns the Seat which was reserved if it is
+     * successful
      * @param row row of the Seat
      * @param seatNumber number of the seat
-     * @return Seat object which was sucessfully reserved
+     * @return Seat object which was successfully reserved
      * @throws SeatNotFoundException Seat was not found/did not exist
      * @throws SeatUnavailableException Seat was already reserved and could not be booked
      */
@@ -139,8 +143,6 @@ public class CinemaHallMovieEvent {
         cinemaHallReservations.bookSeats(row, seatNumber);
         availableSeats = cinemaHallReservations.getAvailableSeats();
         return cinemaHallReservations.getSeat(row, seatNumber);
-
-
     }
 
     /**
@@ -154,6 +156,32 @@ public class CinemaHallMovieEvent {
     public void seatCancellation(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
         cinemaHallReservations.cancelBooking(row, seatNumber);
         availableSeats = cinemaHallReservations.getAvailableSeats();
+    }
+
+    /**
+     * Method to lock a seat in a cinemaHall to prevent users from booking it
+     * @param row row of the seat to lock
+     * @param seatNumber seat number of the seat to lock
+     * @throws SeatNotFoundException Error thrown if the seat to lock does not exist.
+     */
+
+
+    public void seatLock(String row, int seatNumber) throws SeatNotFoundException {
+        Seat lockSeat = cinemaHallReservations.getSeat(row, seatNumber);
+        lockSeat.setLockedOut(true);
+
+    }
+
+    /**
+     * Method to unlock a seat in the cinemaHall to allow users to book it
+     * @param row row of the seat to unlock
+     * @param seatNumber seat number of the seat to lock
+     * @throws SeatNotFoundException Error thrown if the seat to unlock does not exist
+     */
+
+    public void seatUnlock(String row, int seatNumber) throws SeatNotFoundException {
+        Seat unlockSeat = cinemaHallReservations.getSeat(row, seatNumber);
+        unlockSeat.setLockedOut(false);
     }
 
     /**
@@ -218,6 +246,9 @@ public class CinemaHallMovieEvent {
     public String getEndtimeString() {
         return endTime;
     }
+
+
+
 
 
 

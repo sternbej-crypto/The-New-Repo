@@ -14,12 +14,13 @@
  *
  */
 
-public class Seat {
+public class Seat implements SeatInterface{ //TODO: add serializable
     protected String row; // String representing the row of the seat
     protected int rowIndex; // integer representing the index of the row
     protected int seatNumber; // integer representing the seat number
     protected int theaterRoomNumber; // integer representing the theater room number
     protected boolean isAvailable; // boolean representing if the seat is available or not
+    protected boolean lockedOut;
     String seatType; // String representing the type of seat (e.g., Regular, VIP, etc.) (not implemented yet)
 
     /**
@@ -37,6 +38,7 @@ public class Seat {
         this.seatNumber = seatNumber;
         this.theaterRoomNumber = theaterRoomNumber;
         this.isAvailable = true; // By default, the seat is available
+        this.lockedOut = false; // By default, this seat is not locked out
     }
 
     /**
@@ -180,6 +182,24 @@ public class Seat {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Simple getter method which returns if a seat is locked out
+     * @return boolean value representing the locked out status of the seat
+     */
+
+    public boolean isLockedOut() {
+        return lockedOut;
+    }
+
+    /**
+     * Simple setter which can change if a seat is locked or not locked out
+     * @param lockedOut Boolean value which will determine if the seat is locked out
+     */
+
+    public void setLockedOut(boolean lockedOut) {
+        this.lockedOut = lockedOut;
     }
 
 }

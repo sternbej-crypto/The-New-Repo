@@ -17,7 +17,7 @@ import java.util.ArrayList;
  *
  */
 
-public class CinemaHallReservations extends CinemaHall {
+public class CinemaHallReservations extends CinemaHall implements CinemaHallReservationsInterface {
 
     protected int availableSeats; // Integer represents the amount of unbooked seats left
 
@@ -30,7 +30,7 @@ public class CinemaHallReservations extends CinemaHall {
 
     /**
      * Method to display the seating chart of the cinema hall
-     * 'O' indicates available seats, 'X' indicates booked seats
+     * 'O' indicates available seats, 'X' indicates booked seats, 'L' indicates seat locked out
      */
     @Override
     public void displaySeatingChart() {
@@ -40,10 +40,14 @@ public class CinemaHallReservations extends CinemaHall {
             for (int j = 0; j < row.size(); j++) {
                 Seat seat = row.get(j);
                 String availiability = "[O]";
-                if (!seat.isAvailable) {
+                if (seat.isLockedOut()) {
+                    // If the seat is locked out, mark it as unavailable
+                    availiability = "[L]";
+                } else if (!seat.isAvailable) {
                     // If the seat is not available, mark it as booked
                     availiability = "[X]";
                 }
+
                 System.out.print(String.format("%s%d: %s ", seat.row, seat.seatNumber, availiability));
             }
             System.out.println(); // New line after each row
@@ -68,6 +72,11 @@ public class CinemaHallReservations extends CinemaHall {
             // If the seat is not available, throw the SeatUnavailableException
             throw new SeatUnavailableException("Seat is not available, cannot book");
         }
+
+        if (getSeat(row, seat).isLockedOut()) {
+            throw new SeatUnavailableException("Seat is locked, cannot book");
+        }
+
         getSeat(row, seat).setAvailability(false); // Mark the seat as booked
         availableSeats =  availableSeats - 1;
     }
@@ -91,6 +100,10 @@ public class CinemaHallReservations extends CinemaHall {
 
         if (getSeat(row, seat).isAvailable()) {
             throw new SeatUnavailableException("Seat is not not booked, cannot cancel reservation on an open seat.");
+        }
+
+        if (getSeat(row, seat).isLockedOut()) {
+            throw new SeatUnavailableException("Seat is locked, cannot cancel reservation on an open seat.");
         }
 
         getSeat(row, seat).setAvailability(true); // Mark the seat as unbooked
