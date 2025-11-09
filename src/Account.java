@@ -63,7 +63,6 @@ public class Account implements AccountInterface {
             List<Reservation> reservations = new ArrayList<>();
             while (true) {
                 temp = temp.substring(temp.indexOf("|") + 1);
-                //todo: read seat from file and add to reservations
                 if (temp.indexOf("|") == temp.length() - 1) {
                     break;
                 }

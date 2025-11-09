@@ -7,7 +7,7 @@ import java.io.*;
  * This class holds a list of Accounts to be managed by the server.
  * It includes methods to lookup and log into different accounts.
  *
- * @author Jade Driscoll, L27
+ * @author Jade Driscoll & Matthew Titzer, L27
  *
  * @version Nov. 4, 2025
  */
@@ -49,11 +49,12 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 }
                 accounts.add(new Account(line));
             }
-            this.accounts = accounts;
-        } catch (FileNotFoundException e) { //todo: implement better catches
+        } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
+        } finally {
+            this.accounts = accounts;
         }
     }
 
@@ -63,7 +64,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
 
     public boolean isLoginValid(String username, String password) {
         //Returns true if username and password match existing account
-        //todo: possibly return index for existing account and -1 if not found
         for (int i = 0; i < accounts.size(); i++) {
             if (accounts.get(i).getUsername().equals(username)) {
                 if (accounts.get(i).getPassword().equals(password)) {
@@ -75,7 +75,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     }
 
 
-    public Account getAccount(String username, String password) throws AccountNotFoundException {
+    public synchronized Account getAccount(String username, String password) throws AccountNotFoundException {
         //returns the account with the given username and password
         //if no account exists, returns blank (new) account
         boolean userFound = false;
@@ -93,9 +93,15 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
     }
+    public synchronized Account getAccount(int index) {
+        if ((index >= accounts.size()) || index < 0) {
+            return null;
+        }
+        return accounts.get(index);
+    }
 
 
-    public void deleteAccount(Account delete) throws AccountNotFoundException {
+    public synchronized void deleteAccount(Account delete) throws AccountNotFoundException {
         if (!accounts.contains(delete)) {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
@@ -108,7 +114,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 pw.println(account.toString());
             }
             return true;
-        } catch (IOException e) { //todo: better catches
+        } catch (IOException e) {
             e.printStackTrace();
             return false;
         }
@@ -133,7 +139,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     public String getObject() {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             for (int i = 0; i < myAccounts.size(); i++) {
                 toReturn = toReturn + myAccounts.get(i).toString();
