@@ -1,4 +1,5 @@
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +15,7 @@ import java.util.List;
  * It has a reserveSeats method to reserve seats in the cinemaHallReservations class. It will throw oen of two errors
  * depending on the type of error which occurs
  *
- * @author Jacob Young, L27
+ * @author Jacob Young & Jade Driscoll, L27
  *
  * @version November 8, 2025
  *
@@ -331,5 +332,33 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         }
 
         return reservedSeats;
+    /**
+     * Updates the price based on days until reservation and availability of theater
+     * P1 = 1.1B | T <= 28 days
+     * P1 = 0.9B | T > 56 days
+     * else P1 = B
+     * P2 = [((Available Seats / Total Seats) * 0.002) + 0.9] * B
+     * P = (P1 + P2) / 2
+     */
+    public void updatePrice() {
+        double price1;
+        double price2;
+        LocalDate currentDate = LocalDate.now();
+        int eventYear = Integer.parseInt(date.substring(date.length() - 4));
+        int nowYear = currentDate.getYear();
+        int eventMonth = Integer.parseInt(date.substring(0, 2));
+        int nowMonth = currentDate.getMonthValue();
+        int eventDay = Integer.parseInt(date.substring(3, 5));
+        int nowDay = currentDate.getDayOfMonth();
+        int deltaDays = ((eventYear - nowYear) * 336) + ((eventMonth - nowMonth) * 28) + (eventDay - nowDay);
+        if (deltaDays <= 28) {
+            price1 = baseTicketPrice * 1.1;
+        } else if (deltaDays > 56) {
+            price1 = baseTicketPrice * 0.9;
+        } else {
+            price1 = baseTicketPrice;
+        }
+        price2 = (((availableSeats/totalSeats) * 0.002) + 0.9) * baseTicketPrice;
+        currentTicketPrice = (price1 + price2) / 2;
     }
 }
