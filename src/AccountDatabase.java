@@ -139,7 +139,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     public String getObject() {
         String toReturn = "";
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             for (int i = 0; i < myAccounts.size(); i++) {
                 toReturn = toReturn + myAccounts.get(i).toString();
