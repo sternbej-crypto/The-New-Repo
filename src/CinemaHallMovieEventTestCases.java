@@ -110,10 +110,14 @@ public class CinemaHallMovieEventTestCases {
                 +
                 " 59.");
 
+        System.out.println(cinemaHallMovieEvent.toString());
+
         cinemaHallMovieEvent.seatCancellation("B", 3);
         assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"
                 +
                 " 60.(After cancellation)");
+
+        System.out.println(cinemaHallMovieEvent.toString());
     }
 
     @Test

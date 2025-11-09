@@ -27,7 +27,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
 
     /**
-     * Constructor for CinemaHallMovieSchedule with 2 parameters. One parameteris an array of CinmemaHallMovieEvent
+     * Constructor for CinemaHallMovieSchedule with 4 parameters. One parameter isan array of CinmemaHallMovieEvent
      * objects and the other is a File object representing the movie event file.
      * @param movieEvents list of movie events
      * @param movieFile file with movie information
@@ -40,6 +40,22 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         this.openingHours = openingHours;
         this.closingHours = closingHours;
     }
+
+    /**
+     * Constructor for CinemaHallMovieSchedule with 3 parameters. One is the movie file, opening hours and closing hours
+     * @param movieFile file with movie information
+     *
+     */
+
+    public CinemaHallMovieSchedule(File movieFile, String openingHours,
+                                   String closingHours) {
+        this.movieEvents = new ArrayList<>();
+        this.movieFile = movieFile;
+        this.openingHours = openingHours;
+        this.closingHours = closingHours;
+    }
+
+
 
     /**
      * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the 
@@ -177,5 +193,22 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         throw new IllegalArgumentException("Invalid time input. Hours must be between " +
                 "00 and 23, and minutes between 00 and 59.");
     }
+
+    /**
+     * toString method which returns a string of the entire schedule of cinemaHallMovieEvents
+     * @return String which displays all the movie events in the schedule
+     */
+    @Override
+    public String toString() {
+        String schedule = "";
+        for (CinemaHallMovieEvent event : movieEvents) {
+            schedule = schedule + event.toString() + "\n";
+        }
+        schedule = schedule.trim();
+        return schedule;
+    }
+
+
+
     
 }
