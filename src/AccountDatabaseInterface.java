@@ -34,7 +34,7 @@ public interface AccountDatabaseInterface {
      * Gets account based on a username and password input
      * @param username username of account
      * @param password password of account
-     * @return Returns account if username and password match; otherwise throws an AccountNotFoundException
+     * @return Returns account
      */
     public Account getAccount(String username, String password) throws AccountNotFoundException;
     /**
