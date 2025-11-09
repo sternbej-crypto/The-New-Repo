@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * CS 18000 Group Project -- CinemaHallMovieEventInterface
  *
@@ -6,7 +8,7 @@
  * This interface contains methods such as calculating the end time based on the start time, reserving seats, locking
  * and unlocking seats and as such.
  *
- * @author Jacob Young, L27
+ * @author Jacob Young, Jade Driscoll, L27
  *
  * @version November 8, 2025
  *
@@ -138,5 +140,17 @@ public interface CinemaHallMovieEventInterface {
      * P = (P1 + P2) / 2
      */
     void updatePrice();
+
+
+    /**
+     * Method attempts to mass book the parameter amount of integer seats
+     * @param numberOfSeats number of seats to book
+     * @return SeatList of the booked seats
+     * @throws SeatUnavailableException Error is returned if the requested seats to book is greater
+     * than the actual seats available to book in the theater
+     *
+     */
+
+    List<Seat> massBookMethod(int numberOfSeats)throws SeatUnavailableException;
 
 }
