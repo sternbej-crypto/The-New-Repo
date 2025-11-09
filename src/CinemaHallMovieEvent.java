@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author Jacob Young, L27
  *
- * @version November 2, 2025
+ * @version November 8, 2025
  *
  */
 
@@ -263,10 +263,21 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         return endTime;
     }
 
+    /**
+     * Simple toString method which returns a string representation of the movie event
+     * @return String value which represents this specific movie event
+     */
 
-
-
-
+    @Override
+    public String toString() {
+        return  "Movie Name: '" + movieName + '\'' + ", Date: '" + date + '\'' + ", Start Time: '" + startTime + '\'' +
+                ", End Time: '" + endTime + '\'' +
+                ", Movie Length: " + movieLength + " minutes" +
+                ", Available Seats: " + availableSeats +
+                ", Base Ticket Price: $" + baseTicketPrice +
+                ", Current Ticket Price: $" + currentTicketPrice +
+                '}';
+    }
 
 
 

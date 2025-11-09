@@ -122,4 +122,10 @@ public interface CinemaHallMovieEventInterface {
      */
     String getEndtimeString();
 
+    /**
+     * Gets a string representation of the movie event
+     * @return String which represents the movie event
+     */
+    String toString();
+
 }
