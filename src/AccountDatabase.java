@@ -51,9 +51,9 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             }
             this.accounts = accounts;
         } catch (FileNotFoundException e) { //todo: implement better catches
-            e.printStackTrace();
+            System.out.println("Account file not found");
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Error reading file");
         }
     }
 

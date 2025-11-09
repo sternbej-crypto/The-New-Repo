@@ -43,7 +43,7 @@ public class Payment implements PaymentInterface {
      * @throws InvalidCardDetailsException Error should be thrown if CVV is invalid
      */
     public void cardCVVValid(String CVV) throws InvalidCardDetailsException {
-        if ((CVV == null) || !CVV.matches("\\d{3}") || !CVV.matches("\\d{4}"))) {
+        if ((CVV == null) || !CVV.matches("\\d{3}") || !CVV.matches("\\d{4}")) {
             throw new InvalidCardDetailsException("CVV must be a 3-digit number.");
         }
     }

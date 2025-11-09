@@ -20,21 +20,26 @@ public class CinemaHallDriver implements MainInterface {
     public static void main(String[] args) {
         try {
             boolean done = false;
+            ArrayList<CinemaHallMovieEvent> cif = new ArrayList<>();
+            int numEvents = 0;
+            File movieFile = new File(".vscode/Movies.txt");
+            String openingHours = "00:00";
+            String closingHours = "23:59";
+            BufferedReader bReader = new BufferedReader(new FileReader("DatabaseObjects.ser"));
+            BufferedWriter bfw =  new BufferedWriter(new FileWriter("DatabaseObjects.ser"));
             do {
                 int movieLen = 0;
                 System.out.println(System.currentTimeMillis());
                 Scanner scanner = new Scanner(System.in);
                 List<String> movieList = new ArrayList<>();
-                String openingHours = "00:00";
-                String closingHours = "23:59";
+
 
                 System.out.println("Welcome to Not Your Mom's Cinema!");
 
                 System.out.println("Please make a request for a theater.");
                 String theater = scanner.nextLine();
                 Theater t1 = new Theater(theater);
-                BufferedReader bReader = new BufferedReader(new FileReader("DatabaseObjects.ser"));
-                BufferedWriter bfw =  new BufferedWriter(new FileWriter("DatabaseObjects.ser"));
+
                 System.out.println("How many CinemaHalls are in the theater?");
                 int tg = scanner.nextInt();
                 bfw.write(t1.toString());
@@ -62,11 +67,13 @@ public class CinemaHallDriver implements MainInterface {
                     CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
                     cinemaHallList.add(cinemaHall);
                 }
+                ArrayList<ArrayList<Seat>> seating = cinemaHallList.get(theaterRoomNumber).getSeatsArray();
+
                 CinemaHallReservations cinemaHallReservations = new CinemaHallReservations
                         (theaterRoomNumber, totalRows, seatsPerRow);
 
-                Reservation reservation = new Reservation();
-                File movieFile = new File(".vscode/Movies.txt");
+
+
                 BufferedReader br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
                 String line = br.readLine();
                 while (line != null) {
@@ -111,25 +118,30 @@ public class CinemaHallDriver implements MainInterface {
 
                 System.out.println("Enter Movie Date: (e.g., 2023-11-25): ");
                 String date = scanner.nextLine();
-                ArrayList<CinemaHallMovieEvent> cif = new ArrayList<>();
-                List<String> numEvents = new ArrayList<>();
-                BufferedReader fr = new BufferedReader(new FileReader(movieFile));
-                String li = fr.readLine();
-                while (li != null) {
-                    numEvents.add(li);
-                    li = fr.readLine();
+
+                String[] ster = startTime.split(":");
+                if (Integer.parseInt(ster[0]) < 0 || Integer.parseInt(ster[1]) < 0 ||
+                        Integer.parseInt(ster[0]) > 23 || Integer.parseInt(ster[1]) > 59
+                        || ster.length > 2) {
+                    continue;
                 }
-                for (int i = 0; i < numEvents.size(); i++) {
+                numEvents++;
+                for (int i = 0; i < numEvents; i++) {
                     CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent
                             (cinemaHallList.get(theaterRoomNumber), movieLen, startTime, date, movieName, 10);
                     cif.add(movieEvent);
 
                 }
+                System.out.println("Choose Your Seat: ");
+                cinemaHallReservations.displaySeatingChart();
+                String row = scanner.next();
+                int col = scanner.nextInt();
+                cinemaHallReservations.bookSeats(row, col);
+
                 LocalDate eventDate = LocalDate.parse(date);
 
-                CinemaHallMovieSchedule cs = new CinemaHallMovieSchedule(cif, movieFile, openingHours, closingHours);
-                cs.setOpeningHours(openingHours);
-                cs.setClosingHours(closingHours);
+
+
 
                 System.out.println("You have successfully reserved your movie. Exit now? Y/N");
                 String yn =  scanner.nextLine();
@@ -139,12 +151,21 @@ public class CinemaHallDriver implements MainInterface {
                     done = true;
                 }
                 br.close();
-                fr.close();
-                bfw.close();
-                bReader.close();
+
+
+
             } while (done);
+
+            CinemaHallMovieSchedule c = new CinemaHallMovieSchedule(cif, movieFile, openingHours, closingHours);
+            bfw.write(c.toString());
+            bReader.close();
+            bfw.close();
         } catch (IOException e) {
             System.out.println("An error occurred while reading the file: " + e.getMessage());
+        } catch (SeatNotFoundException h) {
+            System.out.println("Seat not found. Please try again.");
+        } catch (SeatUnavailableException f) {
+            System.out.println("Seat unavailable. Please try again.");
         }
 
 
