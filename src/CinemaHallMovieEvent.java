@@ -1,4 +1,5 @@
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -158,6 +159,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         availableSeats = cinemaHallReservations.getAvailableSeats();
     }
 
+
     /**
      * Method to lock a seat in a cinemaHall to prevent users from booking it
      * @param row row of the seat to lock
@@ -166,8 +168,15 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
      */
 
 
-    public void seatLock(String row, int seatNumber) throws SeatNotFoundException {
+    public void seatLock(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
         Seat lockSeat = cinemaHallReservations.getSeat(row, seatNumber);
+
+        if (lockSeat.isLockedOut()) {
+            throw new SeatUnavailableException("Seat unavailable to lock! Seat is already locked!");
+        }
+
+        cinemaHallReservations.reduceSeats();
+        cinemaHallReservations.getAvailableSeats();
         lockSeat.setLockedOut(true);
 
     }
@@ -179,8 +188,15 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
      * @throws SeatNotFoundException Error thrown if the seat to unlock does not exist
      */
 
-    public void seatUnlock(String row, int seatNumber) throws SeatNotFoundException {
+    public void seatUnlock(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
         Seat unlockSeat = cinemaHallReservations.getSeat(row, seatNumber);
+
+        if (!unlockSeat.isLockedOut()) {
+            throw new SeatUnavailableException("Seat unavailable to unlock! Seat is already unlocked!");
+        }
+
+        cinemaHallReservations.increaseSeats();
+        cinemaHallReservations.getAvailableSeats();
         unlockSeat.setLockedOut(false);
     }
 
