@@ -75,7 +75,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     }
 
 
-    public Account getAccount(String username, String password) throws AccountNotFoundException {
+    public synchronized Account getAccount(String username, String password) throws AccountNotFoundException {
         //returns the account with the given username and password
         //if no account exists, returns blank (new) account
         boolean userFound = false;
@@ -95,7 +95,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     }
 
 
-    public void deleteAccount(Account delete) throws AccountNotFoundException {
+    public synchronized void deleteAccount(Account delete) throws AccountNotFoundException {
         if (!accounts.contains(delete)) {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
