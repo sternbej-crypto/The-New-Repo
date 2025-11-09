@@ -297,7 +297,39 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         this.currentTicketPrice = currentTicketPrice;
     }
 
+    public List<Seat> massBookMethod(int numberOfSeats) throws SeatNotFoundException, SeatUnavailableException {
+        List<Seat> reservedSeats = new ArrayList<>();
+        // Check if there are enough available seats
+        if (numberOfSeats > availableSeats) {
+            throw new SeatUnavailableException("Not enough available seats for the requested number of tickets.");
+        }
 
+        int reservedCount = 0;
 
+        for (int rowIndex = 0; rowIndex < cinemaHallReservations.getTotalRows(); rowIndex++) {
+            // Iterates through each row in the cinemaHallReservations room
+            if (reservedCount >= numberOfSeats) break; // Stop once we have reserved the required number of seats
 
+            String row = cinemaHallReservations.rowLabelGenerator(rowIndex);
+
+            for (int seatIndex = 0; seatIndex < cinemaHallReservations.getSeatsPerRow(); seatIndex++) {
+                // Nested loop iterates through each row of the seat
+                if (reservedCount >= numberOfSeats) {
+                    break; // Stops when enough seats are booked
+                }
+
+                try {
+                    // Try to reserve the seat
+                    Seat reservedSeat = seatReserver(row, seatIndex + 1); // Seats are 1-indexed
+                    reservedSeats.add(reservedSeat);
+                    reservedCount++; // increases reserved amount of the
+                } catch (SeatUnavailableException | SeatNotFoundException e) {
+                    // If a seat is unavailable, continue trying the next one
+                    continue;
+                }
+            }
+        }
+
+        return reservedSeats;
+    }
 }
