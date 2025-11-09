@@ -76,7 +76,7 @@ public interface CinemaHallMovieEventInterface {
      * @param seatNumber seat number of the seat to lock
      * @throws SeatNotFoundException if the seat does not exist
      */
-    void seatLock(String row, int seatNumber) throws SeatNotFoundException;
+    void seatLock(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException;
 
     /**
      * Unlocks a seat in the cinema hall to allow it to be booked.
@@ -84,7 +84,7 @@ public interface CinemaHallMovieEventInterface {
      * @param seatNumber seat number of the seat to unlock
      * @throws SeatNotFoundException if the seat does not exist
      */
-    void seatUnlock(String row, int seatNumber) throws SeatNotFoundException;
+    void seatUnlock(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException;
 
     /**
      * Gets the name of the movie being played.

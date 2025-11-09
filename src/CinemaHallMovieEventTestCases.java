@@ -131,6 +131,7 @@ public class CinemaHallMovieEventTestCases {
         Seat seat = theaterTest.getSeat("C", 4);
         assertTrue(seat.isLockedOut(), "Seat should be locked out!");
         theaterTest.displaySeatingChart();
+        assertEquals(59, theaterTest.getAvailableSeats(), "Unbooked Seats should be equal to 59");
     }
 
     @Test
@@ -141,10 +142,16 @@ public class CinemaHallMovieEventTestCases {
     @Test
     public void testBookOnLockedSeat() throws SeatUnavailableException, SeatNotFoundException {
         cinemaHallMovieEvent.seatLock("B", 4);
+
         cinemaHallMovieEvent.seatLock("C", 4);
-        cinemaHallMovieEvent.seatReserver("B", 6);
+
+        cinemaHallMovieEvent.seatReserver("B", 5);
+
         CinemaHallReservations theaterTest = cinemaHallMovieEvent.getCinemaHallResevations();
         theaterTest.displaySeatingChart();
+
+        assertEquals(57, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal " +
+                "to 57");
 
         assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4));
 

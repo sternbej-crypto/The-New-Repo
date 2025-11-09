@@ -133,4 +133,22 @@ public class CinemaHallReservations extends CinemaHall implements CinemaHallRese
     public int getAvailableSeats() {
         return availableSeats;
     }
+
+    /**
+     * Method decreases the seats in the movie by one
+     */
+
+    public void reduceSeats() {
+        this.availableSeats = this.availableSeats - 1;
+    }
+
+    /**
+     * Method increases the seats in the movie by one
+     */
+
+    public void increaseSeats() {
+        this.availableSeats = this.availableSeats + 1;
+    }
+
+
 }
