@@ -1,5 +1,8 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -10,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * This class creates multiple seat objects in order to conduct a comprehensive set of tests on many of the
  * CinemaHallMovieEvent methods
  *
- * @author Jacob Young, L27
+ * @author Jacob Young & Jade Driscoll, L27
  *
  * @version November 6, 2025
  *
@@ -164,8 +167,19 @@ public class CinemaHallMovieEventTestCases {
 
     }
 
+    @Test
+    public void testDynamicPricing() {
+        CinemaHall dateHall = new CinemaHall(9, 10, 10);
+        CinemaHallMovieEvent dateEvent = new CinemaHallMovieEvent(dateHall, 120, "20:00",
+                "12/15/2025", "A Minecraft Movie", 1.00);
+        dateEvent.updatePrice();
+        assertEquals(0.95, dateEvent.getCurrentTicketPrice(), "Price should be 0.95 but is " +
+                dateEvent.getCurrentTicketPrice());
+        CinemaHallMovieEvent dateEvent2 = new CinemaHallMovieEvent(dateHall, 120, "20:00",
+                "05/01/2026", "A Minecraft Movie", 5.00);
+        dateEvent2.updatePrice();
+        assertEquals(4.5, dateEvent2.getCurrentTicketPrice(), "Price should be 4.50 but is " +
+                dateEvent2.getCurrentTicketPrice());
 
-
-
-
+    }
 }
