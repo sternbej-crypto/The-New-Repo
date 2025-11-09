@@ -141,26 +141,19 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                     userFound = true;
                     if (myAccounts.get(i).getPassword().equals(password)) {
                         toReturn = myAccounts.get(i);
+                        return toReturn;
+                    } else {
+                        throw new AccountNotFoundException("Error: Incorrect Password");
                     }
                 }
             }
-            if (userFound) {
-                throw new AccountNotFoundException("Error: Incorrect Password");
-            } else {
-                throw new AccountNotFoundException("Error: Account Not Found");
-            }
-            /*
-            for (int i = 0; i < myAccounts.size(); i++) {
-                toReturn = toReturn + myAccounts.get(i).toString();
-            }
-            */
-            return toReturn;
+            throw new AccountNotFoundException("Error: Account Not Found");
         } catch (FileNotFoundException e) {
             e.printStackTrace();
+            throw new AccountNotFoundException("Error: Account Not Found");
         } catch (Exception e) {
             e.printStackTrace();
-        } finally {
-            return toReturn;
+            throw new AccountNotFoundException("Error: Account Not Found");
         }
     }
 }
