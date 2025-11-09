@@ -1,5 +1,8 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -10,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * This class creates multiple seat objects in order to conduct a comprehensive set of tests on many of the
  * CinemaHallMovieEvent methods
  *
- * @author Jacob Young, L27
+ * @author Jacob Young & Jade Driscoll, L27
  *
  * @version November 6, 2025
  *
@@ -161,11 +164,60 @@ public class CinemaHallMovieEventTestCases {
 
 
         assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4));
+    }
+
+    @Test
+    public void testMassBook() throws SeatUnavailableException, SeatNotFoundException {
+        // Test if the mass book works successfully
+        cinemaHallMovieEvent.massBookMethod(20);
+        cinemaHallMovieEvent.getCinemaHallResevations().displaySeatingChart();
+        assertEquals(40, cinemaHallMovieEvent.getAvailableSeats(),
+                "Unbooked Seats should be equal to 40.");
 
     }
 
+    @Test
+    public void testMassBookFail() throws SeatUnavailableException, SeatNotFoundException {
+        // Test where the mass book fails when the number of seats to reserve is great than one
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.massBookMethod(69));
+    }
 
 
+    @Test
+    public void testMassBookFail2() throws SeatUnavailableException, SeatNotFoundException {
+        // Test where the mass book fails since the amount of seats available is less than what the user requested
+        cinemaHallMovieEvent.seatLock("B", 4);
+        cinemaHallMovieEvent.seatLock("C", 4);
+        cinemaHallMovieEvent.seatLock("B", 2);
+        cinemaHallMovieEvent.seatLock("C", 1);
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.massBookMethod(57));
+    }
 
+    @Test
+    public void testMassBook2() throws SeatUnavailableException, SeatNotFoundException {
+        cinemaHallMovieEvent.seatLock("B", 4);
+        cinemaHallMovieEvent.seatLock("C", 4);
+        cinemaHallMovieEvent.seatLock("B", 2);
+        cinemaHallMovieEvent.massBookMethod(27);
+        assertEquals(30, cinemaHallMovieEvent.getAvailableSeats(),
+                "Unbooked Seats should be equal to 30");
+        cinemaHallMovieEvent.getCinemaHallResevations().displaySeatingChart();
 
+    }
+
+    @Test
+    public void testDynamicPricing() {
+        CinemaHall dateHall = new CinemaHall(9, 10, 10);
+        CinemaHallMovieEvent dateEvent = new CinemaHallMovieEvent(dateHall, 120, "20:00",
+                "12/15/2025", "A Minecraft Movie", 1.00);
+        dateEvent.updatePrice();
+        assertEquals(0.95, dateEvent.getCurrentTicketPrice(), "Price should be 0.95 but is " +
+                dateEvent.getCurrentTicketPrice());
+        CinemaHallMovieEvent dateEvent2 = new CinemaHallMovieEvent(dateHall, 120, "20:00",
+                "05/01/2026", "A Minecraft Movie", 5.00);
+        dateEvent2.updatePrice();
+        assertEquals(4.5, dateEvent2.getCurrentTicketPrice(), "Price should be 4.50 but is " +
+                dateEvent2.getCurrentTicketPrice());
+
+    }
 }
