@@ -268,11 +268,15 @@ public class CinemaHall implements TheaterRoom {
               ObjectInputStream ois = new ObjectInputStream(fis);) {
              List<CinemaHall> hall = new ArrayList<>();
              while(true) {
-                 CinemaHall myHall = (CinemaHall) ois.readObject();
-                 if(myHall == null) {
+                 try {
+                     CinemaHall myHall = (CinemaHall) ois.readObject();
+                     if(myHall == null) {
+                         break;
+                     }
+                     hall.add(myHall);
+                 } catch (EOFException e) {
                      break;
                  }
-                 hall.add(myHall);
              }
              for (int i = 0; i < hall.size(); i++) {
                  toReturn = toReturn + hall.get(i).toString();
