@@ -120,9 +120,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
-    public void writeObject() {
-        toObject();
-    }
 
     public void toObject () {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
