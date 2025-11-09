@@ -92,6 +92,8 @@ public class CinemaHallDriver {
         }
 
         // TODO: needs to add operational hours
+        // TODO: Validation for hours to be a valid time(just need to validate for the first time when creating a constructor for the CinemahallMovieSchedule
+        // subsequent setting with stter methods of the operational hours has logic which double checks if the new hours are actually valid hours 0:00-23:59
         // TODO: Needs a way to be able to lockout seats for specific movie events(Methods already implemented)
         // TODO: Add a more comprehensive set of error checking. This is especially true as some classes which have been
         // implemented WILL throw errors
