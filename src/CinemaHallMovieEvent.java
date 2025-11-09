@@ -360,7 +360,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
         } else {
             price1 = baseTicketPrice;
         }
-        price2 = (((availableSeats / totalSeats) * 0.002) + 0.9) * baseTicketPrice;
-        currentTicketPrice = (price1 + price2) / 2;
+        price2 = ((((totalSeats - availableSeats) / totalSeats) * 0.002) + 0.9) * baseTicketPrice;
+        double totalPrice = (price1 + price2) / 2;
+        currentTicketPrice = Double.parseDouble(String.format("%.2f", totalPrice));
     }
 }
