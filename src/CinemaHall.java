@@ -242,7 +242,8 @@ public class CinemaHall implements TheaterRoom {
 
     /**
      * Stores cinemaHall objects in a .ser file (as of now, this method assumes we are writing
-     * cinemaHall objects one at a time, rather than from a list of cinemaHall objects)
+     * cinemaHall objects one at a time[DOESN'T WORK - overwrites - must make list first and 
+     * write entire list at one time, rather than from a list of cinemaHall objects)
      */
 
     public void cinemaHallWrite () {
