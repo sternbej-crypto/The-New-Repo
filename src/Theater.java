@@ -97,4 +97,43 @@ public class Theater implements TheaterInterface {
         this.theaterName = theaterName;
     }
 
+    public void cinemaHallWrite () {
+        try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
+            out.writeObject(this.cinemaHalls);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            //tentative;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public CinemaHall cinemaHallGet(CinemaHall myHall) {
+         CinemaHall myHallToReturn;
+         try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
+              ObjectInputStream ois = new ObjectInputStream(fis);) {
+             List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
+             if(hall.size() == 0) {
+                 return null;
+                 //CHANGE!!!
+             }
+             boolean foundHall = false;
+             for(int i = 0; i < hall.size(); i++){
+                 if(myHall.checkIfSameCinemaHall(hall.get(i))){
+                     myHallToReturn = hall.get(i);
+                     foundHall = true;
+                     return myHallToReturn;
+                 }
+             }
+             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+         } catch (FileNotFoundException e) {
+             e.printStackTrace();
+             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+         } catch (Exception e) {
+             e.printStackTrace();
+             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+         }
+     }
+
 }
