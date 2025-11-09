@@ -42,23 +42,23 @@ public class Theater implements TheaterInterface {
      * @return CinemaHall which with the inputted number(if found)
      */
 
-    public CinemaHall findCinemaHall(int theaterNumber) throws CinemaHallNotFound {
+    public CinemaHall findCinemaHall(int theaterNumber) throws CinemaHallNotFoundException {
         for (CinemaHall cinemaHall : cinemaHalls) {
             if (cinemaHall.getTheaterRoomNumber() == theaterNumber) {
                 return cinemaHall;
             }
         }
-        throw new CinemaHallNotFound("Cinema hall not found with theater number: " + theaterNumber);
+        throw new CinemaHallNotFoundException("Cinema hall not found with theater number: " + theaterNumber);
     }
 
 
     /**
      * Method which removes the specified CinemaHall based on its TheaterNumber
      * @param theaterNumber Theater Number to remove
-     * @throws CinemaHallNotFound Error if the given CinemaHall does not found.
+     * @throws CinemaHallNotFoundException Error if the given CinemaHall does not found.
      */
 
-    public void removeCinemaHall(int theaterNumber) throws CinemaHallNotFound {
+    public void removeCinemaHall(int theaterNumber) throws CinemaHallNotFoundException {
         Iterator<CinemaHall> iterator = cinemaHalls.iterator();
         while (iterator.hasNext()) {
             CinemaHall cinemaHall = iterator.next();
@@ -67,7 +67,7 @@ public class Theater implements TheaterInterface {
                 return; // Exit once the cinema hall is removed
             }
         }
-        throw new CinemaHallNotFound("Cinema hall not found");
+        throw new CinemaHallNotFoundException("Cinema hall not found");
     }
 
 
