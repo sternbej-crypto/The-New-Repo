@@ -49,11 +49,12 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 }
                 accounts.add(new Account(line));
             }
-            this.accounts = accounts;
-        } catch (FileNotFoundException e) { //todo: implement better catches
+        } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
+        } finally {
+            this.accounts = accounts;
         }
     }
 
@@ -63,7 +64,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
 
     public boolean isLoginValid(String username, String password) {
         //Returns true if username and password match existing account
-        //todo: possibly return index for existing account and -1 if not found
         for (int i = 0; i < accounts.size(); i++) {
             if (accounts.get(i).getUsername().equals(username)) {
                 if (accounts.get(i).getPassword().equals(password)) {
@@ -93,6 +93,12 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
     }
+    public synchronized Account getAccount(int index) {
+        if ((index >= accounts.size()) || index < 0) {
+            return null;
+        }
+        return accounts.get(index);
+    }
 
 
     public synchronized void deleteAccount(Account delete) throws AccountNotFoundException {
@@ -108,7 +114,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 pw.println(account.toString());
             }
             return true;
-        } catch (IOException e) { //todo: better catches
+        } catch (IOException e) {
             e.printStackTrace();
             return false;
         }

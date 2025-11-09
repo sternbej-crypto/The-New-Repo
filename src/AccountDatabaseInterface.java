@@ -23,10 +23,17 @@ public interface AccountDatabaseInterface {
      */
     public boolean isLoginValid(String username, String password);
     /**
-     * Gets account based on a username and password input
-     * @param username Username
-     * @param password Password
+     * Gets account based on index input
+     * @param index Index in accounts of needed account
      * @return Account matching the given username and password, or blank account
+     */
+    public Account getAccount(int index);
+
+    /**
+     * Gets account based on a username and password input
+     * @param username username of account
+     * @param password password of account
+     * @return Returns account if username and password match; otherwise throws an AccountNotFoundException
      */
     public Account getAccount(String username, String password);
     /**
