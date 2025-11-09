@@ -22,7 +22,7 @@ public class TheaterTestCases {
 
     @BeforeEach
     public void setUp() {
-         this.theaterTest = new Theater();
+         this.theaterTest = new Theater("AMC");
          this.cinemaHall1 = new CinemaHall(1, 30, 20);
          this.cinemaHall2 = new CinemaHall(2, 16, 25);
     }
