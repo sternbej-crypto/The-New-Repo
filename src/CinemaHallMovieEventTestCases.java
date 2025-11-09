@@ -164,6 +164,44 @@ public class CinemaHallMovieEventTestCases {
 
 
         assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4));
+    }
+
+    @Test
+    public void testMassBook() throws SeatUnavailableException, SeatNotFoundException {
+        // Test if the mass book works successfully
+        cinemaHallMovieEvent.massBookMethod(20);
+        cinemaHallMovieEvent.getCinemaHallResevations().displaySeatingChart();
+        assertEquals(40, cinemaHallMovieEvent.getAvailableSeats(),
+                "Unbooked Seats should be equal to 40.");
+
+    }
+
+    @Test
+    public void testMassBookFail() throws SeatUnavailableException, SeatNotFoundException {
+        // Test where the mass book fails when the number of seats to reserve is great than one
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.massBookMethod(69));
+    }
+
+
+    @Test
+    public void testMassBookFail2() throws SeatUnavailableException, SeatNotFoundException {
+        // Test where the mass book fails since the amount of seats available is less than what the user requested
+        cinemaHallMovieEvent.seatLock("B", 4);
+        cinemaHallMovieEvent.seatLock("C", 4);
+        cinemaHallMovieEvent.seatLock("B", 2);
+        cinemaHallMovieEvent.seatLock("C", 1);
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.massBookMethod(57));
+    }
+
+    @Test
+    public void testMassBook2() throws SeatUnavailableException, SeatNotFoundException {
+        cinemaHallMovieEvent.seatLock("B", 4);
+        cinemaHallMovieEvent.seatLock("C", 4);
+        cinemaHallMovieEvent.seatLock("B", 2);
+        cinemaHallMovieEvent.massBookMethod(27);
+        assertEquals(30, cinemaHallMovieEvent.getAvailableSeats(),
+                "Unbooked Seats should be equal to 30");
+        cinemaHallMovieEvent.getCinemaHallResevations().displaySeatingChart();
 
     }
 
