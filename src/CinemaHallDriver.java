@@ -1,4 +1,3 @@
-import java.time.LocalDate;
 import java.util.Scanner;
 import java.io.*;
 import java.util.ArrayList;
@@ -12,7 +11,12 @@ import java.time.Clock;
  * @version November 9, 2025
 */
 
+//TODO: Add a Javadoc header similar to the other classes
+//TODO: Add a interface which this class implements
+//TODO: Make sure that when you take inputs for constructors, that inputs are vali
+// Ex. for dates for a movie event constructor, make sure that the dates are actually valid dates
 
+//TODO: This should be a complete server side implementation without the gui and multi threading
 
 
 public class CinemaHallDriver implements MainInterface {

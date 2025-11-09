@@ -5,10 +5,11 @@ import java.util.*;
  *
  * Interface containing methods used by AccountDatabase.java
  *
- * @author Jade Driscoll, L27
+ * @author Jade Driscoll & Matthew Titzer, L27
  *
  * @version Nov. 8, 2025
  */
+
 public interface AccountDatabaseInterface {
     /**
      * Simple getter for account list
@@ -23,10 +24,17 @@ public interface AccountDatabaseInterface {
      */
     public boolean isLoginValid(String username, String password);
     /**
-     * Gets account based on a username and password input
-     * @param username Username
-     * @param password Password
+     * Gets account based on index input
+     * @param index Index in accounts of needed account
      * @return Account matching the given username and password, or blank account
+     */
+    public Account getAccount(int index);
+
+    /**
+     * Gets account based on a username and password input
+     * @param username username of account
+     * @param password password of account
+     * @return Returns account if username and password match; otherwise throws an AccountNotFoundException
      */
     public Account getAccount(String username, String password);
     /**

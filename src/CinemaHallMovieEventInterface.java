@@ -126,6 +126,17 @@ public interface CinemaHallMovieEventInterface {
      * Gets a string representation of the movie event
      * @return String which represents the movie event
      */
+
     String toString();
+
+    /**
+     * Updates the price based on days until reservation and availability of theater
+     * P1 = 1.1B | T <= 28 days
+     * P1 = 0.9B | T > 56 days
+     * else P1 = B
+     * P2 = [((Available Seats / Total Seats) * 0.002) + 0.9] * B
+     * P = (P1 + P2) / 2
+     */
+    void updatePrice();
 
 }

@@ -151,11 +151,14 @@ public class CinemaHallMovieEventTestCases {
 
         cinemaHallMovieEvent.seatReserver("B", 5);
 
+        System.out.println(cinemaHallMovieEvent.toString());
+
         CinemaHallReservations theaterTest = cinemaHallMovieEvent.getCinemaHallResevations();
         theaterTest.displaySeatingChart();
 
         assertEquals(57, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal " +
                 "to 57");
+
 
         assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4));
 

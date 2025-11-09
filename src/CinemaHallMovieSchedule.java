@@ -141,23 +141,31 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public void setOpeningHours(String openingHours) throws IllegalArgumentException {
-        // Regular expression to match HH:mm format
+        // Validate the time format
         if (openingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
             String[] timeParts = openingHours.split(":");
             int hours = Integer.parseInt(timeParts[0]);
             int minutes = Integer.parseInt(timeParts[1]);
 
-            // Check if hours are between 00 and 23
+            // Check if hours are between 00 and 23, and minutes between 00 and 59
             if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
-                this.openingHours = openingHours; // Set the time if valid
+                if (closingHours != null) {
+                    int openingMinutes = convertToMinutes(openingHours);
+                    int closingMinutes = convertToMinutes(closingHours);
+
+                    if (openingMinutes >= closingMinutes) {
+                        throw new IllegalArgumentException("Opening hours cannot be after or the same" +
+                                " as closing hours.");
+                    }
+                }
             } else {
                 throw new IllegalArgumentException("Invalid time input. Hours must be between " +
                         "00 and 23, and minutes between 00 and 59.");
             }
+        } else {
+            throw new IllegalArgumentException("Invalid time format. Time must be in HH:mm format.");
         }
-        throw new IllegalArgumentException("Invalid time input. Hours must be between " +
-                "00 and 23, and minutes between 00 and 59.");
     }
 
     /**
@@ -176,22 +184,32 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public void setClosingHours(String closingHours) throws IllegalArgumentException {
+        // Validate the time format
         if (closingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
             String[] timeParts = closingHours.split(":");
             int hours = Integer.parseInt(timeParts[0]);
             int minutes = Integer.parseInt(timeParts[1]);
 
-            // Check if hours are between 00 and 23
+            // Check if hours are between 00 and 23, and minutes between 00 and 59
             if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
+                // Ensure closing time is after opening time
+                if (openingHours != null) {
+                    int openingMinutes = convertToMinutes(openingHours);
+                    int closingMinutes = convertToMinutes(closingHours);
+
+                    if (closingMinutes <= openingMinutes) {
+                        throw new IllegalArgumentException("Closing hours cannot be before or the same as opening hours.");
+                    }
+                }
                 this.closingHours = closingHours; // Set the time if valid
             } else {
                 throw new IllegalArgumentException("Invalid time input. Hours must be between " +
                         "00 and 23, and minutes between 00 and 59.");
             }
+        } else {
+            throw new IllegalArgumentException("Invalid time format. Time must be in HH:mm format.");
         }
-        throw new IllegalArgumentException("Invalid time input. Hours must be between " +
-                "00 and 23, and minutes between 00 and 59.");
     }
 
     /**
@@ -208,7 +226,20 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         return schedule;
     }
 
+    /**
+     * Method which converts the time to minutes from midnight
+     * @param time String which represents time in the HH:MM format
+     * @return integer which minutes from midnight
+     */
+
+    private int convertToMinutes(String time) {
+        String[] timeParts = time.split(":");
+        int hours = Integer.parseInt(timeParts[0]);
+        int minutes = Integer.parseInt(timeParts[1]);
+        return hours * 60 + minutes; // Return the total minutes from 00:00
+    }
 
 
-    
+
+
 }
