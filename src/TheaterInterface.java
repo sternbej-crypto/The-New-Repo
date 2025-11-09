@@ -47,4 +47,10 @@ public interface TheaterInterface {
     void removeCinemaHall(int theaterNumber) throws CinemaHallNotFound;
 
 
+    // Basic setters and getters for the field theaterName
+    void setTheaterName(String theaterName);
+
+    String getTheaterName();
+
+
 }

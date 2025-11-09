@@ -16,12 +16,14 @@ import java.util.*;
 
 public class Theater implements TheaterInterface {
     private ArrayList<CinemaHall> cinemaHalls;
+    private String theaterName;
 
     /**
      * Basic constructor which initializes the theater object and its field
      */
-    public Theater() {
+    public Theater(String theaterName) {
         cinemaHalls = new ArrayList<>();
+        this.theaterName = theaterName;
     }
 
     /**
@@ -77,6 +79,22 @@ public class Theater implements TheaterInterface {
 
     public List<CinemaHall> getCinemaHalls() {
         return cinemaHalls;
+    }
+
+    /**
+     * Simple getter method to get the theaterName
+     * @return String which is the TheaterName
+     */
+    public String getTheaterName() {
+        return theaterName;
+    }
+
+    /**
+     * Simple setter method which sets the theaterName
+     * @param theaterName String to represent the TheaterName
+     */
+    public void setTheaterName(String theaterName) {
+        this.theaterName = theaterName;
     }
 
 }

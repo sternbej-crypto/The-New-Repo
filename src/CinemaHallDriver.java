@@ -11,6 +11,8 @@ import java.util.List;
 //TODO: Add a Javadoc header similar to the other classes
 //TODO: Add a interface which this class implements
 
+//TODO: This should be a complete server side implementation without the gui and multi threading
+
 public class CinemaHallDriver {
     public static void main(String[] args) {
         try {
@@ -19,6 +21,9 @@ public class CinemaHallDriver {
             Scanner scanner = new Scanner(System.in);
             List<String> movieList = new ArrayList<>();
             System.out.println("Welcome to Not Your Mom's Cinema!");
+            // TODO: Read fromm a file to see if theater object was created
+
+            // TODO: Add a prompt if the user wants to create a cinemahall, theater, movie event etc.
             System.out.print("Enter Theater Room Number: ");
             int theaterRoomNumber = scanner.nextInt();
             scanner.nextLine();
