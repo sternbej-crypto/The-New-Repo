@@ -1,3 +1,4 @@
+import java.io.File;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +19,7 @@ public class TheaterTestCases {
     Theater theaterTest;
     CinemaHall cinemaHall1;
     CinemaHall cinemaHall2;
+    private static final String CINEMA_FILE = "CinemaHallObjects.ser";
 
     @BeforeEach
     public void setUp() {
@@ -56,4 +58,43 @@ public class TheaterTestCases {
                 "Should throw CinemaHallNotFound Exception!!");
     }
 
+    @Test
+    public void testCinemaHallWriteCreatesFile() {
+        theaterTest.addCinemaHall(cinemaHall1);
+        theaterTest.cinemaHallWrite();
+        File cinemaFile = new File(CINEMA_FILE);
+        assertTrue(cinemaFile.exists(), "The CinemaHallObjects.ser file should exist after calling cinemaHallWrite.");
+        assertTrue(cinemaFile.length() > 0, "The serialization file should not be empty.");
+    }
+
+    @Test
+    public void testCinemaHallGetRetrievesSavedObject() {
+        theaterTest.addCinemaHall(cinemaHall1);
+        theaterTest.addCinemaHall(cinemaHall2);
+        theaterTest.cinemaHallWrite();
+
+        CinemaHall cinemaHall = new CinemaHall(2, 1, 1);
+
+        try {
+            CinemaHall loadedHall = theaterTest.cinemaHallGet(cinemaHall);
+
+            assertNotNull(loadedHall, "The loaded hall should not be null.");
+            assertEquals(2, loadedHall.getTheaterRoomNumber(), "The loaded hall should be Room 2.");
+            assertEquals(400, loadedHall.getTotalSeats(), "The seat count of the loaded Hall 2 should match the saved count.");
+
+        } catch (CinemaHallNotFoundException e) {
+            fail("cinemaHallGet should not throw an exception when the object is present in the file.");
+        }
+    }
+
+    @Test
+    public void testCinemaHallGetThrowsExceptionForMissingObject() {
+        theaterTest.addCinemaHall(cinemaHall1);
+        theaterTest.cinemaHallWrite();
+
+        CinemaHall missingHall = new CinemaHall(3, 1, 1);
+        assertThrows(CinemaHallNotFoundException.class,
+                () -> theaterTest.cinemaHallGet(missingHall),
+                "cinemaHallGet should throw CinemaHallNotFoundException for a hall not in the file.");
+    }
 }
