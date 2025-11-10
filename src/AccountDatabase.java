@@ -93,7 +93,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
     }
-
     public synchronized Account getAccount(int index) {
         if ((index >= accounts.size()) || index < 0) {
             return null;
@@ -121,11 +120,8 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
-    /**
-     * Method to write the list of account objects to the database file
-     * (DatabaseObjects.ser) to save over time
-     */
-    public void toObject() {
+
+    public void toObject () {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.accounts);
@@ -137,15 +133,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
-    /**
-     * Method to implement Serialization to Account objects.
-     * Verifies that user has access to account(via username
-     * and password), then, if true, returns the account object
-     * associated with that user.
-     * @param String username, String password
-     * @return Account associated with the specified username
-     * and password
-     */
     public Account getObject(String username, String password) throws AccountNotFoundException {
         Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");

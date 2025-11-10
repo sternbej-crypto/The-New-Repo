@@ -3,9 +3,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.EOFException;
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.*;
 
@@ -94,7 +92,6 @@ public class CinemaHallMovieScheduleTest {
 
     @Test
     void testSetHours() {
-        // Test to ensure the method sets the hours for valid hour inputs
         cinemaHallMovieSchedule.setOpeningHours("10:00");
         assertEquals("10:00", cinemaHallMovieSchedule.getOpeningHours(), "Opening hours " +
                 "should equal the test case event(10:00)!");
@@ -106,8 +103,6 @@ public class CinemaHallMovieScheduleTest {
 
     @Test
     void testSetHoursFail() {
-        // Series of tests to ensure that the cinemaHallMovieSchedule throws the correct errors for non functional
-        // hours
         assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setOpeningHours("25:00"),
                 "Opening hours should throw IllegalArgumentException!");
         assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("25:00"),
@@ -123,53 +118,8 @@ public class CinemaHallMovieScheduleTest {
         assertThrows(IllegalArgumentException.class, ()-> cinemaHallMovieSchedule.setClosingHours("1:00"),
                 "Closing hours should throw IllegalArgumentException as it is before opening hours!");
 
+
     }
-
-    @Test
-    void testCinemaHallMovieScheduleSerialization() throws IOException {
-        // Test file for serialization
-        File testFile = new File("CinemaHallMovieEventsTest.ser");
-
-        // Create a schedule to write to file
-        CinemaHallMovieSchedule scheduleToWrite = new CinemaHallMovieSchedule(
-                cinemaHallMovieEvents,
-                testFile,
-                "08:00",
-                "23:00"
-        );
-
-        // Write to file
-        scheduleToWrite.cinemaHallMovieScheduleWrite();
-
-        // Create a new empty schedule to load from file
-        CinemaHallMovieSchedule scheduleToRead = new CinemaHallMovieSchedule(testFile);
-
-        // Read from file
-        scheduleToRead.cinemaHallMovieScheduleRead();
-
-        // Verify movie events were properly read back
-        assertEquals(cinemaHallMovieEvents.size(), scheduleToRead.getMovieEvents().size(),
-                "Movie events list size should match after reading from file!");
-
-        // Verify opening and closing hours were correctly restored
-        assertEquals("08:00", scheduleToRead.getOpeningHours(),
-                "Opening hours should match the value written to file!");
-        assertEquals("23:00", scheduleToRead.getClosingHours(),
-                "Closing hours should match the value written to file!");
-
-        // Check that one specific event matches by name/date/time
-        CinemaHallMovieEvent eventWritten = cinemaHallMovieEvents.get(0);
-        CinemaHallMovieEvent eventRead = scheduleToRead.getMovieEvents().get(0);
-        assertEquals(eventWritten.getMovieName(), eventRead.getMovieName(),
-                "Movie names should match after serialization/deserialization!");
-
-        // Cleanup file after test
-        if (testFile.exists()) {
-            testFile.delete();
-            // deletes the file
-        }
-    }
-
 
 
 
