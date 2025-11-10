@@ -23,7 +23,7 @@ import java.util.List;
 
 
 
-public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface{
+public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Serializable {
     protected CinemaHallReservations cinemaHallReservations; // CinemaHall object to represent the
     // cinemaObject that the movie is taking place in
     // Need to implement a Event time

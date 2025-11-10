@@ -7,7 +7,7 @@ import java.util.*;
 /**
  * ReservationTestCases
  *
- * Test cases to check various methods in Reservation.java
+ * Test cases to check databases in Reservation.java
  *
  * @author Jade Driscoll, L27
  *
