@@ -3,7 +3,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/*
+/**
  * CinemaHallDriver
  *
  * Main method to be expanded upon in Phase 2
