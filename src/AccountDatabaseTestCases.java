@@ -243,4 +243,23 @@ public class AccountDatabaseTestCases {
 
         assertTrue(database.toFile("test_accounts.txt"));
     }
+
+    @Test
+    public void testAccountsDatabaseSerialization() { //Tests database toObject and getAccount
+        Account account1 = new Account("user1", "pass1", new ArrayList<>());
+        Account account2 = new Account("user2", "pass2", new ArrayList<>());
+        List<Account> accounts = new ArrayList<>();
+        accounts.add(account1);
+        accounts.add(account2);
+        AccountDatabase serDatabase = new AccountDatabase(accounts);
+
+        serDatabase.toObject();
+        Account a1FromSer = serDatabase.getAccount("user1", "pass1");
+        Account a2FromSer = serDatabase.getAccount("user2", "pass2");
+
+        assertEquals(a1FromSer, account1);
+        assertEquals(a2FromSer, account2);
+        assertNotEquals(a1FromSer, a2FromSer);
+        assertNotEquals(account1, a2FromSer);
+    }
 }
