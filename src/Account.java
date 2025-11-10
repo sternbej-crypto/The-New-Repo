@@ -13,7 +13,7 @@ import java.util.*;
  * @version Nov. 5, 2025
  */
 
-public class Account implements AccountInterface {
+public class Account implements AccountInterface, Serializable {
 
     private String username;
     private String password;
@@ -43,9 +43,9 @@ public class Account implements AccountInterface {
     /**
      * Default constructor with blank username and password
      */
-    public Account() {
-        username = "";
-        password = "";
+    public Account(String username, String password) {
+        this.username = "";
+        this.password = "";
     }
 
     /**

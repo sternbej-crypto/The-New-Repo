@@ -1,4 +1,5 @@
 import java.util.*;
+import java.io.*;
 
 /**
  * CS 18000 Group Project -- Theater Class
@@ -8,7 +9,7 @@ import java.util.*;
  * The class which implements a basic constructor and methods to handle the objects in the array in order
  * to handle/manipulate the Cinema Hall objects in the array.
  *
- * @author Jacob Young, L27
+ * @author Jacob Young and Matthew Titzer, L27
  *
  * @version November 2, 2025
  *
@@ -97,6 +98,13 @@ public class Theater implements TheaterInterface {
         this.theaterName = theaterName;
     }
 
+
+    /**
+     * Method that writes the list 
+     * of cinemaHalls in the theater to the CinemaHallObjects.ser 
+     * file to save them for later use/reference
+     */
+
     public void cinemaHallWrite () {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
@@ -109,6 +117,14 @@ public class Theater implements TheaterInterface {
         }
     }
 
+    /**
+     * Method that retrieves the CinemaHall object that
+     * is specified in the parameter from the CinemaHallObjects.ser file.
+     * If the CinemaHall doesn't exist in the file, it throws an exception.
+     * @param CinemaHall myHall
+     * @return CinemaHall object
+     */
+
     public CinemaHall cinemaHallGet(CinemaHall myHall) {
          CinemaHall myHallToReturn;
          try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
@@ -116,7 +132,6 @@ public class Theater implements TheaterInterface {
              List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
              if(hall.size() == 0) {
                  return null;
-                 //CHANGE!!!
              }
              boolean foundHall = false;
              for(int i = 0; i < hall.size(); i++){
