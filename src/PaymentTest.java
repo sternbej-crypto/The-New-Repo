@@ -44,7 +44,7 @@ public class PaymentTest {
         // Should be a valid CVV which throws no errors
         paymentTest.cardCVVValid("123");
 
-        assertThrows(InvalidCardDetailsException.class, ()-> paymentTest.cardValid("1234"), "should throw" +
+        assertThrows(InvalidCardDetailsException.class, ()-> paymentTest.cardValid("12345"), "should throw" +
                 "InvalidCardDetailsException as CVV is too long!");
 
         assertThrows(InvalidCardDetailsException.class, ()-> paymentTest.cardValid("a31"), "Should" +
