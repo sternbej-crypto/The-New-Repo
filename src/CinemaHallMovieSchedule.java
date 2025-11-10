@@ -1,6 +1,5 @@
 import java.io.*;
 import java.util.ArrayList;
-import java.util.*;
 
 /**
  * CS 18000 Group Project -- CinemaHallMovieSchedule class
@@ -58,12 +57,14 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
 
     /**
-     * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the 
+     * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the
      * movie event file.
+     *
+     * @param events
      * @param movieFile file with movie information
      */
 
-    public CinemaHallMovieSchedule(File movieFile) {
+    public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> events, File movieFile) {
         this.movieEvents = new ArrayList<>();
         this.movieFile = movieFile;
     }

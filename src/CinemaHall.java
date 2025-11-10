@@ -1,6 +1,7 @@
 import java.util.List;
 import java.io.*;
 import java.util.ArrayList;
+import java.io.Serializable;
 
 /**
  * CS 18000 Group Project -- CinemaHall class
@@ -18,7 +19,7 @@ import java.util.ArrayList;
  *
  */
 
-public class CinemaHall implements TheaterRoom {
+public class CinemaHall implements TheaterRoom, Serializable {
 
     protected int theaterRoomNumber; // Theater room number
     protected int totalRows; // Total number of rows in the cinema hall

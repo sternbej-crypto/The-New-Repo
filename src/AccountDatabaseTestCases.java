@@ -21,11 +21,17 @@ public class AccountDatabaseTestCases {
         database = new AccountDatabase(testAccounts);
     }
 
+    /**
+     * Checks that login fails when the database has no accounts.
+     */
     @Test
     public void testEmptyDatabaseLogin() {
         assertFalse(database.isLoginValid("user", "pass"));
     }
 
+    /**
+     * Checks that trying to get an account from an empty database throws an exception.
+     */
     @Test
     public void testEmptyDatabaseGetAccount() {
         assertThrows(AccountNotFoundException.class, () -> {
@@ -33,6 +39,9 @@ public class AccountDatabaseTestCases {
         });
     }
 
+    /**
+     * Checks that trying to delete an account from an empty database throws an exception.
+     */
     @Test
     public void testEmptyDatabaseDelete() {
         Account testAccount = new Account("test", "test", new ArrayList<>());
@@ -41,6 +50,9 @@ public class AccountDatabaseTestCases {
         });
     }
 
+    /**
+     * Confirms that a single, valid account can successfully log in.
+     */
     @Test
     public void testSingleAccountValidLogin() {
         Account account = new Account("user1", "pass1", new ArrayList<>());
@@ -49,6 +61,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("user1", "pass1"));
     }
 
+    /**
+     * Checks that login fails for a single account when the password is wrong.
+     */
     @Test
     public void testSingleAccountInvalidPassword() {
         Account account = new Account("user1", "pass1", new ArrayList<>());
@@ -57,6 +72,9 @@ public class AccountDatabaseTestCases {
         assertFalse(database.isLoginValid("user1", "wrongpass"));
     }
 
+    /**
+     * Checks that login fails for a single account when the username is wrong.
+     */
     @Test
     public void testSingleAccountInvalidUsername() {
         Account account = new Account("user1", "pass1", new ArrayList<>());
@@ -65,6 +83,9 @@ public class AccountDatabaseTestCases {
         assertFalse(database.isLoginValid("wronguser", "pass1"));
     }
 
+    /**
+     * Ensures login works when multiple accounts exist in the database.
+     */
     @Test
     public void testMultipleAccountsValidLogin() {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
@@ -78,6 +99,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("user2", "pass2"));
     }
 
+    /**
+     * Confirms that login fails when a user exists but provides the wrong password.
+     */
     @Test
     public void testMultipleAccountsInvalidLogin() {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
@@ -89,6 +113,9 @@ public class AccountDatabaseTestCases {
         assertFalse(database.isLoginValid("user1", "wrongpass"));
     }
 
+    /**
+     * Ensures getting an account with valid credentials returns the correct object.
+     */
     @Test
     public void testGetAccountSuccess() throws AccountNotFoundException {
         Account account = new Account("user1", "pass1", new ArrayList<>());
@@ -98,6 +125,9 @@ public class AccountDatabaseTestCases {
         assertEquals(account, result);
     }
 
+    /**
+     * Confirms getting an account with a wrong password throws AccountNotFoundException.
+     */
     @Test
     public void testGetAccountWrongPassword() {
         Account account = new Account("user1", "pass1", new ArrayList<>());
@@ -108,6 +138,9 @@ public class AccountDatabaseTestCases {
         });
     }
 
+    /**
+     * Confirms getting an account with a wrong username throws AccountNotFoundException.
+     */
     @Test
     public void testGetAccountWrongUsername() {
         Account account = new Account("user1", "pass1", new ArrayList<>());
@@ -118,6 +151,9 @@ public class AccountDatabaseTestCases {
         });
     }
 
+    /**
+     * Ensures an existing account can be successfully deleted and the list size is updated.
+     */
     @Test
     public void testDeleteAccountSuccess() throws AccountNotFoundException {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
@@ -131,6 +167,9 @@ public class AccountDatabaseTestCases {
         assertFalse(testAccounts.contains(account1));
     }
 
+    /**
+     * Checks that deleting an account not present in the database throws AccountNotFoundException.
+     */
     @Test
     public void testDeleteAccountNotFound() {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
@@ -143,6 +182,9 @@ public class AccountDatabaseTestCases {
         });
     }
 
+    /**
+     * Ensures login is case-sensitive for the username.
+     */
     @Test
     public void testCaseSensitiveUsername() {
         Account account = new Account("User1", "pass1", new ArrayList<>());
@@ -151,6 +193,9 @@ public class AccountDatabaseTestCases {
         assertFalse(database.isLoginValid("user1", "pass1"));
     }
 
+    /**
+     * Ensures login is case-sensitive for the password.
+     */
     @Test
     public void testCaseSensitivePassword() {
         Account account = new Account("user1", "Pass1", new ArrayList<>());
@@ -159,6 +204,9 @@ public class AccountDatabaseTestCases {
         assertFalse(database.isLoginValid("user1", "pass1"));
     }
 
+    /**
+     * Checks login works when the username is an empty string.
+     */
     @Test
     public void testEmptyUsername() {
         Account account = new Account("", "pass1", new ArrayList<>());
@@ -167,6 +215,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("", "pass1"));
     }
 
+    /**
+     * Checks login works when the password is an empty string.
+     */
     @Test
     public void testEmptyPassword() {
         Account account = new Account("user1", "", new ArrayList<>());
@@ -175,6 +226,10 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("user1", ""));
     }
 
+    /**
+     * Tests login when both username and password are empty strings.
+     */
+    @Test
     @Test
     public void testBothEmptyCredentials() {
         Account account = new Account("", "", new ArrayList<>());
@@ -183,6 +238,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("", ""));
     }
 
+    /**
+     * Ensures login handles special characters in credentials correctly.
+     */
     @Test
     public void testSpecialCharactersInCredentials() {
         Account account = new Account("user!@#", "pass!@#$%", new ArrayList<>());
@@ -191,6 +249,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("user!@#", "pass!@#$%"));
     }
 
+    /**
+     * Checks that the database handles very long username and password strings.
+     */
     @Test
     public void testLongCredentials() {
         String longUsername = "a".repeat(1000);
@@ -202,6 +263,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid(longUsername, longPassword));
     }
 
+    /**
+     * Ensures the database allows and correctly handles multiple accounts with the same username but different passwords.
+     */
     @Test
     public void testDuplicateUsernamesDifferentPasswords() {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
@@ -214,6 +278,9 @@ public class AccountDatabaseTestCases {
         assertTrue(database.isLoginValid("user1", "pass2"));
     }
 
+    /**
+     * Checks that the getAccounts() method returns the full list of accounts.
+     */
     @Test
     public void testGetAccountsReturnsCorrectList() {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
@@ -228,11 +295,17 @@ public class AccountDatabaseTestCases {
         assertTrue(result.contains(account2));
     }
 
+    /**
+     * Tests that writing an empty database to a file works and returns true.
+     */
     @Test
     public void testToFileWithEmptyDatabase() {
         assertTrue(database.toFile("test_empty.txt"));
     }
 
+    /**
+     * Tests that writing a database with accounts to a file works and returns true.
+     */
     @Test
     public void testToFileWithAccounts() {
         Account account1 = new Account("user1", "pass1", new ArrayList<>());
