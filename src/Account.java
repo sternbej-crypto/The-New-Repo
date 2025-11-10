@@ -13,7 +13,7 @@ import java.util.*;
  * @version Nov. 5, 2025
  */
 
-public class Account implements AccountInterface {
+public class Account implements AccountInterface, Serializable {
 
     private String username;
     private String password;

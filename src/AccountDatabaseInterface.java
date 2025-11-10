@@ -34,15 +34,15 @@ public interface AccountDatabaseInterface {
      * Gets account based on a username and password input
      * @param username username of account
      * @param password password of account
-     * @return Returns account if username and password match; otherwise throws an AccountNotFoundException
+     * @return Returns account
      */
-    public Account getAccount(String username, String password);
+    public Account getAccount(String username, String password) throws AccountNotFoundException;
     /**
      * Deletes an account from the AccountDatabase.
      * @param delete Account to be deleted.
      * @throws AccountNotFoundException If account is not in the database, it throws this exception.
      */
-    public void deleteAccount(Account delete);
+    public void deleteAccount(Account delete) throws  AccountNotFoundException;
     /**
      * Writes all accounts in the AccountDatabase to a file
      * Formatted in accordance to Account's toString method, with each account on a new line
@@ -50,12 +50,6 @@ public interface AccountDatabaseInterface {
      * @return Returns true if write is successful. Returns false if an error is thrown
      */
     public boolean toFile(String filename);
-
-    /**
-     * This method only calls toObject and is still in the program for legacy compatibility.
-     * See documentation for toObject below.
-     */
-    public void writeObject();
 
     /**
      * This method stores the account objects in the DatabaseObjects.ser file
@@ -68,5 +62,5 @@ public interface AccountDatabaseInterface {
      * @return Returns each account stored there via the account toString method
      * @author Matthew Titzer, L27
      */
-    public String getObject();
+    public Account getObject(String username, String password) throws AccountNotFoundException;
 }

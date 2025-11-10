@@ -163,6 +163,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
                 throw new IllegalArgumentException("Invalid time input. Hours must be between " +
                         "00 and 23, and minutes between 00 and 59.");
             }
+            this.openingHours = openingHours;
         } else {
             throw new IllegalArgumentException("Invalid time format. Time must be in HH:mm format.");
         }
@@ -199,7 +200,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
                     int closingMinutes = convertToMinutes(closingHours);
 
                     if (closingMinutes <= openingMinutes) {
-                        throw new IllegalArgumentException("Closing hours cannot be before or the same as opening hours.");
+                        throw new IllegalArgumentException(
+                                "Closing hours cannot be before or the same as opening hours.");
                     }
                 }
                 this.closingHours = closingHours; // Set the time if valid

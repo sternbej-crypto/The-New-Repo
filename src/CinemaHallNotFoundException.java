@@ -8,8 +8,8 @@
  * @version Nov. 8, 2025
  */
 
-public class CinemaHallNotFound extends RuntimeException implements CustomErrorInterface {
-    public CinemaHallNotFound(String message) {
+public class CinemaHallNotFoundException extends RuntimeException implements CustomErrorInterface {
+    public CinemaHallNotFoundException(String message) {
         super(message);
     }
 }

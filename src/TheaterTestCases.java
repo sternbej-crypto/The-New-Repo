@@ -1,7 +1,6 @@
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.util.*;
 
 /**
  * CS 18000 Group Project -- Theater Test class
@@ -53,7 +52,7 @@ public class TheaterTestCases {
 
     @Test
     public void findTheaterRoomTest2() {
-        assertThrows(CinemaHallNotFound.class, ()-> theaterTest.findCinemaHall(3),
+        assertThrows(CinemaHallNotFoundException.class, ()-> theaterTest.findCinemaHall(3),
                 "Should throw CinemaHallNotFound Exception!!");
     }
 
