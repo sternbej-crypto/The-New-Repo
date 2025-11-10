@@ -168,7 +168,8 @@ public class Seat implements SeatInterface, Serializable {
         } else {
             availability = "Not Available";
         }
-        return String.format("Seat %s%d in Theater Room %d\nAvailability: %s ", row, seatNumber, theaterRoomNumber, availability);
+        return String.format("Seat %s%d in Theater Room %d\nAvailability: %s ",
+                row, seatNumber, theaterRoomNumber, availability);
         // Example output: "Seat A1 in Theater Room 1\nAvailable: true"
     }
 
