@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -17,7 +18,7 @@ import java.util.ArrayList;
  *
  */
 
-public class CinemaHallReservations extends CinemaHall implements CinemaHallReservationsInterface {
+public class CinemaHallReservations extends CinemaHall implements CinemaHallReservationsInterface, Serializable {
 
     protected int availableSeats; // Integer represents the amount of unbooked seats left
 

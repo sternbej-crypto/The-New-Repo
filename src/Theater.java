@@ -98,6 +98,9 @@ public class Theater implements TheaterInterface {
         this.theaterName = theaterName;
     }
 
+
+    //TODO: Documentation for this method
+
     public void cinemaHallWrite () {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
@@ -109,6 +112,8 @@ public class Theater implements TheaterInterface {
             e.printStackTrace();
         }
     }
+
+    //TODO: documentation for this method
 
     public CinemaHall cinemaHallGet(CinemaHall myHall) {
          CinemaHall myHallToReturn;

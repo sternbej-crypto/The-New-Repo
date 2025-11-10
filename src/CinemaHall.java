@@ -18,7 +18,7 @@ import java.util.ArrayList;
  *
  */
 
-public class CinemaHall implements TheaterRoom {
+public class CinemaHall implements TheaterRoom, Serializable {
 
     protected int theaterRoomNumber; // Theater room number
     protected int totalRows; // Total number of rows in the cinema hall
