@@ -115,7 +115,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
                 return event;
             }
         }
-        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist"); // Return null if no matching event is found
+        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist");
+        // Return null if no matching event is found
     }
 
     /**
@@ -258,7 +259,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * Writes the movie events closing hours and opening hours
      */
 
-    public void cinemaHallMovieScheduleWrite () {
+    public void cinemaHallMovieScheduleWrite() {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieEvents.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.movieEvents);

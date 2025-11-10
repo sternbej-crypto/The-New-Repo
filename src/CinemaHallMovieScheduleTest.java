@@ -74,7 +74,7 @@ public class CinemaHallMovieScheduleTest {
 
     @Test
     public void testCinemaHallMovieSchedule() {
-        CinemaHallMovieEvent test1 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Superman","10-" +
+        CinemaHallMovieEvent test1 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Superman", "10-" +
                         "25-25",
                 "15:45");
         CinemaHallMovieEvent test2 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Fallen Empire",
