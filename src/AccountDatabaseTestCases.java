@@ -230,7 +230,6 @@ public class AccountDatabaseTestCases {
      * Tests login when both username and password are empty strings.
      */
     @Test
-    @Test
     public void testBothEmptyCredentials() {
         Account account = new Account("", "", new ArrayList<>());
         testAccounts.add(account);

@@ -58,7 +58,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * Empty constructor to be called if a new object needs to be initialized with none of the fields filled out
      */
 
-    public CinemaHallMovieSchedule() {
+    public CinemaHallMovieSchedule(File testFile) {
         this.movieEvents = new ArrayList<>();
         this.movieFile = null;
         this.openingHours = null;
