@@ -3,14 +3,13 @@ import java.io.*;
 
 /**
  * CS 18000 Group Project -- Theater Class
- *
+ * <p>
  * The Theater class represents an entire theater, made of its CinemaHalls
- *
+ * <p>
  * The class which implements a basic constructor and methods to handle the objects in the array in order
  * to handle/manipulate the Cinema Hall objects in the array.
  *
  * @author Jacob Young, L27
- *
  * @version November 2, 2025
  *
  */
@@ -29,6 +28,7 @@ public class Theater implements TheaterInterface {
 
     /**
      * Adds the CinemaHall object into the array storing the CinemaHallObjects
+     *
      * @param cinemaHall CinemaHall object to add in the array
      **/
 
@@ -39,6 +39,7 @@ public class Theater implements TheaterInterface {
 
     /**
      * Simple method which finds the CinemaHall with the given integer which should represent the theater number to find
+     *
      * @param theaterNumber Theater number to search for
      * @return CinemaHall which with the inputted number(if found)
      */
@@ -55,6 +56,7 @@ public class Theater implements TheaterInterface {
 
     /**
      * Method which removes the specified CinemaHall based on its TheaterNumber
+     *
      * @param theaterNumber Theater Number to remove
      * @throws CinemaHallNotFoundException Error if the given CinemaHall does not found.
      */
@@ -74,6 +76,7 @@ public class Theater implements TheaterInterface {
 
     /**
      * Simple getter method which returns the entire list of the CinemaHalls which represents the theater
+     *
      * @return List<CinemaHall> represents all the theaters in the CinemaHalls
      */
 
@@ -84,6 +87,7 @@ public class Theater implements TheaterInterface {
 
     /**
      * Simple getter method to get the theaterName
+     *
      * @return String which is the TheaterName
      */
     public String getTheaterName() {
@@ -92,6 +96,7 @@ public class Theater implements TheaterInterface {
 
     /**
      * Simple setter method which sets the theaterName
+     *
      * @param theaterName String to represent the TheaterName
      */
     public void setTheaterName(String theaterName) {
@@ -99,9 +104,10 @@ public class Theater implements TheaterInterface {
     }
 
 
-    //TODO: Documentation for this method
-
-    public void cinemaHallWrite () {
+    /**
+     * This method writes all CinemaHall objects in the theater to CinemaHallObjects.ser.
+     */
+    public void cinemaHallWrite() {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.cinemaHalls);
@@ -113,33 +119,36 @@ public class Theater implements TheaterInterface {
         }
     }
 
-    //TODO: documentation for this method
+    /**
+     * This method returns a given cinemaHall inside the theater.
+     * @param myHall CinemaHall to search for in the theater
+     * @return Returns the hall inside the theater
+     */
 
     public CinemaHall cinemaHallGet(CinemaHall myHall) {
-         CinemaHall myHallToReturn;
-         try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
-              ObjectInputStream ois = new ObjectInputStream(fis);) {
-             List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
-             if(hall.size() == 0) {
-                 return null;
-                 //CHANGE!!!
-             }
-             boolean foundHall = false;
-             for(int i = 0; i < hall.size(); i++){
-                 if(myHall.checkIfSameCinemaHall(hall.get(i))){
-                     myHallToReturn = hall.get(i);
-                     foundHall = true;
-                     return myHallToReturn;
-                 }
-             }
-             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
-         } catch (FileNotFoundException e) {
-             e.printStackTrace();
-             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
-         } catch (Exception e) {
-             e.printStackTrace();
-             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
-         }
-     }
-
+        CinemaHall myHallToReturn;
+        try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
+            if (hall.size() == 0) {
+                return null;
+                //CHANGE!!!
+            }
+            boolean foundHall = false;
+            for (int i = 0; i < hall.size(); i++) {
+                if (myHall.checkIfSameCinemaHall(hall.get(i))) {
+                    myHallToReturn = hall.get(i);
+                    foundHall = true;
+                    return myHallToReturn;
+                }
+            }
+            throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+        }
+    }
 }

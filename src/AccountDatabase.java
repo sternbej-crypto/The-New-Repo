@@ -41,13 +41,13 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         try {
             FileReader fr = new FileReader(file);
             BufferedReader bfr = new BufferedReader(fr);
-            List<Account> accounts = new ArrayList<>();
+            List<Account> newAccounts = new ArrayList<>();
             while (true) {
                 String line = bfr.readLine();
                 if (line == null) {
                     break;
                 }
-                accounts.add(new Account(line));
+                newAccounts.add(new Account(line));
             }
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -142,14 +142,15 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      * Verifies that user has access to account(via username
      * and password), then, if true, returns the account object
      * associated with that user.
-     * @param String username, String password
+     * @param username Username of account
+     * @param password Password of account
      * @return Account associated with the specified username
      * and password
      */
     public Account getObject(String username, String password) throws AccountNotFoundException {
         Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             boolean userFound = false;
             for (int i = 0; i < myAccounts.size(); i++) {

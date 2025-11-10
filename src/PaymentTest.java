@@ -38,7 +38,7 @@ public class PaymentTest {
     }
 
     @Test
-    void CVVTest() {
+    void cvvTest() {
         // Tests if the CVV validation is catching nonvalid CVV numbers and throwing errors
 
         // Should be a valid CVV which throws no errors

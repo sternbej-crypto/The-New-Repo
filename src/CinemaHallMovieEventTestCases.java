@@ -50,8 +50,7 @@ public class CinemaHallMovieEventTestCases {
         // test ensures that the cinemaHallMovie throws the SeatUnavailable error assuming that the seat was already
         // reserved
         cinemaHallMovieEvent.seatReserver("C", 4);
-        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver
-                        ("C", 4)
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4)
                 , "Method should throw SeatUnavailableException");
     }
 
