@@ -121,12 +121,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
-    @Override
-    public void writeObject() {
-
-    }
-
-
     public void toObject() {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
@@ -137,11 +131,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public String getObject() {
-        return "";
     }
 
     public Account getObject(String username, String password) throws AccountNotFoundException {
