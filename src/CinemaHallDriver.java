@@ -3,20 +3,22 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/* 
- * 
- * 
-*/
-
-//TODO: Add a Javadoc header similar to the other classes
-//TODO: Add a interface which this class implements
-//TODO: Make sure that when you take inputs for constructors, that inputs are vali
+/*
+ * CinemaHallDriver
+ *
+ * Main method to be expanded upon in Phase 2
+ *
+ * @author Jack Sternberg & Jacob Young, L27
+ *
+ * @version Nov. 9, 2025
+ */
+public class CinemaHallDriver {
+    //PHASE2: Add a Javadoc header similar to the other classes
+//PHASE2: Add a interface which this class implements
+//PHASE2: Make sure that when you take inputs for constructors, that inputs are vali
 // Ex. for dates for a movie event constructor, make sure that the dates are actually valid dates
 
-//TODO: This should be a complete server side implementation without the gui and multi threading
-
-
-public class CinemaHallDriver {
+    //PHASE2: This should be a complete server side implementation without the gui and multi threading
     public static void main(String[] args) {
         try {
             int movieLen = 0;
@@ -24,9 +26,9 @@ public class CinemaHallDriver {
             Scanner scanner = new Scanner(System.in);
             List<String> movieList = new ArrayList<>();
             System.out.println("Welcome to Not Your Mom's Cinema!");
-            // TODO: Read fromm a file to see if theater object was created
+            // PHASE2: Read fromm a file to see if theater object was created
 
-            // TODO: Add a prompt if the user wants to create a cinemahall, theater, movie event etc.
+            // PHASE2: Add a prompt if the user wants to create a cinemahall, theater, movie event etc.
             System.out.print("Enter Theater Room Number: ");
             int theaterRoomNumber = scanner.nextInt();
             scanner.nextLine();
@@ -38,11 +40,11 @@ public class CinemaHallDriver {
             scanner.nextLine();
 
 
-
             CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
-            CinemaHallReservations cinemaHallReservations = new CinemaHallReservations(theaterRoomNumber, totalRows, seatsPerRow);
-            //TODO: fix syntactical errors like lines longer than 120 characters
-            //TODO: Add an implementation to add the CinemaHall objects into the Theater
+            CinemaHallReservations cinemaHallReservations = new CinemaHallReservations(theaterRoomNumber,
+                totalRows, seatsPerRow);
+            //PHASE2: fix syntactical errors like lines longer than 120 characters
+            //PHASE2: Add an implementation to add the CinemaHall objects into the Theater
             Reservation reservation = new Reservation();
             File movieFile = new File(".vscode/Movies.txt");
             BufferedReader br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
@@ -53,8 +55,8 @@ public class CinemaHallDriver {
 
             }
             // We can insert a movie event object implementation here later
-            // TODO: Finish this
-            // TODO: Add the movie event ot the schedule class
+            // PHASE2: Finish this
+            // PHASE2: Add the movie event ot the schedule class
             System.out.println("Available Movies:");
             for (String movie : movieList) {
                 String[] ma = movie.split(",");
@@ -63,7 +65,7 @@ public class CinemaHallDriver {
                 System.out.println("- " + ma[0] + " (Runtime: " + runTime + " minutes)");
             }
 
-            // TODO: add an implementation to add the
+            // PHASE2: add an implementation to add the
 
             System.out.println("Enter Movie Name from the list above: ");
             for (String movie : movieList) {
@@ -93,21 +95,28 @@ public class CinemaHallDriver {
 
             System.out.println("Enter Movie Date: (e.g., 2023-11-25): ");
             String date = scanner.nextLine();
-            CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime, date, movieName, 10);
+            CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime,
+                date, movieName, 10);
 
-        br.close();
+            br.close();
         } catch (IOException e) {
             System.out.println("An error occurred while reading the file: " + e.getMessage());
         }
 
-        // TODO: needs to add operational hours
-        // TODO: Validation for hours to be a valid time(just need to validate for the first time when creating a constructor for the CinemahallMovieSchedule
-        // subsequent setting with setter methods of the operational hours has logic which double checks if the new hours are actually valid hours 0:00-23:59
-        // TODO: Needs a way to be able to lockout seats for specific movie events(Methods already implemented in classes)
-        // TODO: Add a more comprehensive set of error checking. This is especially true as some classes which have been
-        // implemented WILL throw errors
-        // TODO: Needs to be in an infinite loop until the user decides to leave/quit the program
+        // PHASE2: needs to add operational hours
+        // PHASE2: Validation for hours to be a valid time(just need to validate for the first time when creating a
+        //constructor for the CinemahallMovieSchedule
 
+        // subsequent setting with setter methods of the operational hours has logic which double checks if the
+        // new hours are actually valid hours 0:00-23:59
+
+        // PHASE2: Needs a way to be able to lockout seats for specific movie events
+        // (Methods already implemented in classes)
+
+        // PHASE2: Add a more comprehensive set of error checking. This is especially true as some classes which have
+        // been implemented WILL throw errors
+
+        // PHASE2: Needs to be in an infinite loop until the user decides to leave/quit the program
 
 
     }
