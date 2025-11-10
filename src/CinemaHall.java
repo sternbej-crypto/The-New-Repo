@@ -88,7 +88,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
         if (rowIndex < 26) {
             return String.valueOf((char) ('A' + rowIndex));
         } else {
-            return rowLabelGenerator(rowIndex/26 - 1) + String.valueOf((char) ('A' + (rowIndex % 26)));
+            return rowLabelGenerator(rowIndex / 26 - 1) + String.valueOf((char) ('A' + (rowIndex % 26)));
                 // Concatenates the result of the next recursive call with the character for the current rowIndex
                 // mod 26
         }
@@ -154,13 +154,13 @@ public class CinemaHall implements TheaterRoom, Serializable {
      */
     
     public int getRowIndex(String row) {
-    int index = 0;
-    for (int i = 0; i < row.length(); i++) {
-        char rowLetter = row.charAt(i);
-        // shift previous value by 26 and add current character value
-        index = index * 26 + (rowLetter - 'A' + 1);
+        int index = 0;
+        for (int i = 0; i < row.length(); i++) {
+            char rowLetter = row.charAt(i);
+            // shift previous value by 26 and add current character value
+            index = index * 26 + (rowLetter - 'A' + 1);
         }
-    return index - 1; // convert to zero-based index
+        return index - 1; // convert to zero-based index
     }
     
     /**
@@ -197,10 +197,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
      */
 
     public boolean checkIfSameCinemaHall(CinemaHall cinemaHall) {
-        if (cinemaHall.getTheaterRoomNumber() == this.getTheaterRoomNumber()) {
-            return true;
-        }
-        return false;
+        return (cinemaHall.getTheaterRoomNumber() == this.getTheaterRoomNumber());
     }
 
     /**

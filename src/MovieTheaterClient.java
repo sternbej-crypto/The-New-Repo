@@ -220,12 +220,12 @@ public class MovieTheaterClient {
 
     //Movie and Reservation Management
 
-    //TODO
+    //PHASE2
     private void viewMovieSchedule() {
 
     }
 
-    //TODO
+    //PHASE2
     private void reserveSeats(Scanner scan) {
 
     }
@@ -296,7 +296,7 @@ public class MovieTheaterClient {
 
         try {
 
-            // TODO:
+            // PHASE2:
             // need to find the correct CinemaHallReservations object
 
             // Remove from user's reservations

@@ -22,9 +22,9 @@ public class TheaterTestCases {
 
     @BeforeEach
     public void setUp() {
-         this.theaterTest = new Theater("AMC");
-         this.cinemaHall1 = new CinemaHall(1, 30, 20);
-         this.cinemaHall2 = new CinemaHall(2, 16, 25);
+        this.theaterTest = new Theater("AMC");
+        this.cinemaHall1 = new CinemaHall(1, 30, 20);
+        this.cinemaHall2 = new CinemaHall(2, 16, 25);
     }
 
     /**
@@ -38,7 +38,7 @@ public class TheaterTestCases {
         assertEquals(2, theaterTest.getCinemaHalls().size(), "Expected Length of the Theater to be " +
                 "two for its CinemaHall Array!");
         theaterTest.removeCinemaHall(1);
-        assertEquals(1, theaterTest.getCinemaHalls().size(),"Epected length of the theater to be" +
+        assertEquals(1, theaterTest.getCinemaHalls().size(), "Epected length of the theater to be" +
                 "one for its CinemaHall Array!");
         theaterTest.addCinemaHall(cinemaHall1);
     }
@@ -112,7 +112,7 @@ public class TheaterTestCases {
 
         CinemaHall missingHall = new CinemaHall(3, 1, 1);
         assertThrows(CinemaHallNotFoundException.class,
-                () -> theaterTest.cinemaHallGet(missingHall),
+            () -> theaterTest.cinemaHallGet(missingHall),
                 "cinemaHallGet should throw CinemaHallNotFoundException for a hall not in the file.");
     }
 }

@@ -104,8 +104,9 @@ public class Theater implements TheaterInterface {
     }
 
 
-    //TODO: Documentation for this method
-
+    /**
+     * This method writes all CinemaHall objects in the theater to CinemaHallObjects.ser.
+     */
     public void cinemaHallWrite() {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
@@ -118,12 +119,16 @@ public class Theater implements TheaterInterface {
         }
     }
 
-    //TODO: documentation for this method
+    /**
+     * This method returns a given cinemaHall inside the theater.
+     * @param myHall CinemaHall to search for in the theater
+     * @return Returns the hall inside the theater
+     */
 
     public CinemaHall cinemaHallGet(CinemaHall myHall) {
         CinemaHall myHallToReturn;
         try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
             if (hall.size() == 0) {
                 return null;
