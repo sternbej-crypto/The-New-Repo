@@ -43,9 +43,9 @@ public class Account implements AccountInterface, Serializable {
     /**
      * Default constructor with blank username and password
      */
-    public Account() {
-        username = "";
-        password = "";
+    public Account(String username, String password) {
+        this.username = "";
+        this.password = "";
     }
 
     /**
