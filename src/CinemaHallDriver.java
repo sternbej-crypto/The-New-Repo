@@ -105,7 +105,7 @@ public class CinemaHallDriver {
 
         // PHASE2: needs to add operational hours
         // PHASE2: Validation for hours to be a valid time(just need to validate for the first time when creating a
-        //constructor for the CinemahallMovieSchedule
+        // constructor for the CinemahallMovieSchedule
 
         // subsequent setting with setter methods of the operational hours has logic which double checks if the
         // new hours are actually valid hours 0:00-23:59

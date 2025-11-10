@@ -240,7 +240,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
     }
 
 
-    //TODO: Add a comment that explains what the purpose of the methods and what it is for
+    //PHASE2: Add a comment that explains what the purpose of the methods and what it is for
 
 
     public void movieWrite() {
