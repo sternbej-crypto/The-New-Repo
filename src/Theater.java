@@ -6,7 +6,7 @@ import java.util.*;
  * The Theater class represents an entire theater, made of its CinemaHalls
  *
  * The class which implements a basic constructor and methods to handle the objects in the array in order
- * to handle/manipulate the CinemahHall objects in the array.
+ * to handle/manipulate the Cinema Hall objects in the array.
  *
  * @author Jacob Young, L27
  *
