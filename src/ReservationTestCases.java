@@ -7,7 +7,7 @@ import java.util.*;
 /**
  * ReservationTestCases
  *
- * Test cases to check various methods in Reservation.java
+ * Test cases to check databases in Reservation.java
  *
  * @author Jade Driscoll, L27
  *
@@ -38,17 +38,17 @@ public class ReservationTestCases {
 
     @Test
     public void checkReservationSeat() {
-        assertTrue (reservation1.getSeat().toString().equals(seat1.toString()), "Reservation has: " +
+        assertTrue(reservation1.getSeat().toString().equals(seat1.toString()), "Reservation has: " +
                 reservation1.getSeat().toString() + "but Seat has:" + seat1.toString());
     }
     @Test
     public void checkReservationToString() {
-        assertTrue (reservation1.toString().equals(reservation2.toString()), "Reservation 1 and 2 toStrings " +
+        assertTrue(reservation1.toString().equals(reservation2.toString()), "Reservation 1 and 2 toStrings " +
                 "do not match! R1: " + reservation1.toString() + "\nR2: " + reservation2.toString());
     }
 
     @Test
     public void checkIsNotEqual() {
-        assertFalse (reservation1.equals(reservation3), "Reservation1 and Reservation3 should not match!");
+        assertFalse(reservation1.equals(reservation3), "Reservation1 and Reservation3 should not match!");
     }
 }

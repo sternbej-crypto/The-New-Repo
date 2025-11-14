@@ -50,8 +50,7 @@ public class CinemaHallMovieEventTestCases {
         // test ensures that the cinemaHallMovie throws the SeatUnavailable error assuming that the seat was already
         // reserved
         cinemaHallMovieEvent.seatReserver("C", 4);
-        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver
-                        ("C", 4)
+        assertThrows(SeatUnavailableException.class, () -> cinemaHallMovieEvent.seatReserver("C", 4)
                 , "Method should throw SeatUnavailableException");
     }
 
@@ -82,7 +81,7 @@ public class CinemaHallMovieEventTestCases {
     }
 
     @Test
-    public void testResevationMethodFail2() throws SeatUnavailableException, SeatNotFoundException {
+    public void testResevationMethodFail2() {
         // Test to ensure that errors are thrown when invalid seats are given as parameters(SeatNotFoundException)
         assertThrows(SeatNotFoundException.class, () -> cinemaHallMovieEvent.seatReserver("Z", 4));
         assertEquals(60, cinemaHallMovieEvent.getAvailableSeats(), "Unbooked Seats should be equal to"

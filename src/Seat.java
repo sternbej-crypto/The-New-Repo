@@ -1,3 +1,5 @@
+import java.io.Serializable;
+
 /**
  * CS 18000 Group Project -- Seat class
  *
@@ -14,7 +16,7 @@
  *
  */
 
-public class Seat implements SeatInterface{
+public class Seat implements SeatInterface, Serializable {
     protected String row; // String representing the row of the seat
     protected int rowIndex; // integer representing the index of the row
     protected int seatNumber; // integer representing the seat number
@@ -136,11 +138,11 @@ public class Seat implements SeatInterface{
     /**
      * Simple setter method which sets the availability of the seat
      *
-     * @param isAvailable boolean representing if the seat is available or not
+     * @param available boolean representing if the seat is available or not
      */
 
-    public void setAvailability(boolean isAvailable) {
-        this.isAvailable = isAvailable;
+    public void setAvailability(boolean available) {
+        this.isAvailable = available;
     }
 
     /**
@@ -166,7 +168,8 @@ public class Seat implements SeatInterface{
         } else {
             availability = "Not Available";
         }
-        return String.format("Seat %s%d in Theater Room %d\nAvailability: %s ", row, seatNumber, theaterRoomNumber, availability);
+        return String.format("Seat %s%d in Theater Room %d\nAvailability: %s ",
+                row, seatNumber, theaterRoomNumber, availability);
         // Example output: "Seat A1 in Theater Room 1\nAvailable: true"
     }
 

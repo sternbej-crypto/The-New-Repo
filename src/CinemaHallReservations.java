@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -17,7 +18,7 @@ import java.util.ArrayList;
  *
  */
 
-public class CinemaHallReservations extends CinemaHall implements CinemaHallReservationsInterface {
+public class CinemaHallReservations extends CinemaHall implements CinemaHallReservationsInterface, Serializable {
 
     protected int availableSeats; // Integer represents the amount of unbooked seats left
 
@@ -60,7 +61,8 @@ public class CinemaHallReservations extends CinemaHall implements CinemaHallRese
      * @param seat integer representing the seat number
      * @return Returns true if booking is successful, false otherwise
      *
-     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int
+     * (e.g., negative numbers, zero, etc.)
      * May need error handling in the future to account for some invalid inputs.
      */
 
@@ -89,7 +91,8 @@ public class CinemaHallReservations extends CinemaHall implements CinemaHallRese
      * @throws SeatNotFoundException Throws a seat not found exception is a seat is not found(does not exist)
      * @throws SeatUnavailableException Throws seat unavailable exception
      *
-     * IMPORTANT NOTE: This method does not check if the int types is actually an int(e.g., negative numbers, zero, etc.)
+     * IMPORTANT NOTE: This method does not check if the int types is actually an int
+     * (e.g., negative numbers, zero, etc.)
      * May need error handling in the future to account for some invalid inputs.
      */
 

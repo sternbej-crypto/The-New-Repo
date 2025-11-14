@@ -41,13 +41,13 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         try {
             FileReader fr = new FileReader(file);
             BufferedReader bfr = new BufferedReader(fr);
-            List<Account> accounts = new ArrayList<>();
+            List<Account> newAccounts = new ArrayList<>();
             while (true) {
                 String line = bfr.readLine();
                 if (line == null) {
                     break;
                 }
-                accounts.add(new Account(line));
+                newAccounts.add(new Account(line));
             }
 
         } catch (FileNotFoundException e) { //todo: implement better catches
@@ -96,6 +96,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
     }
+
     public synchronized Account getAccount(int index) {
         if ((index >= accounts.size()) || index < 0) {
             return null;
@@ -123,8 +124,11 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
-
-    public void toObject () {
+    /**
+     * Method to write the list of account objects to the database file
+     * (DatabaseObjects.ser) to save over time
+     */
+    public void toObject() {
         try (FileOutputStream fos = new FileOutputStream("DatabaseObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.accounts);
@@ -136,10 +140,20 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
+    /**
+     * Method to implement Serialization to Account objects.
+     * Verifies that user has access to account(via username
+     * and password), then, if true, returns the account object
+     * associated with that user.
+     * @param username Username of account
+     * @param password Password of account
+     * @return Account associated with the specified username
+     * and password
+     */
     public Account getObject(String username, String password) throws AccountNotFoundException {
         Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             boolean userFound = false;
             for (int i = 0; i < myAccounts.size(); i++) {

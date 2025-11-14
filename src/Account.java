@@ -13,7 +13,7 @@ import java.util.*;
  * @version Nov. 5, 2025
  */
 
-public class Account implements AccountInterface {
+public class Account implements AccountInterface, Serializable {
 
     private String username;
     private String password;
@@ -43,9 +43,9 @@ public class Account implements AccountInterface {
     /**
      * Default constructor with blank username and password
      */
-    public Account() {
-        username = "";
-        password = "";
+    public Account(String username, String password) {
+        this.username = "";
+        this.password = "";
     }
 
     /**
@@ -56,20 +56,20 @@ public class Account implements AccountInterface {
     public Account(String line) {
         try {
             int userIndex = line.indexOf("|");
-            String username = line.substring(0, userIndex);
+            String newUsername = line.substring(0, userIndex);
             String temp = line.substring(userIndex + 1);
             int passwordIndex = temp.indexOf("|");
-            String password = temp.substring(0, passwordIndex);
-            List<Reservation> reservations = new ArrayList<>();
+            String newPassword = temp.substring(0, passwordIndex);
+            List<Reservation> newReservations = new ArrayList<>();
             while (true) {
                 temp = temp.substring(temp.indexOf("|") + 1);
                 if (temp.indexOf("|") == temp.length() - 1) {
                     break;
                 }
             }
-            this.username = username;
-            this.password = password;
-            this.reservations = reservations;
+            this.username = newUsername;
+            this.password = newPassword;
+            this.reservations = newReservations;
         } catch (Exception e) {
             this.username = "";
             this.password = "";

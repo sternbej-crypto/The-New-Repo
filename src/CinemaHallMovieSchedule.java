@@ -1,6 +1,5 @@
 import java.io.*;
 import java.util.ArrayList;
-import java.util.*;
 
 /**
  * CS 18000 Group Project -- CinemaHallMovieSchedule class
@@ -55,15 +54,28 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         this.closingHours = closingHours;
     }
 
+    /**
+     * Empty constructor to be called if a new object needs to be initialized with none of the fields filled out
+     */
+
+    public CinemaHallMovieSchedule(File testFile) {
+        this.movieEvents = new ArrayList<>();
+        this.movieFile = null;
+        this.openingHours = null;
+        this.closingHours = null;
+    }
+
 
 
     /**
-     * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the 
+     * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the
      * movie event file.
+     *
+     * @param events
      * @param movieFile file with movie information
      */
 
-    public CinemaHallMovieSchedule(File movieFile) {
+    public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> events, File movieFile) {
         this.movieEvents = new ArrayList<>();
         this.movieFile = movieFile;
     }
@@ -103,7 +115,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
                 return event;
             }
         }
-        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist"); // Return null if no matching event is found
+        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist");
+        // Return null if no matching event is found
     }
 
     /**
@@ -163,6 +176,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
                 throw new IllegalArgumentException("Invalid time input. Hours must be between " +
                         "00 and 23, and minutes between 00 and 59.");
             }
+            this.openingHours = openingHours;
         } else {
             throw new IllegalArgumentException("Invalid time format. Time must be in HH:mm format.");
         }
@@ -199,7 +213,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
                     int closingMinutes = convertToMinutes(closingHours);
 
                     if (closingMinutes <= openingMinutes) {
-                        throw new IllegalArgumentException("Closing hours cannot be before or the same as opening hours.");
+                        throw new IllegalArgumentException(
+                                "Closing hours cannot be before or the same as opening hours.");
                     }
                 }
                 this.closingHours = closingHours; // Set the time if valid
@@ -237,6 +252,48 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         int hours = Integer.parseInt(timeParts[0]);
         int minutes = Integer.parseInt(timeParts[1]);
         return hours * 60 + minutes; // Return the total minutes from 00:00
+    }
+
+    /**
+     * Method to write the cinemaHallMovieSchedule to a file
+     * Writes the movie events closing hours and opening hours
+     */
+
+    public void cinemaHallMovieScheduleWrite() {
+        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieEvents.ser"); //can be any file
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
+            out.writeObject(this.movieEvents);
+            out.writeObject(this.closingHours);
+            out.writeObject(this.openingHours);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            //tentative;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Method reads the cinemaHallMovie schedule fields from a file. Reads the movie events, movie opening and closing
+     * hours. Sets these object parameters to these read in values
+     */
+
+    public void cinemaHallMovieScheduleRead() throws EOFException {
+
+        try (FileInputStream fis = new FileInputStream("CinemaHallMovieEvents.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            this.movieEvents = (ArrayList<CinemaHallMovieEvent>) ois.readObject();
+            this.closingHours = (String) ois.readObject();
+            this.openingHours = (String) ois.readObject();
+
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (EOFException e) {
+            throw new EOFException();
+        } catch (Exception e) {
+            e.printStackTrace();
+
+        }
     }
 
 
