@@ -79,7 +79,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         this.movieEvents = new ArrayList<>();
         this.movieFile = movieFile;
     }
-    
+
     /**
      * Simple getter method to get the list of movie events
      * @return ArrayList of CinemaHallMovieEvent objects
@@ -110,8 +110,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
             throws CinemaHallEventNotFoundException {
         for (CinemaHallMovieEvent event : movieEvents) {
             if (event.getMovieName().equals(movieName) &&
-                event.getDate().equals(date) &&
-                event.getStartTime().equals(startTime)) {
+                    event.getDate().equals(date) &&
+                    event.getStartTime().equals(startTime)) {
                 return event;
             }
         }
@@ -124,7 +124,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param event CinemaHallMovieEvent object to be added
      */
 
-    public void addMovieEvent(CinemaHallMovieEvent event) {
+    public synchronized void addMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.add(event);
     }
 
@@ -133,7 +133,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param event
      */
 
-    public void removeMovieEvent(CinemaHallMovieEvent event) {
+    public synchronized void removeMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.remove(event);
     }
 
@@ -153,7 +153,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @throws IllegalArgumentException Throws this error when the time is not a valid time imput
      */
 
-    public void setOpeningHours(String openingHours) throws IllegalArgumentException {
+    public synchronized void setOpeningHours(String openingHours) throws IllegalArgumentException {
         // Validate the time format
         if (openingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
@@ -197,7 +197,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @throws IllegalArgumentException Exception thrown when inputs is invalid
      */
 
-    public void setClosingHours(String closingHours) throws IllegalArgumentException {
+    public synchronized void setClosingHours(String closingHours) throws IllegalArgumentException {
         // Validate the time format
         if (closingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
@@ -259,7 +259,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * Writes the movie events closing hours and opening hours
      */
 
-    public void cinemaHallMovieScheduleWrite() {
+    public synchronized void cinemaHallMovieScheduleWrite() {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieEvents.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.movieEvents);
@@ -278,7 +278,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * hours. Sets these object parameters to these read in values
      */
 
-    public void cinemaHallMovieScheduleRead() throws EOFException {
+    public synchronized void cinemaHallMovieScheduleRead() throws EOFException {
 
         try (FileInputStream fis = new FileInputStream("CinemaHallMovieEvents.ser");
              ObjectInputStream ois = new ObjectInputStream(fis)) {
@@ -295,8 +295,4 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
         }
     }
-
-
-
-
 }
