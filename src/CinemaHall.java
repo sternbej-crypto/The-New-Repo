@@ -237,30 +237,5 @@ public class CinemaHall implements TheaterRoom, Serializable {
     }
 
 
-    //PHASE2: Add a comment that explains what the purpose of the methods and what it is for
-
-
-    public void movieWrite() {
-        try {
-            File f = new File("CinemaHall" + theaterRoomNumber + ".txt");
-            BufferedReader bfr = new BufferedReader(new FileReader(f));
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-            List<String> movies = new ArrayList<>();
-            String line = bfr.readLine();
-            while (line != null) {
-                movies.add(line);
-                line = bfr.readLine();
-            }
-
-            for (String movie : movies) {
-                bw.write(movie);
-                bw.newLine();
-            }
-            bw.close();
-            
-        } catch (IOException e) {
-            System.out.println("An error occurred while writing to the file: " + e.getMessage());
-        }
-    }
 
 }
