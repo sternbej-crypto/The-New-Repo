@@ -13,6 +13,7 @@ import java.util.List;
  *
  * @version Nov. 9, 2025
 */
+
 public class CinemaHallDriver {
     //PHASE2: Add a interface which this class implements
     //PHASE2: Make sure that when you take inputs for constructors, that inputs are vali
