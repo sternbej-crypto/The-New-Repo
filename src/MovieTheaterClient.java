@@ -1,7 +1,7 @@
+import java.io.*;
 import java.util.Scanner;
 import java.util.ArrayList;
-import java.io.File;
-
+import java.net.*;
 /**
  * MovieTheaterClient*
  * Client-side main menu system for the movie theater reservation system
@@ -11,7 +11,7 @@ import java.io.File;
  * @version Nov. 9, 2025
  */
 
-public class MovieTheaterClient {
+public class MovieTheaterClient implements Runnable {
     private AccountDatabase accountDatabase;
     private CinemaHallMovieSchedule movieSchedule;
     private Payment paymentValidator;
@@ -27,29 +27,47 @@ public class MovieTheaterClient {
     }
 
     public static void main(String[] args) {
-        Scanner scan = new Scanner(System.in);
-        MovieTheaterClient client = new MovieTheaterClient();
-        client.run(scan);
-        scan.close();
-    }
 
-    public void run(Scanner scan) {
-
-        System.out.println("Welcome to Cinema Hall Reservation");
-        boolean running = true;
-
-        while (running) {
-            if (currentUser == null) {
-                // Not logged in - show login menu
-                running = showLoginMenu(scan);
-            } else {
-                // Logged in - show main menu
-                running = showMainMenu(scan);
+        while (true) {
+            MovieTheaterClient client = new MovieTheaterClient();
+            Thread cl = new Thread(client);
+            cl.start();
+            if (!cl.isAlive()) {
+                return;
             }
         }
 
-        accountDatabase.toObject();
-        System.out.println("\nThank you for using Cinema Hall Reservations!");
+
+
+
+
+    }
+
+    public synchronized void run() {
+        try {
+
+
+            Scanner scan = new Scanner(System.in);
+            System.out.println("Welcome to Cinema Hall Reservation");
+            boolean running = true;
+
+
+
+            while (running) {
+                if (currentUser == null) {
+                    // Not logged in - show login menu
+                    running = showLoginMenu(scan);
+                } else {
+                    // Logged in - show main menu
+                    running = showMainMenu(scan);
+                }
+            }
+
+            accountDatabase.toObject();
+            System.out.println("\nThank you for using Cinema Hall Reservations!");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     //Menu Methods
@@ -64,20 +82,25 @@ public class MovieTheaterClient {
         System.out.println("Choose an option:");
 
         String choice = scan.nextLine().trim();
+        boolean ch = true;
+        while (ch) {
+            switch (choice) {
+                case "1":
+                    ch = false;
+                    createAccount(scan);
+                    break;
+                case "2":
+                    ch = false;
+                    login(scan);
+                    break;
+                case "3":
 
-        switch (choice) {
-            case "1":
-                createAccount(scan);
-                break;
-            case "2":
-                login(scan);
-                break;
-            case "3":
-                return false;
-            default:
-                System.out.println("Invalid option. Please try again.");
+                    return false;
+                default:
+                    ch = true;
+                    System.out.println("Invalid option. Please try again.");
+            }
         }
-
         return true;
     }
 
@@ -127,35 +150,58 @@ public class MovieTheaterClient {
 
     // Create a new user account
     private void createAccount(Scanner scan) {
-        System.out.println("\nCreate Account");
-
-        System.out.println("Enter username: ");
-        String username = scan.nextLine().trim();
-
         try {
-            accountDatabase.getAccount(username, "");
-            System.out.println("Username already exists.");
-            return;
-        } catch (AccountNotFoundException e) {
-            // username doesn't exist
-        }
+            Socket socket = new Socket();
+            BufferedReader br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            PrintWriter out = new PrintWriter(socket.getOutputStream());
 
-        System.out.print("Enter password: ");
-        String password = scan.nextLine().trim();
+            System.out.println("\nCreate Account");
 
-        if (username.isEmpty() || password.isEmpty()) {
-            System.out.println("Error: Username and password cannot be empty.");
-            return;
-        }
+            System.out.println("Enter username: ");
+            String username = scan.nextLine().trim();
+            out.println(username + "\n");
+            out.flush();
+            try {
+                //accountDatabase.getAccount(username, "");
+                String in = br.readLine();
+                if (in.charAt(0) == 'N') {
+                    System.out.println("Username already exists.");
+                    return;
+                }
+            } catch (AccountNotFoundException e) {
+                // username doesn't exist
+            }
 
-        //Create new account
-        Account newAccount = new Account(username, password);
-        accountDatabase.getAccounts().add(newAccount);
+            System.out.print("Enter password: ");
+            String password = scan.nextLine().trim();
+            out.println(password + "\n");
+            out.flush();
+            try {
+                //accountDatabase.getAccount(username, "");
+                String in = br.readLine();
+                if (in.charAt(0) == 'N') {
+                    System.out.println("Password already exists.");
+                    return;
+                }
+            } catch (AccountNotFoundException e) {
+                // username doesn't exist
+            }
+            if (username.isEmpty() || password.isEmpty()) {
+                System.out.println("Error: Username and password cannot be empty.");
+                return;
+            }
 
-        if (accountDatabase.toFile("accounts.txt")) {
-            System.out.println("Account create successfully!");
-        } else {
-            System.out.println("Error: Failed to save account.");
+            //Create new account
+            Account newAccount = new Account(username, password);
+            accountDatabase.getAccounts().add(newAccount);
+
+            if (accountDatabase.toFile("accounts.txt")) {
+                System.out.println("Account create successfully!");
+            } else {
+                System.out.println("Error: Failed to save account.");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
