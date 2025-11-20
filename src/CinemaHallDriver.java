@@ -54,10 +54,6 @@ public class CinemaHallDriver implements MainInterface {
                 System.out.println("Please make a request for a theater.");
                 String theater = scanner.nextLine();
                 Theater t1 = new Theater(theater);
-                int movieLen = 0;
-                System.out.println(System.currentTimeMillis());
-                Scanner scanner = new Scanner(System.in);
-                List<String> movieList = new ArrayList<>();
                 System.out.println("Welcome to Not Your Mom's Cinema!");
                 // PHASE2: Read fromm a file to see if theater object was created
 
@@ -84,16 +80,6 @@ public class CinemaHallDriver implements MainInterface {
                 scanner.nextLine();
                 List<CinemaHall> cinemaHallList = t1.getCinemaHalls();
                 // PHASE2: Add a prompt if the user wants to create a cinemahall, theater, movie event etc.
-                System.out.print("Enter Theater Room Number: ");
-                int theaterRoomNumber = scanner.nextInt();
-                scanner.nextLine();
-                System.out.print("Enter Total Rows: ");
-                int totalRows = scanner.nextInt();
-                scanner.nextLine();
-                System.out.print("Enter Seats Per Row: ");
-                int seatsPerRow = scanner.nextInt();
-                scanner.nextLine();
-
 
                 for (int i = 0; i < tg; i++) {
                     CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
@@ -112,13 +98,11 @@ public class CinemaHallDriver implements MainInterface {
                     line = br.readLine();
                 }
                     CinemaHall cinemaHall = new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow);
-                    CinemaHallReservations cinemaHallReservations = new CinemaHallReservations(theaterRoomNumber,
-                            totalRows, seatsPerRow);
                     //PHASE2: Add an implementation to add the CinemaHall objects into the Theater
                     Reservation reservation = new Reservation();
-                    File movieFile = new File(".vscode/Movies.txt");
-                    BufferedReader br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
-                    String line = br.readLine();
+                    movieFile = new File(".vscode/Movies.txt");
+                    br = new BufferedReader(new FileReader(".vscode/Movies.txt"));
+                    line = br.readLine();
                     while (line != null) {
                         movieList.add(line);
                         line = br.readLine();
@@ -183,8 +167,8 @@ public class CinemaHallDriver implements MainInterface {
                                 (cinemaHallList.get(theaterRoomNumber), movieLen, startTime, date, movieName, 10);
                         cif.add(movieEvent);
                         System.out.println("Enter Movie Date: (e.g., 2023-11-25): ");
-                        String date = scanner.nextLine();
-                        CinemaHallMovieEvent movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime,
+                        date = scanner.nextLine();
+                        movieEvent = new CinemaHallMovieEvent(cinemaHall, movieLen, startTime,
                                 date, movieName, 10);
 
                     }
