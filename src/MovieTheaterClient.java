@@ -222,7 +222,9 @@ public class MovieTheaterClient {
 
     //TODO
     private void viewMovieSchedule() {
-
+        System.out.println("Movie Schedule:");
+        String toReturn = this.movieSchedule.toString();
+        System.out.print(toReturn);
     }
 
     //TODO
