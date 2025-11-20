@@ -268,7 +268,9 @@ public class MovieTheaterClient implements Runnable {
 
     //PHASE2
     private void viewMovieSchedule() {
-
+        System.out.println("Movie Schedule:");
+        String toReturn = this.movieSchedule.toString();
+        System.out.print(toReturn);
     }
 
     //PHASE2
