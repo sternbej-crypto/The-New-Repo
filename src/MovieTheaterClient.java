@@ -1,7 +1,7 @@
-import java.io.*;
 import java.util.Scanner;
 import java.util.ArrayList;
-import java.net.*;
+import java.io.File;
+
 /**
  * MovieTheaterClient*
  * Client-side main menu system for the movie theater reservation system
@@ -11,7 +11,7 @@ import java.net.*;
  * @version Nov. 9, 2025
  */
 
-public class MovieTheaterClient implements Runnable {
+public class MovieTheaterClient {
     private AccountDatabase accountDatabase;
     private CinemaHallMovieSchedule movieSchedule;
     private Payment paymentValidator;
@@ -27,47 +27,29 @@ public class MovieTheaterClient implements Runnable {
     }
 
     public static void main(String[] args) {
-
-
-
+        Scanner scan = new Scanner(System.in);
         MovieTheaterClient client = new MovieTheaterClient();
-        Thread cl = new Thread(client);
-        cl.start();
-        while (true) {
-            if (!cl.isAlive()) {
-                return;
-            }
-        }
-
-
-
+        client.run(scan);
+        scan.close();
     }
 
-    public synchronized void run() {
-        try {
+    public void run(Scanner scan) {
 
+        System.out.println("Welcome to Cinema Hall Reservation");
+        boolean running = true;
 
-            Scanner scan = new Scanner(System.in);
-            System.out.println("Welcome to Cinema Hall Reservation");
-            boolean running = true;
-
-
-
-            while (running) {
-                if (currentUser == null) {
-                    // Not logged in - show login menu
-                    running = showLoginMenu(scan);
-                } else {
-                    // Logged in - show main menu
-                    running = showMainMenu(scan);
-                }
+        while (running) {
+            if (currentUser == null) {
+                // Not logged in - show login menu
+                running = showLoginMenu(scan);
+            } else {
+                // Logged in - show main menu
+                running = showMainMenu(scan);
             }
-
-            accountDatabase.toObject();
-            System.out.println("\nThank you for using Cinema Hall Reservations!");
-        } catch (Exception e) {
-            e.printStackTrace();
         }
+
+        accountDatabase.toObject();
+        System.out.println("\nThank you for using Cinema Hall Reservations!");
     }
 
     //Menu Methods
@@ -80,26 +62,22 @@ public class MovieTheaterClient implements Runnable {
         System.out.println("2. Login");
         System.out.println("3. Exit");
         System.out.println("Choose an option:");
-        String choice = scan.nextLine().trim();
-        boolean ch = true;
-        while (ch) {
-            switch (choice) {
-                case "1":
-                    ch = false;
-                    createAccount(scan);
-                    break;
-                case "2":
-                    ch = false;
-                    login(scan);
-                    break;
-                case "3":
 
-                    return false;
-                default:
-                    ch = true;
-                    System.out.println("Invalid option. Please try again.");
-            }
+        String choice = scan.nextLine().trim();
+
+        switch (choice) {
+            case "1":
+                createAccount(scan);
+                break;
+            case "2":
+                login(scan);
+                break;
+            case "3":
+                return false;
+            default:
+                System.out.println("Invalid option. Please try again.");
         }
+
         return true;
     }
 
@@ -149,58 +127,35 @@ public class MovieTheaterClient implements Runnable {
 
     // Create a new user account
     private void createAccount(Scanner scan) {
+        System.out.println("\nCreate Account");
+
+        System.out.println("Enter username: ");
+        String username = scan.nextLine().trim();
+
         try {
-            Socket socket = new Socket();
-            BufferedReader br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            PrintWriter out = new PrintWriter(socket.getOutputStream());
+            accountDatabase.getAccount(username, "");
+            System.out.println("Username already exists.");
+            return;
+        } catch (AccountNotFoundException e) {
+            // username doesn't exist
+        }
 
-            System.out.println("\nCreate Account");
+        System.out.print("Enter password: ");
+        String password = scan.nextLine().trim();
 
-            System.out.println("Enter username: ");
-            String username = scan.nextLine().trim();
-            out.println(username + "\n");
-            out.flush();
-            try {
-                //accountDatabase.getAccount(username, "");
-                String in = br.readLine();
-                if (in.charAt(0) == 'N') {
-                    System.out.println("Username already exists.");
-                    return;
-                }
-            } catch (AccountNotFoundException e) {
-                // username doesn't exist
-            }
+        if (username.isEmpty() || password.isEmpty()) {
+            System.out.println("Error: Username and password cannot be empty.");
+            return;
+        }
 
-            System.out.print("Enter password: ");
-            String password = scan.nextLine().trim();
-            out.println(password + "\n");
-            out.flush();
-            try {
-                //accountDatabase.getAccount(username, "");
-                String in = br.readLine();
-                if (in.charAt(0) == 'N') {
-                    System.out.println("Password already exists.");
-                    return;
-                }
-            } catch (AccountNotFoundException e) {
-                // username doesn't exist
-            }
-            if (username.isEmpty() || password.isEmpty()) {
-                System.out.println("Error: Username and password cannot be empty.");
-                return;
-            }
+        //Create new account
+        Account newAccount = new Account(username, password);
+        accountDatabase.getAccounts().add(newAccount);
 
-            //Create new account
-            Account newAccount = new Account(username, password);
-            accountDatabase.getAccounts().add(newAccount);
-
-            if (accountDatabase.toFile("accounts.txt")) {
-                System.out.println("Account create successfully!");
-            } else {
-                System.out.println("Error: Failed to save account.");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        if (accountDatabase.toFile("accounts.txt")) {
+            System.out.println("Account create successfully!");
+        } else {
+            System.out.println("Error: Failed to save account.");
         }
     }
 
@@ -265,16 +220,41 @@ public class MovieTheaterClient implements Runnable {
 
     //Movie and Reservation Management
 
-    //PHASE2
+    //TODO
     private void viewMovieSchedule() {
         System.out.println("Movie Schedule:");
         String toReturn = this.movieSchedule.toString();
         System.out.print(toReturn);
+
     }
 
-    //PHASE2
-    private void reserveSeats(Scanner scan) {
+    //TODO
+    private boolean reserveSeats(Scanner scan) {
+        //1. show movie schedule
+        //2. ask/document which movie the user wants to book
+        // they might have to enter movie name, start time, and date
+        //3. show seats for the movie
+        //4. pick which seat
+        //5. check if seat is available
+        //6. if so, select seat
+        //7. ask for payment
+        //8. return boolean if successful
+        System.out.println("Enter name of movie to book, start time, and date of movie to book (in form of name,time,date): ");
+        viewMovieSchedule();
+        String booking = scan.nextLine();
+        String[] bookingArray = booking.split(",");
+        //CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
+        ArrayList<CinemaHallMovieEvent> myEvents = new ArrayList<CinemaHallMovieEvent>();
 
+    /*    for (int i = 0; i < )
+            //public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
+        CinemaHallMovieEvent myMovie =
+        CinemaHallReservations myReservation = new CinemaHallReservations()
+        CinemaHallReservations(int theaterNumber, int totalRows, int seatsPerRow)
+
+
+     */
+        return false; //if not successful
     }
 
     private void cancelPendingReservations(CinemaHallReservations hall, ArrayList<Reservation> reservations) {
@@ -343,7 +323,7 @@ public class MovieTheaterClient implements Runnable {
 
         try {
 
-            // PHASE2:
+            // TODO:
             // need to find the correct CinemaHallReservations object
 
             // Remove from user's reservations
