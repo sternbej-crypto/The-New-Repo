@@ -3,7 +3,7 @@ import java.net.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MovieTheaterServer {
+public class MovieTheaterServer { //TODO: implement runnable, add threading so multiple users can access server at once
     public static void main(String[] args) {
         try {
             ServerSocket serverSocket = new ServerSocket(443);
