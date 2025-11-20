@@ -18,12 +18,14 @@ import java.util.Scanner;
 import static org.junit.Assert.assertEquals;
 
 /**
- * A framework to run public test cases.
+ * ClientTestCases
  *
- * <p>Purdue University -- CS18000 -- Fall 2025</p>
+ * Test cases for MovieTheaterClient
+ * Built off of Purdue CS's public test framework
  *
- * @author Purdue CS
- * @version September 26, 2025
+ * @author Jade Driscoll, L27
+ *
+ * @version Nov. 20, 2025
  */
 @RunWith(Enclosed.class)
 public class ClientTestCases {
