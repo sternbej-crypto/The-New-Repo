@@ -28,16 +28,16 @@ public class MovieTheaterClient implements Runnable {
 
     public static void main(String[] args) {
 
+
+
+        MovieTheaterClient client = new MovieTheaterClient();
+        Thread cl = new Thread(client);
+        cl.start();
         while (true) {
-            MovieTheaterClient client = new MovieTheaterClient();
-            Thread cl = new Thread(client);
-            cl.start();
             if (!cl.isAlive()) {
                 return;
             }
         }
-
-
 
 
 
@@ -80,7 +80,6 @@ public class MovieTheaterClient implements Runnable {
         System.out.println("2. Login");
         System.out.println("3. Exit");
         System.out.println("Choose an option:");
-
         String choice = scan.nextLine().trim();
         boolean ch = true;
         while (ch) {
