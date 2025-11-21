@@ -58,7 +58,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * Empty constructor to be called if a new object needs to be initialized with none of the fields filled out
      */
 
-    public CinemaHallMovieSchedule() {
+    public CinemaHallMovieSchedule(File testFile) {
         this.movieEvents = new ArrayList<>();
         this.movieFile = null;
         this.openingHours = null;
@@ -79,7 +79,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         this.movieEvents = new ArrayList<>();
         this.movieFile = movieFile;
     }
-    
+
     /**
      * Simple getter method to get the list of movie events
      * @return ArrayList of CinemaHallMovieEvent objects
@@ -103,19 +103,22 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param movieName name of movie
      * @param date date of movie event
      * @param startTime start time of movie event
+     * @param theaterNumber theaterNumber the event is in
      * @return CinemaHallMovieEvent object if found, null otherwise
      */
 
-    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
+    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime,
+                                                         int theaterNumber)
             throws CinemaHallEventNotFoundException {
         for (CinemaHallMovieEvent event : movieEvents) {
             if (event.getMovieName().equals(movieName) &&
-                event.getDate().equals(date) &&
-                event.getStartTime().equals(startTime)) {
+                    event.getDate().equals(date) &&
+                    event.getStartTime().equals(startTime) && event.getTheaterNumber() == theaterNumber) {
                 return event;
             }
         }
-        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist"); // Return null if no matching event is found
+        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist");
+        // Return null if no matching event is found
     }
 
     /**
@@ -123,7 +126,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param event CinemaHallMovieEvent object to be added
      */
 
-    public void addMovieEvent(CinemaHallMovieEvent event) {
+    public synchronized void addMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.add(event);
     }
 
@@ -132,7 +135,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param event
      */
 
-    public void removeMovieEvent(CinemaHallMovieEvent event) {
+    public synchronized void removeMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.remove(event);
     }
 
@@ -152,7 +155,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @throws IllegalArgumentException Throws this error when the time is not a valid time imput
      */
 
-    public void setOpeningHours(String openingHours) throws IllegalArgumentException {
+    public synchronized void setOpeningHours(String openingHours) throws IllegalArgumentException {
         // Validate the time format
         if (openingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
@@ -196,7 +199,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @throws IllegalArgumentException Exception thrown when inputs is invalid
      */
 
-    public void setClosingHours(String closingHours) throws IllegalArgumentException {
+    public synchronized void setClosingHours(String closingHours) throws IllegalArgumentException {
         // Validate the time format
         if (closingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
@@ -258,7 +261,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * Writes the movie events closing hours and opening hours
      */
 
-    public void cinemaHallMovieScheduleWrite () {
+    public synchronized void cinemaHallMovieScheduleWrite() {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieEvents.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.movieEvents);
@@ -277,7 +280,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * hours. Sets these object parameters to these read in values
      */
 
-    public void cinemaHallMovieScheduleRead() throws EOFException {
+    public synchronized void cinemaHallMovieScheduleRead() throws EOFException {
 
         try (FileInputStream fis = new FileInputStream("CinemaHallMovieEvents.ser");
              ObjectInputStream ois = new ObjectInputStream(fis)) {
@@ -294,8 +297,4 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
         }
     }
-
-
-
-
 }

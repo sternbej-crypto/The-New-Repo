@@ -39,7 +39,7 @@ public interface CinemaHallMovieScheduleInterface {
      * @throws CinemaHallEventNotFoundException if no matching event is found
      */
 
-    CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
+    CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime, int theaterNumber)
             throws CinemaHallEventNotFoundException;
 
     /**
