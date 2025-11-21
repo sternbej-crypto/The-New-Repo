@@ -37,6 +37,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
     protected String movieName; // String value which represents the name of the movie being played
     protected double baseTicketPrice; // double value which represents the base ticket price for the movie event
     protected double currentTicketPrice; // double value which represents the current ticket price for the movie event
+    protected int theaterNumber; // integer value which represents the theater room number
 
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
@@ -49,6 +50,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
         int theaterNumber = cinemaHall.getTheaterRoomNumber();
         int theaterRows = cinemaHall.getTotalRows();
         int theaterSeatsPerRow = cinemaHall.getSeatsPerRow();
+        this.theaterNumber = theaterNumber;
 
 
         this.cinemaHallReservations = new CinemaHallReservations(theaterNumber, theaterRows, theaterSeatsPerRow);
@@ -365,5 +367,13 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
         price2 = ((((totalSeats - availableSeats) / totalSeats) * 0.002) + 0.9) * baseTicketPrice;
         double totalPrice = (price1 + price2) / 2;
         currentTicketPrice = Double.parseDouble(String.format("%.2f", totalPrice));
+    }
+
+    /**
+     * Simple getter method to get the TheaterNumber
+     * @return integer value from the theaterNumber value
+     */
+    public int getTheaterNumber() {
+        return theaterNumber;
     }
 }

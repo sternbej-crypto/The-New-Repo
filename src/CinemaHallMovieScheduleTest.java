@@ -76,9 +76,9 @@ public class CinemaHallMovieScheduleTest {
     public void testCinemaHallMovieSchedule() {
         CinemaHallMovieEvent test1 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Superman", "10-"
                         + "25-25",
-                "15:45");
+                "15:45", 1);
         CinemaHallMovieEvent test2 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Fallen Empire",
-                "10-25-25", "13:45");
+                "10-25-25", "13:45", 2);
         assertEquals(cinemaHallMovieEvent, test1, "This Event should equal the test case event!");
         assertEquals(cinemaHallMovieEvent2, test2, "This Event should equal the test case event!");
     }
@@ -87,7 +87,7 @@ public class CinemaHallMovieScheduleTest {
     void testFindCinemaHallMovieEventFail1() {
         assertThrows(CinemaHallEventNotFoundException.class, () -> cinemaHallMovieSchedule
                         .findCinemaHallMovieEvent("Jade's Memes", "NOT A REAL DATE",
-                                "NOT A REAL TIME"),
+                                "NOT A REAL TIME", 3),
                 "Make sure that CinemaHallMovieEvent is " +
                 "throwing the right Exception(CinemaHallEventNotFoundException)!");
     }
