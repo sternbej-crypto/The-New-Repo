@@ -1,0 +1,100 @@
+[33m8645b0d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Merge remote-tracking branch 'origin/main'
+[33m5174073[m spell check
+[33mbd04d0a[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #58 from Jymadcow/Client-Side
+[33mabed63e[m[33m ([m[1;31morigin/Client-Side[m[33m, [m[1;32mClient-Side[m[33m)[m Merge branch 'main' of https://github.com/Jymadcow/CS-18000-Team-Project into Client-Side
+[33m41a641e[m added javadocs
+[33m05d5263[m Added documentation to methods
+[33me68b14e[m Added documentation to methods
+[33m4776d3a[m Merge pull request #57 from Jymadcow/CinemaHallMovieScheduleSerializable
+[33mcd19d86[m[33m ([m[1;31morigin/CinemaHallMovieScheduleSerializable[m[33m)[m Cleaning up Main Method
+[33m57cb121[m fails testCinemaHallGetRetrievesSavedObject()
+[33m7454886[m Merge branch 'main' of https://github.com/Jymadcow/CS-18000-Team-Project into Client-Side
+[33mbd4e088[m Merge pull request #56 from Jymadcow/account_manager
+[33m573b3b4[m Merge remote-tracking branch 'origin/main'
+[33mb06a71a[m Cleaning up Main Method
+[33md97f5d2[m[33m ([m[1;31morigin/account_manager[m[33m)[m Added Test Case for retrieving data from Serialization in AccountDatabaseTestCases.java
+[33m3a3d526[m Merge pull request #55 from Jymadcow/account_manager
+[33mf6ef73d[m Added Test Case for Serialization in AccountDatabaseTestCases.java
+[33m6703050[m Added Test Case for Serialization in AccountDatabaseTestCases.java
+[33m663ef50[m Merge pull request #54 from Jymadcow/Schedule-Checkdebugging
+[33m0a4f1cf[m[33m ([m[1;31morigin/Schedule-Checkdebugging[m[33m)[m Cleaning up Main Method
+[33mb879365[m Merge pull request #53 from Jymadcow/account_manager
+[33md933304[m Fixed the test cases
+[33m56f5739[m Merge pull request #52 from Jymadcow/account_manager
+[33mb780bd9[m Fixed the test cases
+[33m6b07e0c[m Merge branch 'main' of https://github.com/Jymadcow/CS-18000-Team-Project into account_manager
+[33m56f2066[m imported java.io.* in Theater.java
+[33ma3b460c[m Merge branch 'main' of https://github.com/Jymadcow/CS-18000-Team-Project into account_manager
+[33m543dd96[m[33m ([m[1;32maccount_manager[m[33m)[m Updated javadoc in ReservationTestCases.java
+[33m1b84907[m Create CinemaHallObjects.ser
+[33m20fc570[m Implement cinema hall serialization methods
+[33m53db9e0[m AccountDatabaseTestCases, doens't quite run yet
+[33mea9ad13[m Added a new field to the theater class, just a name field
+[33m827a367[m Merge pull request #51 from Jymadcow/account_manager
+[33md88a57d[m Merge remote-tracking branch 'origin/account_manager' into account_manager
+[33mb05f15c[m Updated AccountDatabaseInterface
+[33m7517fbb[m Updated AccountDatabaseInterface
+[33m327be7f[m Merge pull request #50 from Jymadcow/main
+[33m0fc122b[m Merge pull request #49 from Jymadcow/account_manager
+[33m3811dd7[m Merge branch 'main' into account_manager
+[33m1bdedc0[m Updated CinemaHallMovieEventTestCases
+[33mf6bb6c7[m Merge remote-tracking branch 'origin/account_manager' into account_manager
+[33m1acea4c[m Added Test Cases for dynamic Pricing
+[33m8954475[m Remove redundant writeObject method
+[33me9f5796[m Merge pull request #47 from Jymadcow/MassBookingAndReservedSeatsDebugging
+[33m19ba4a4[m[33m ([m[1;31morigin/MassBookingAndReservedSeatsDebugging[m[33m)[m Addded a new field to the theater class, just a name field
+[33m1753daa[m Delete out directory
+[33mb10d2b4[m Merge pull request #44 from Jymadcow/GroupCheckout
+[33maa7dde9[m Added Test Cases for dynamic Pricing
+[33m14898a1[m[33m ([m[1;31morigin/GroupCheckout[m[33m)[m Merge branch 'main' into GroupCheckout
+[33m5892125[m Added Test Cases for dynamic Pricing
+[33m9fdb11a[m Addded a new field to the theater class, just a name field
+[33me1896c6[m Addded a new field to the theater class, just a name field
+[33m6984037[m Refactor getObject method to return Account object
+[33m476e82c[m Merge pull request #43 from Jymadcow/account_manager
+[33mb4b2707[m Added updatePrice to CinemaHallMovieEvent and CinemaHallMovieEventInterface
+[33mcf03be7[m Merge pull request #42 from Jymadcow/GroupCheckout
+[33m3b54196[m Merge branch 'main' into GroupCheckout
+[33m230e8b2[m Addded a new field to the theater class, just a name field
+[33m03ac0cc[m Merge pull request #41 from Jymadcow/account_manager
+[33mbbba077[m updated javadocs
+[33m1b2714a[m Removed unnecessary semicolon
+[33m4f0b403[m Removed/fixed todos
+[33m18227b9[m Synchronized classes which may not be threadsafe, deleted Acc.java
+[33m88b51eb[m Merge pull request #40 from Jymadcow/GroupCheckout
+[33m67f2cc6[m Addded a new field to the theater class, just a name field
+[33mc190828[m[33m ([m[1;32mTest-Cases[m[33m)[m Merge pull request #39 from Jymadcow/MassCheckout/cancel
+[33ma51651e[m[33m ([m[1;31morigin/MassCheckout/cancel[m[33m)[m Addded a new field to the theater class, just a name field
+[33m3154048[m Merge pull request #38 from Jymadcow/MassCheckout/cancel
+[33m039a15c[m Adding closing and opening hours logic to the setters for CinemahallMovieSchedule.class
+[33m4006be5[m Adding closing and opening hours logic to the setters for CinemahallMovieSchedule.class
+[33m1b2e5f4[m Created a cinemaHall not Found error, created interface and the Theater class and its test cases in order to help store and manage CinemaHall objects
+[33m11675fd[m Created a cinemaHall not Found error, created interface and the Theater class and its test cases in order to help store and manage CinemaHall objects
+[33ma8d0206[m Merge pull request #37 from Jymadcow/TheaterInterface
+[33me990774[m[33m ([m[1;31morigin/TheaterInterface[m[33m)[m Created a cinemaHall not Found error, created interface and the Theater class and its test cases in order to help store and manage CinemaHall objects
+[33mce91fe0[m Merge pull request #36 from Jymadcow/Debugging-lockout
+[33m7cff378[m[33m ([m[1;31morigin/Debugging-lockout[m[33m)[m Added to dos/comment out code which would not compile. Added some interfaces for some classes which lacked them
+[33m98384b8[m Merge pull request #35 from Jymadcow/account_manager
+[33m3c396bd[m AccountDatabase implements Serializable
+[33mecabf8a[m Merge branch 'Locked-Out-Functionality'
+[33m479d003[m[33m ([m[1;31morigin/Locked-Out-Functionality[m[33m)[m Added to dos/comment out code which would not compile. Added some interfaces for some classes which lacked them
+[33m730bbc4[m Merge branch 'CinemaHallScheduleTest'
+[33m1f39d77[m Added to dos/comment out code which would not compile. Added some interfaces for some classes which lacked them
+[33m7fea012[m Added to dos/comment out code which would not compile. Added some interfaces for some classes which lacked them
+[33m1b70883[m Merge pull request #32 from Jymadcow/account_manager
+[33m80a9870[m Ensured Interfaces for my classes are up to date. Renamed AccountsInterface.java to AccountInterface (no 's').
+[33ma4bc45a[m Fixed various errors. Reservation.java now compiles without issue. Seat.java properly imports Serializable. Added some todos.
+[33m12b1573[m Fixed various errors. Reservation.java now compiles without issue. Seat.java properly imports Serializable. Added some todos.
+[33mb021a21[m Merge branch 'main' of https://github.com/Jymadcow/CS-18000-Team-Project into account_manager
+[33m861555d[m Committing untracked files
+[33m2c67a37[m Merge pull request #27 from Jymadcow/account_manager
+[33m3a5c54c[m Merge branch 'main' into account_manager
+[33mb62fa20[m AccountDatabaseTestCases, doens't quite run yet
+[33m22f0d0a[m Merge remote-tracking branch 'origin/main' into Test-Cases
+[33m06bfded[m AccountDatabaseTestCases, doens't quite run yet
+[33m6392d8e[m AccountDatabaseTestCases, doens't quite run yet
+[33m081cf83[m Merge pull request #31 from Jymadcow/TODOS
+[33m852b063[m[33m ([m[1;31morigin/TODOS[m[33m)[m Added todos for some of the methods and javadocs
+[33m56f0f0c[m Created CinemaHallMovieScheduleTest
+[33mc6bf8f6[m Created CinemaHallMovieScheduleTest
+[33m3b98a06[m[33m ([m[1;31morigin/CinemaHallScheduleTest[m[33m)[
