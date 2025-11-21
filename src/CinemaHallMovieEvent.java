@@ -37,6 +37,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
     protected String movieName; // String value which represents the name of the movie being played
     protected double baseTicketPrice; // double value which represents the base ticket price for the movie event
     protected double currentTicketPrice; // double value which represents the current ticket price for the movie event
+    protected int theaterNumber; // integer value which represents the theater room number
 
     /**
      * CinemaHallMovieEvent constructor. It creates a CinemaHallMovieEvent object.
@@ -44,10 +45,12 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
      * @param movieLength integer representation of the length of the movie(minutes)
      */
 
-    public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime, String date, String movieName, double baseTicketPrice) {
+    public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime,
+                                String date, String movieName, double baseTicketPrice) {
         int theaterNumber = cinemaHall.getTheaterRoomNumber();
         int theaterRows = cinemaHall.getTotalRows();
         int theaterSeatsPerRow = cinemaHall.getSeatsPerRow();
+        this.theaterNumber = theaterNumber;
 
 
         this.cinemaHallReservations = new CinemaHallReservations(theaterNumber, theaterRows, theaterSeatsPerRow);
@@ -57,7 +60,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
         this.date = date;
         this.movieName = movieName;
         this.baseTicketPrice = baseTicketPrice;
-        this.endTime = endTimeCalculator(startTime, movieLength);
+        this.endTime = endTimeCalculator();
         this.currentTicketPrice = baseTicketPrice;
         this.totalSeats = cinemaHall.getTotalSeats();
     }
@@ -65,13 +68,12 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
     /**
      * Method which calculates the end time from the startTime string the the movieLength(in minutes)
      * Ex. A movie with a length of 90 minutes with a startTime of 11:30 should end at 12:00
-     * Ex. A movie with a length of 85 minutes whith a start time of 12:00 ends at 13:25
-     * @param startTime String which represents the start time of the movie
-     * @param movieLength integer which represents the length of the movie in minutes
+     * Ex. A movie with a length of 85 minutes with a start time of 12:00 ends at 13:25
+     *
      * @return String the end time of the movie in HH:mm format
      */
 
-    public String endTimeCalculator(String startTime, int movieLength) {
+    public String endTimeCalculator() {
 
         String[] timeParts = startTime.split(":");
         int startHour = Integer.parseInt(timeParts[0]);
@@ -108,7 +110,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
 
     public int getAvailableSeats() {
         return cinemaHallReservations.getAvailableSeats();
-     }
+    }
 
     /**
      * Simple getter method which returns the movie length(in minutes)
@@ -117,7 +119,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
 
     public int getMovieLength() {
         return movieLength;
-     }
+    }
 
     /**
      * simple getter method which returns the start time of the movie event
@@ -126,7 +128,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
 
     public String getStartTime() {
         return startTime;
-     }
+    }
 
     /**
      * Simple getter method which returns the date of the movie
@@ -135,7 +137,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
 
     public String getDate() {
         return date;
-     }
+    }
 
     /**
      * Method reserves a seat in the cinemaHallReservations field and returns the Seat which was reserved if it is
@@ -147,7 +149,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
      * @throws SeatUnavailableException Seat was already reserved and could not be booked
      */
 
-    public Seat seatReserver(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
+    public synchronized Seat seatReserver(String row, int seatNumber) throws SeatNotFoundException,
+            SeatUnavailableException {
         cinemaHallReservations.bookSeats(row, seatNumber);
         availableSeats = cinemaHallReservations.getAvailableSeats();
         return cinemaHallReservations.getSeat(row, seatNumber);
@@ -161,7 +164,8 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
      * @throws SeatUnavailableException Seat was not reserved and could not be cancelled
      */
 
-    public void seatCancellation(String row, int seatNumber) throws SeatNotFoundException, SeatUnavailableException {
+    public synchronized void seatCancellation(String row, int seatNumber) throws SeatNotFoundException,
+            SeatUnavailableException {
         cinemaHallReservations.cancelBooking(row, seatNumber);
         availableSeats = cinemaHallReservations.getAvailableSeats();
     }
@@ -298,7 +302,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
         this.currentTicketPrice = currentTicketPrice;
     }
 
-    public List<Seat> massBookMethod(int numberOfSeats)throws SeatUnavailableException {
+    public synchronized List<Seat> massBookMethod(int numberOfSeats)throws SeatUnavailableException {
         List<Seat> reservedSeats = new ArrayList<>();
         // Check if there are enough available seats
         if (numberOfSeats > availableSeats) {
@@ -342,7 +346,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
      * P2 = [((Available Seats / Total Seats) * 0.002) + 0.9] * B
      * P = (P1 + P2) / 2
      */
-    public void updatePrice() {
+    public synchronized void updatePrice() {
         double price1;
         double price2;
         LocalDate currentDate = LocalDate.now();
@@ -363,5 +367,13 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
         price2 = ((((totalSeats - availableSeats) / totalSeats) * 0.002) + 0.9) * baseTicketPrice;
         double totalPrice = (price1 + price2) / 2;
         currentTicketPrice = Double.parseDouble(String.format("%.2f", totalPrice));
+    }
+
+    /**
+     * Simple getter method to get the TheaterNumber
+     * @return integer value from the theaterNumber value
+     */
+    public int getTheaterNumber() {
+        return theaterNumber;
     }
 }

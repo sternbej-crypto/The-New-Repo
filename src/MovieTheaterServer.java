@@ -2,8 +2,8 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 import java.util.List;
-
-public class MovieTheaterServer implements Runnable {
+//todo: javadoc
+public class MovieTheaterServer implements Runnable, MovieTheaterServerInterface {
     private static ArrayList<String> accounts;
 
     public MovieTheaterServer() {
