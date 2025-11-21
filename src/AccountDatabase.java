@@ -49,12 +49,14 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 }
                 newAccounts.add(new Account(line));
             }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
+
+        } catch (FileNotFoundException e) { //todo: implement better catches
+            System.out.println("Account file not found");
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
             this.accounts = accounts;
+            System.out.println("Error reading file");
         }
     }
 
@@ -64,6 +66,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
 
     public boolean isLoginValid(String username, String password) {
         //Returns true if username and password match existing account
+        //todo: possibly return index for existing account and -1 if not found
         for (int i = 0; i < accounts.size(); i++) {
             if (accounts.get(i).getUsername().equals(username)) {
                 if (accounts.get(i).getPassword().equals(password)) {
