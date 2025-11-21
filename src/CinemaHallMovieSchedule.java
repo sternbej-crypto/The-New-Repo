@@ -103,15 +103,17 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param movieName name of movie
      * @param date date of movie event
      * @param startTime start time of movie event
+     * @param theaterNumber theaterNumber the event is in
      * @return CinemaHallMovieEvent object if found, null otherwise
      */
 
-    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
+    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime,
+                                                         int theaterNumber)
             throws CinemaHallEventNotFoundException {
         for (CinemaHallMovieEvent event : movieEvents) {
             if (event.getMovieName().equals(movieName) &&
                     event.getDate().equals(date) &&
-                    event.getStartTime().equals(startTime)) {
+                    event.getStartTime().equals(startTime) && event.getTheaterNumber() == theaterNumber) {
                 return event;
             }
         }
