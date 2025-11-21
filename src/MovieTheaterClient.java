@@ -233,34 +233,46 @@ public class MovieTheaterClient implements Runnable {
 
     //Delete the user's account
     private void deleteAccount(Scanner scan) {
-        System.out.println("\nDelete Account");
-        System.out.println("Warning: This action cannot be undone!");
-        System.out.print("Are you sure you want to delete your account? (y/n): ");
-
-        String confirmation = scan.nextLine().trim().toLowerCase();
-
-        if (confirmation.equals("n")) {
-            System.out.println("Account deletion cancelled.");
-            return;
-        }
-
-        System.out.print("Enter your password to confirm: ");
-        String password = scan.nextLine().trim();
-
-        if (!password.equals(currentUser.getPassword())) {
-            System.out.println("Incorrect password. Account deletion cancelled.");
-            return;
-        }
-
         try {
-            accountDatabase.deleteAccount(currentUser);
-            accountDatabase.toFile("accounts.txt");
+            Socket socket = new Socket();
+            BufferedReader br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            PrintWriter out = new PrintWriter(socket.getOutputStream());
+            System.out.println("\nDelete Account");
+            System.out.println("Warning: This action cannot be undone!");
+            System.out.print("Are you sure you want to delete your account? (y/n): ");
 
-            System.out.println("Account deleted successfully.");
-            currentUser = null;
+            String confirmation = scan.nextLine().trim().toLowerCase();
 
-        } catch (AccountNotFoundException e) {
-            System.out.println(e.getMessage());
+            if (confirmation.equals("n")) {
+                System.out.println("Account deletion cancelled.");
+                return;
+            }
+
+            System.out.print("Enter your password to confirm: ");
+            String password = scan.nextLine().trim();
+            out.write(password + "\n");
+            out.flush();
+            String res =  br.readLine();
+            if (res.equals("n")) {
+                if (!password.equals(currentUser.getPassword())) {
+                    System.out.println("Incorrect password. Account deletion cancelled.");
+                    return;
+                }
+            }
+            try {
+                accountDatabase.deleteAccount(currentUser);
+                accountDatabase.toFile("accounts.txt");
+
+                System.out.println("Account deleted successfully.");
+                currentUser = null;
+
+            } catch (AccountNotFoundException e) {
+                System.out.println(e.getMessage());
+            }
+
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
