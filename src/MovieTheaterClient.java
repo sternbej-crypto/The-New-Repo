@@ -218,39 +218,34 @@ public class MovieTheaterClient {
 
     //TODO
     private void viewMovieSchedule() {
-        System.out.println("Movie Schedule:");
-        String toReturn = this.movieSchedule.toString();
-        System.out.print(toReturn);
-
+        ArrayList<CinemaHallMovieEvent> even = this.movieSchedule.getMovieEvents();
+        for (int i = 0; i < even.size(); i++) {
+            System.out.println(even.get(i).toString());
+        }
     }
 
-    //TODO
-    private boolean reserveSeats(Scanner scan) {
-        //1. show movie schedule
-        //2. ask/document which movie the user wants to book
-        // they might have to enter movie name, start time, and date
-        //3. show seats for the movie
-        //4. pick which seat
-        //5. check if seat is available
-        //6. if so, select seat
-        //7. ask for payment
-        //8. return boolean if successful
-        System.out.println("Enter name of movie to book, start time, and date of movie to book (in form of name,time,date): ");
-        viewMovieSchedule();
-        String booking = scan.nextLine();
-        String[] bookingArray = booking.split(",");
-        //CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
-        ArrayList<CinemaHallMovieEvent> myEvents = new ArrayList<CinemaHallMovieEvent>();
-
-    /*    for (int i = 0; i < )
-            //public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
-        CinemaHallMovieEvent myMovie =
-        CinemaHallReservations myReservation = new CinemaHallReservations()
-        CinemaHallReservations(int theaterNumber, int totalRows, int seatsPerRow)
-
-
-     */
-        return false; //if not successful
+    private void reserveSeats(Scanner scan) {
+//        try {
+//            System.out.println("Enter the theater room");
+//            int theaterRoom = scan.nextInt();
+//            scan.nextLine();
+//            System.out.println("Enter row and row index of seat you would like to book");
+//            String row = scan.nextLine().trim();
+//            int rowIndex = scan.nextInt() - 1;
+//            scan.nextLine();
+//            int ro = Integer.parseInt(row);
+//            seat = new Seat(row, rowIndex, ro, theaterRoom);
+//            System.out.println("Enter a time");
+//            String time = scan.nextLine().trim();
+//            System.out.println("Are you a child, senior, or adult?");
+//            String price = scan.nextLine().trim();
+//            double p = Double.parseDouble(price);
+//
+//            reserve = new Reservation(seat, time, p);
+//            reservations.add(reserve);
+//        } catch (NumberFormatException e) {
+//            System.out.println(e.getMessage());
+//        }
     }
 
     private void cancelPendingReservations(CinemaHallReservations hall, ArrayList<Reservation> reservations) {
