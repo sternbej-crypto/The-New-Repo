@@ -39,14 +39,14 @@ public class AccountTestCases {
     @Test
     public void getUsernameTest() {
         // Test to ensure that the getUsername method returns the correct value
-        assertTrue (account1.getUsername().equals("Daniel"), "Expected username to be returned is Daniel");
+        assertTrue(account1.getUsername().equals("Daniel"), "Expected username to be returned is Daniel");
 
     }
 
     @Test
     public void getPasswordTest() {
         // Test to ensure that the getUsername method returns the correct value
-        assertTrue (account1.getPassword().equals("HeGAES"), "Expected password to be returned is HeGAES");
+        assertTrue(account1.getPassword().equals("HeGAES"), "Expected password to be returned is HeGAES");
     }
 
     @Test
