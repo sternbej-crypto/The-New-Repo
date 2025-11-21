@@ -15,6 +15,8 @@ import java.io.PrintStream;
 import java.lang.reflect.Method;
 import java.util.Scanner;
 
+import java.lang.reflect.*; // USE THIS FOR PRIVATE METHODS
+
 import static org.junit.Assert.assertEquals;
 
 /**
