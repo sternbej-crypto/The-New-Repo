@@ -38,25 +38,24 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      * @param file File to read from
      */
     public AccountDatabase(String file) {
+        List<Account> accounts = new ArrayList<>();
         try {
             FileReader fr = new FileReader(file);
             BufferedReader bfr = new BufferedReader(fr);
-            List<Account> newAccounts = new ArrayList<>();
             while (true) {
                 String line = bfr.readLine();
                 if (line == null) {
                     break;
                 }
-                newAccounts.add(new Account(line));
+                accounts.add(new Account(line));
             }
-
-        } catch (FileNotFoundException e) { //todo: implement better catches
-            System.out.println("Account file not found");
+            bfr.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
             this.accounts = accounts;
-            System.out.println("Error reading file");
         }
     }
 
@@ -66,7 +65,6 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
 
     public boolean isLoginValid(String username, String password) {
         //Returns true if username and password match existing account
-        //todo: possibly return index for existing account and -1 if not found
         for (int i = 0; i < accounts.size(); i++) {
             if (accounts.get(i).getUsername().equals(username)) {
                 if (accounts.get(i).getPassword().equals(password)) {
@@ -145,15 +143,14 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      * Verifies that user has access to account(via username
      * and password), then, if true, returns the account object
      * associated with that user.
-     * @param username Username of account
-     * @param password Password of account
+     * @param String username, String password
      * @return Account associated with the specified username
      * and password
      */
     public Account getObject(String username, String password) throws AccountNotFoundException {
         Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis)) {
+             ObjectInputStream ois = new ObjectInputStream(fis);) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             boolean userFound = false;
             for (int i = 0; i < myAccounts.size(); i++) {

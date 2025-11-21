@@ -52,12 +52,6 @@ public interface AccountDatabaseInterface {
     public boolean toFile(String filename);
 
     /**
-     * This method only calls toObject and is still in the program for legacy compatibility.
-     * See documentation for toObject below.
-     */
-    public void writeObject();
-
-    /**
      * This method stores the account objects in the DatabaseObjects.ser file
      * @author Matthew Titzer, L27
      */
@@ -65,8 +59,9 @@ public interface AccountDatabaseInterface {
     
     /**
      * This method accesses the account objects stored in DatabaseObjects.ser and returns them
-     * @return Returns each account stored there via the account toString method
+     *
+     * @return Returns the account stored there with the corresponding login info via the account toString method
      * @author Matthew Titzer, L27
      */
-    public String getObject();
+    public Account getObject(String username, String password);
 }

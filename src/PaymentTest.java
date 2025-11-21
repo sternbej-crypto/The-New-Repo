@@ -38,17 +38,16 @@ public class PaymentTest {
     }
 
     @Test
-    void cvvTest() {
-        // Tests if the CVV validation is catching nonvalid CVV numbers and throwing errors
-
-        // Should be a valid CVV which throws no errors
+    void CVVTest() {
         paymentTest.cardCVVValid("123");
 
-        assertThrows(InvalidCardDetailsException.class, ()-> paymentTest.cardValid("12345"), "should throw" +
-                "InvalidCardDetailsException as CVV is too long!");
+        assertThrows(InvalidCardDetailsException.class,
+                ()-> paymentTest.cardCVVValid("12345"),
+                "should throw InvalidCardDetailsException as CVV is too long!");
 
-        assertThrows(InvalidCardDetailsException.class, ()-> paymentTest.cardValid("a31"), "Should" +
-                "throw InvalidCardDetailsExceptions CVV contains letters!");
+        assertThrows(InvalidCardDetailsException.class,
+                ()-> paymentTest.cardCVVValid("a31"),
+                "Should throw InvalidCardDetailsExceptions CVV contains letters!");
     }
 
     @Test

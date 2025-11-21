@@ -2,6 +2,13 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 import java.util.List;
+//todo: javadoc
+public class MovieTheaterServer implements Runnable, MovieTheaterServerInterface {
+    private static ArrayList<String> accounts;
+
+    public MovieTheaterServer() {
+        accounts = new ArrayList<>();
+    }
 import java.time.Clock;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
