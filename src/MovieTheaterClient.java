@@ -2,6 +2,7 @@ import java.io.*;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.net.*;
+import java.util.List;
 /**
  * MovieTheaterClient*
  * Client-side main menu system for the movie theater reservation system
@@ -16,18 +17,22 @@ public class MovieTheaterClient implements Runnable {
     private CinemaHallMovieSchedule movieSchedule;
     private Payment paymentValidator;
     private Account currentUser;
-
+    private Reservation reserve;
+    private Seat seat;
+    private List<Reservation> reservations;
     public MovieTheaterClient() {
         this.accountDatabase = new AccountDatabase("accounts.txt");
         this.paymentValidator = new Payment();
         this.currentUser = null;
-
+        this.reserve = null;
+        this.reservations = new ArrayList<>();
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
         this.movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
+        this.seat = null;
     }
 
     public static void main(String[] args) {
-
+        // Can we keep this or not? I just saw that the server was the class that needed Thread implementation instead of Client.
         while (true) {
             MovieTheaterClient client = new MovieTheaterClient();
             Thread cl = new Thread(client);
@@ -192,7 +197,12 @@ public class MovieTheaterClient implements Runnable {
             }
 
             //Create new account
-            Account newAccount = new Account(username, password);
+            // Problem: In Account constructor, it will create a default Account with a blank username and password with these parameters.
+            // Add more parameters for reservation
+            Account newAccount = new Account(username, password, reservations);
+            String send = newAccount.toString();
+            out.println(send + "\n");
+            out.flush();
             accountDatabase.getAccounts().add(newAccount);
 
             if (accountDatabase.toFile("accounts.txt")) {
@@ -200,6 +210,8 @@ public class MovieTheaterClient implements Runnable {
             } else {
                 System.out.println("Error: Failed to save account.");
             }
+            br.close();
+            out.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -280,11 +292,35 @@ public class MovieTheaterClient implements Runnable {
 
     //PHASE2
     private void viewMovieSchedule() {
-
+        ArrayList<CinemaHallMovieEvent> even = this.movieSchedule.getMovieEvents();
+        for (int i = 0; i < even.size(); i++) {
+            System.out.println(even.get(i).toString());
+        }
     }
 
     //PHASE2
     private void reserveSeats(Scanner scan) {
+        try {
+            System.out.println("Enter the theater room");
+            int theaterRoom = scan.nextInt();
+            scan.nextLine();
+            System.out.println("Enter row and row index of seat you would like to book");
+            String row = scan.nextLine().trim();
+            int rowIndex = scan.nextInt() - 1;
+            scan.nextLine();
+            int ro = Integer.parseInt(row);
+            seat = new Seat(row, rowIndex, ro, theaterRoom);
+            System.out.println("Enter a time");
+            String time = scan.nextLine().trim();
+            System.out.println("Are you a child, senior, or adult?");
+            String price = scan.nextLine().trim();
+            double p = Double.parseDouble(price);
+
+            reserve = new Reservation(seat, time, p);
+            reservations.add(reserve);
+        } catch (NumberFormatException e) {
+            System.out.println(e.getMessage());
+        }
 
     }
 

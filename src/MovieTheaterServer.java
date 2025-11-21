@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MovieTheaterServer implements Runnable {
+    private static ArrayList<String> accounts;
+
+    public MovieTheaterServer() {
+        accounts = new ArrayList<>();
+    }
     public static void main(String[] args) {
         try {
 
@@ -14,7 +19,7 @@ public class MovieTheaterServer implements Runnable {
             List<String> usernames = new ArrayList<String>();
             List<String> passwords = new ArrayList<String>();
             boolean uVerify = false;
-
+            MovieTheaterServer movieTheaterServer = new MovieTheaterServer();
             do {
                 // Loop will continue to read
                 String line = br.readLine();
@@ -72,6 +77,11 @@ public class MovieTheaterServer implements Runnable {
                 output.write("n");
                 output.flush();
             }
+            for (int i = 0; i < usernames.size(); i++) {
+                String acc = usernames.get(i) + " " + passwords.get(i);
+                accounts.add(acc);
+            }
+
 
             for (String element : usernames) {
                 Thread tr = new Thread();
