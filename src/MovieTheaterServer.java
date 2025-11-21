@@ -12,7 +12,7 @@ public class MovieTheaterServer implements Runnable {
     public static void main(String[] args) {
         try {
 
-            ServerSocket serverSocket = new ServerSocket(443);
+            ServerSocket serverSocket = new ServerSocket(4443);
             Socket clientSocket = serverSocket.accept();
             BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
             PrintWriter output = new PrintWriter(clientSocket.getOutputStream());
