@@ -12,8 +12,8 @@ import java.net.*;
  * @version Nov. 9, 2025
  */
 
-public class MovieTheaterClient {
-    private static final int PORT = 4443;
+public class MovieTheaterClient implements MovieTheaterClientInterface {
+    private static final int PORT = 443;
     private static final String SERVER_IP = "localhost";
 
     private Socket socket;
