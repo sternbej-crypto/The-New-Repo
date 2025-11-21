@@ -1,7 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
-import java.io.*;
-import java.net.*;
+import java.io.File;
 
 /**
  * MovieTheaterClient*
@@ -12,47 +11,23 @@ import java.net.*;
  * @version Nov. 9, 2025
  */
 
-public class MovieTheaterClient implements MovieTheaterClientInterface {
-    private static final int PORT = 443;
-    private static final String SERVER_IP = "localhost";
-
-    private Socket socket;
-    private BufferedReader serverIn;
-    private PrintWriter serverOut;
-
-    private String currentUserUsername;
-    private String currentUserPassword;
-
+public class MovieTheaterClient {
+    private AccountDatabase accountDatabase;
     private CinemaHallMovieSchedule movieSchedule;
+    private Account currentUser;
 
     public MovieTheaterClient() {
-        try {
-            this.currentUserUsername = null;
-            this.currentUserPassword = null;
+        this.accountDatabase = new AccountDatabase("accounts.txt");
+        this.currentUser = null;
 
-            ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
-            this.movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
-
-            this.socket = new Socket(SERVER_IP, PORT);
-            this.serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.serverOut = new PrintWriter(socket.getOutputStream(), true);
-
-        } catch (IOException e) {
-            System.err.println("Could not connect to server on " + SERVER_IP + ":" + PORT);
-            System.err.println("Error: " + e.getMessage());
-        }
+        ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
+        this.movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
     }
 
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
         MovieTheaterClient client = new MovieTheaterClient();
-
-        if (client.socket != null && client.socket.isConnected()) {
-            client.run(scan);
-        } else {
-            System.out.println("Client application terminated due to server connection failure.");
-        }
-
+        client.run(scan);
         scan.close();
     }
 
@@ -62,23 +37,16 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
         boolean running = true;
 
         while (running) {
-            if (currentUserUsername == null) { // Not logged in - show login menu
+            if (currentUser == null) {
+                // Not logged in - show login menu
                 running = showLoginMenu(scan);
-            } else { // Logged in
+            } else {
+                // Logged in - show main menu
                 running = showMainMenu(scan);
             }
         }
 
-        // Close connections on exit
-        try {
-            if (socket != null && !socket.isClosed()) {
-                serverOut.println("EXIT");
-                socket.close();
-            }
-        } catch (IOException e) {
-            System.err.println("Error closing connection: " + e.getMessage());
-        }
-
+        accountDatabase.toObject();
         System.out.println("\nThank you for using Cinema Hall Reservations!");
     }
 
@@ -112,7 +80,7 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
 
     //Display main menu for logged-in users
     private boolean showMainMenu(Scanner scan) {
-        System.out.println("Welcome, " + currentUserUsername + "!");
+        System.out.println("Welcome, " + currentUser.getUsername() + "!");
         System.out.println("1. View Movie Schedule");
         System.out.println("2. Reserve Seats");
         System.out.println("3. View My Reservations");
@@ -159,7 +127,16 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
 
         System.out.println("Enter username: ");
         String username = scan.nextLine().trim();
-        System.out.println("Enter Password: ");
+
+        try {
+            accountDatabase.getAccount(username, "");
+            System.out.println("Username already exists.");
+            return;
+        } catch (AccountNotFoundException e) {
+            // username doesn't exist
+        }
+
+        System.out.print("Enter password: ");
         String password = scan.nextLine().trim();
 
         if (username.isEmpty() || password.isEmpty()) {
@@ -167,20 +144,14 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
             return;
         }
 
-        try {
-            serverOut.println("CREATE_ACCOUNT");
-            serverOut.println(username);
-            serverOut.println(password);
+        //Create new account
+        Account newAccount = new Account(username, password);
+        accountDatabase.getAccounts().add(newAccount);
 
-            String response = serverIn.readLine();
-
-            if (response != null && response.startsWith("SUCCESS")) {
-                System.out.println("Account created successfully!");
-            } else {
-                System.out.println("Error: Failed to create account on server. " + response);
-            }
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
+        if (accountDatabase.toFile("accounts.txt")) {
+            System.out.println("Account create successfully!");
+        } else {
+            System.out.println("Error: Failed to save account.");
         }
     }
 
@@ -190,37 +161,23 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
 
         System.out.println("Enter username:");
         String username = scan.nextLine().trim();
+
         System.out.println("Enter password:");
         String password = scan.nextLine().trim();
 
         try {
-            serverOut.println("LOGIN");
-            serverOut.println(username);
-            serverOut.println(password);
-
-            String response = serverIn.readLine();
-
-            if (response != null && response.startsWith("SUCCESS")) {
-                currentUserUsername = username;
-                currentUserPassword = password;
-                System.out.println("Login successful!");
-            } else {
-                System.out.println("Login failed: " + (response != null ? response : "No response from server."));
-                currentUserUsername = null;
-                currentUserPassword = null;
-            }
-        } catch (IOException e) {
+            currentUser = accountDatabase.getAccount(username, password);
+            System.out.println("Login successful!");
+        } catch (AccountNotFoundException e) {
             System.out.println(e.getMessage());
-            currentUserUsername = null;
-            currentUserPassword = null;
+            currentUser = null;
         }
     }
 
     //logout current user
     private void logout() {
         System.out.println("Logging out...");
-        currentUserUsername = null;
-        currentUserPassword = null;
+        currentUser = null;
         System.out.println("Logged out successfully.");
     }
 
@@ -240,27 +197,20 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
         System.out.print("Enter your password to confirm: ");
         String password = scan.nextLine().trim();
 
-        if (!password.equals(currentUserPassword)) {
+        if (!password.equals(currentUser.getPassword())) {
             System.out.println("Incorrect password. Account deletion cancelled.");
             return;
         }
 
         try {
-            serverOut.println("DELETE_ACCOUNT");
-            serverOut.println(currentUserUsername);
-            serverOut.println(password);
+            accountDatabase.deleteAccount(currentUser);
+            accountDatabase.toFile("accounts.txt");
 
-            String response = serverIn.readLine();
+            System.out.println("Account deleted successfully.");
+            currentUser = null;
 
-            if (response != null && response.startsWith("SUCCESS")) {
-                System.out.println("Account deleted successfully.");
-                currentUserUsername = null;
-                currentUserPassword = null;
-            } else {
-                System.out.println("Account deletion failed on server: " + (response != null ? response : "No response."));
-            }
-        } catch (IOException e) {
-            System.out.println("Communication error with server: " + e.getMessage());
+        } catch (AccountNotFoundException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -310,45 +260,73 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
     }
 
     private void viewMyReservations() {
-        try {
-            serverOut.println("VIEW_RESERVATIONS");
-            serverOut.println(currentUserUsername);
-            String line;
-            System.out.println("\nMy Reservations");
-            while (!(line = serverIn.readLine()).equals("END_RESERVATIONS")) {
-                System.out.println(line);
-            }
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
+        System.out.println("\nMy Reservations");
+
+        if (currentUser.getReservations() == null || currentUser.getReservations().isEmpty()) {
+            System.out.println("You have no reservations.");
+            return;
+        }
+
+        for (int i = 0; i < currentUser.getReservations().size(); i++) {
+            Reservation r = currentUser.getReservations().get(i);
+            System.out.printf("%d. Seat %s%d - %s - Theater %d - $%.2f%n",
+                    i + 1,
+                    r.getSeat().getRow(),
+                    r.getSeat().getSeatNumber(),
+                    r.getTime(),
+                    r.getSeat().getTheaterRoomNumber(),
+                    r.getPrice());
         }
     }
 
     private void cancelReservation(Scanner scan) {
         System.out.println("\nCancel Reservation");
-        System.out.print("Enter Reservation ID/Index to cancel: ");
-        String reservationId = scan.nextLine().trim();
 
-        if (reservationId.isEmpty()) {
-            System.out.println("Error: Must enter a reservation ID.");
+        viewMyReservations();
+
+        if (currentUser.getReservations() == null || currentUser.getReservations().isEmpty()) {
+            return;
+        }
+
+        System.out.println("\nSelect reservation to cancel (enter number):");
+        int choice;
+
+        try {
+            choice = Integer.parseInt(scan.nextLine().trim());
+            if (choice < 1 || choice > currentUser.getReservations().size()) {
+                System.out.println("Error: Invalid selection.");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.");
+            return;
+        }
+
+        Reservation toCancel = currentUser.getReservations().get(choice - 1);
+
+        System.out.print("Are you sure you want to cancel this reservation? (y/n): ");
+        String confirmation = scan.nextLine().trim().toLowerCase();
+
+        if (confirmation.equals("n")) {
+            System.out.println("Cancellation aborted.");
             return;
         }
 
         try {
-            serverOut.println("CANCEL_RESERVATION");
-            serverOut.println(currentUserUsername);
-            serverOut.println(reservationId);
 
-            String response = serverIn.readLine();
-            if (response != null && response.startsWith("SUCCESS")) {
-                System.out.println(response);
-            } else {
-                if (response == null) {
-                System.out.println("Cancellation failed");
-                } else {
-                System.out.println("Cancellation failed: " + response);
-                }
-            }
-        } catch (IOException e) {
+            // TODO:
+            // need to find the correct CinemaHallReservations object
+
+
+            // Remove from user's reservations
+            currentUser.getReservations().remove(toCancel);
+
+            // Save changes
+            accountDatabase.toFile("accounts.txt");
+
+            System.out.println("Reservation cancelled successfully!");
+
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
