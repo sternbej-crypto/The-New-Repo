@@ -38,10 +38,10 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      * @param file File to read from
      */
     public AccountDatabase(String file) {
+        List<Account> accounts = new ArrayList<>();
         try {
             FileReader fr = new FileReader(file);
             BufferedReader bfr = new BufferedReader(fr);
-            List<Account> accounts = new ArrayList<>();
             while (true) {
                 String line = bfr.readLine();
                 if (line == null) {
@@ -49,6 +49,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 }
                 accounts.add(new Account(line));
             }
+            bfr.close();
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {

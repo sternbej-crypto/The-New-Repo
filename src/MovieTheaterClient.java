@@ -4,7 +4,7 @@ import java.io.File;
 
 /**
  * MovieTheaterClient*
- * Client-side main menu system for the movie theater reservation system
+ * Client-side main movie theater reservations
  * Handles account creation, login, deletion, seat reservations, and payment processing
  *
  * @author Juwon Adeyiolu, L27
@@ -14,12 +14,10 @@ import java.io.File;
 public class MovieTheaterClient {
     private AccountDatabase accountDatabase;
     private CinemaHallMovieSchedule movieSchedule;
-    private Payment paymentValidator;
     private Account currentUser;
 
     public MovieTheaterClient() {
         this.accountDatabase = new AccountDatabase("accounts.txt");
-        this.paymentValidator = new Payment();
         this.currentUser = null;
 
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
@@ -55,7 +53,6 @@ public class MovieTheaterClient {
     //Menu Methods
 
     //Display login menu for users who aren't logged in
-
     private boolean showLoginMenu(Scanner scan) {
         System.out.println("\nLogin Menu");
         System.out.println("1. Create Account");
@@ -82,7 +79,6 @@ public class MovieTheaterClient {
     }
 
     //Display main menu for logged-in users
-
     private boolean showMainMenu(Scanner scan) {
         System.out.println("Welcome, " + currentUser.getUsername() + "!");
         System.out.println("1. View Movie Schedule");
@@ -326,6 +322,7 @@ public class MovieTheaterClient {
             // TODO:
             // need to find the correct CinemaHallReservations object
 
+
             // Remove from user's reservations
             currentUser.getReservations().remove(toCancel);
 
@@ -338,6 +335,4 @@ public class MovieTheaterClient {
             System.out.println(e.getMessage());
         }
     }
-
-
 }

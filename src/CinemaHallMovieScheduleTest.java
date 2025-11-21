@@ -142,7 +142,8 @@ public class CinemaHallMovieScheduleTest {
         scheduleToWrite.cinemaHallMovieScheduleWrite();
 
         // Create a new empty schedule to load from file
-        CinemaHallMovieSchedule scheduleToRead = new CinemaHallMovieSchedule(testFile);
+        CinemaHallMovieSchedule scheduleToRead = new CinemaHallMovieSchedule(testFile, "08:00",
+                "23:00");
 
         // Read from file
         scheduleToRead.cinemaHallMovieScheduleRead();

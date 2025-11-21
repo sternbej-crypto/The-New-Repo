@@ -43,8 +43,8 @@ public class Payment implements PaymentInterface {
      * @throws InvalidCardDetailsException Error should be thrown if CVV is invalid
      */
     public void cardCVVValid(String CVV) throws InvalidCardDetailsException {
-        if ((CVV == null) || !CVV.matches("\\d{3}") || !CVV.matches("\\d{4}")) {
-            throw new InvalidCardDetailsException("CVV must be a 3-digit number.");
+        if (CVV == null || (!CVV.matches("\\d{3}") && !CVV.matches("\\d{4}"))) {
+            throw new InvalidCardDetailsException("CVV must be a 3 or 4-digit number.");
         }
     }
 
@@ -78,7 +78,8 @@ public class Payment implements PaymentInterface {
 
         // Create a LocalDate for the expiration date
         // Day of month is irrelevant, so it is set to the last day of the month
-        LocalDate expiryDate = LocalDate.of(year, month, 1).withDayOfMonth(currentDate.lengthOfMonth());
+        YearMonth expiryYearMonth = YearMonth.of(year, month);
+        LocalDate expiryDate = expiryYearMonth.atEndOfMonth();
 
         // Compare current date with expiration date
         if (expiryDate.isBefore(currentDate)) {
