@@ -313,19 +313,35 @@ public class MovieTheaterClient {
         }
 
         try {
+            CinemaHallMovieEvent matchingEvent = null;
 
-            // TODO:
-            // need to find the correct CinemaHallReservations object
+            for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
+                if (event.getTheaterNumber() == toCancel.getSeat().getTheaterRoomNumber() &&
+                        event.getStartTime().equals(toCancel.getTime())) {
+                    matchingEvent = event;
+                    break;
+                }
+            }
 
+            if (matchingEvent == null) {
+                System.out.println("Error: Could not find the movie event for this reservation.");
+                return;
+            }
 
-            // Remove from user's reservations
+            CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
+            hall.cancelBooking(toCancel.getSeat().getRow(), toCancel.getSeat().getSeatNumber());
+
             currentUser.getReservations().remove(toCancel);
 
-            // Save changes
             accountDatabase.toFile("accounts.txt");
+            movieSchedule.cinemaHallMovieScheduleWrite();
 
             System.out.println("Reservation cancelled successfully!");
 
+        } catch (SeatNotFoundException e) {
+            System.out.println(e.getMessage());
+        } catch (SeatUnavailableException e) {
+            System.out.println(e.getMessage());
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
