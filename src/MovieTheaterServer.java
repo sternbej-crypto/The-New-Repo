@@ -2,17 +2,17 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 import java.util.List;
-//todo: javadoc
-public class MovieTheaterServer implements Runnable, MovieTheaterServerInterface {
-    private static ArrayList<String> accounts;
-
-    public MovieTheaterServer() {
-        accounts = new ArrayList<>();
-    }
 import java.time.Clock;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
-public class MovieTheaterServer implements Runnable {
+
+/**
+ * CS 18000 MovieTheaterServer.java for Team Project
+ * Handles all the data inputted by the client for their account credentials, movie events choices, and theater hall instances
+ * @author Jack Sternberg sternbej-crypto, Email: sternbej@purdue.edu
+ * @version November 21, 2025
+ */
+public class MovieTheaterServer implements Runnable, MovieTheaterServerInterface {
     private static ArrayList<String> accounts;
     private Clock clock;
     public MovieTheaterServer() {
