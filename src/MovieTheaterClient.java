@@ -3,6 +3,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import java.net.*;
 import java.util.List;
+import java.time.Clock;
 /**
  * MovieTheaterClient*
  * Client-side main menu system for the movie theater reservation system
@@ -19,16 +20,20 @@ public class MovieTheaterClient implements Runnable {
     private Account currentUser;
     private Reservation reserve;
     private Seat seat;
+
     private List<Reservation> reservations;
+    private Clock clock;
     public MovieTheaterClient() {
         this.accountDatabase = new AccountDatabase("accounts.txt");
         this.paymentValidator = new Payment();
         this.currentUser = null;
         this.reserve = null;
         this.reservations = new ArrayList<>();
+
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
         this.movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
         this.seat = null;
+        this.clock = Clock.systemDefaultZone();
     }
 
     public static void main(String[] args) {
@@ -168,6 +173,7 @@ public class MovieTheaterClient implements Runnable {
             out.flush();
             try {
                 //accountDatabase.getAccount(username, "");
+
                 String in = br.readLine();
                 if (in.charAt(0) == 'N') {
                     System.out.println("Username already exists.");
@@ -301,25 +307,60 @@ public class MovieTheaterClient implements Runnable {
     //PHASE2
     private void reserveSeats(Scanner scan) {
         try {
-            System.out.println("Enter the theater room");
-            int theaterRoom = scan.nextInt();
-            scan.nextLine();
-            System.out.println("Enter row and row index of seat you would like to book");
-            String row = scan.nextLine().trim();
-            int rowIndex = scan.nextInt() - 1;
-            scan.nextLine();
-            int ro = Integer.parseInt(row);
-            seat = new Seat(row, rowIndex, ro, theaterRoom);
-            System.out.println("Enter a time");
-            String time = scan.nextLine().trim();
-            System.out.println("Are you a child, senior, or adult?");
-            String price = scan.nextLine().trim();
-            double p = Double.parseDouble(price);
+            Socket socket = new Socket();
+            BufferedReader buf = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            PrintWriter out = new PrintWriter(socket.getOutputStream());
+            boolean good = true;
+            do {
+                System.out.println("Enter a movie");
+                String movieName = scan.nextLine().trim();
+                ArrayList<CinemaHallMovieEvent> even = this.movieSchedule.getMovieEvents();
+                for (int i = 0; i < even.size(); i++) {
+                    if (movieName.equals(even.get(i).getMovieName())) {
+                        System.out.println("Error in finding the movie you want");
+                        good = false;
+                    }
+                }
+                if (!good) {
+                    continue;
+                }
+                System.out.println("Enter the theater room");
+                int theaterRoom = scan.nextInt();
+                scan.nextLine();
+                System.out.println("Enter row and row index of seat you would like to book");
+                String row = scan.nextLine().trim();
+                int rowIndex = scan.nextInt() - 1;
+                scan.nextLine();
+                int ro = Integer.parseInt(row);
+                seat = new Seat(row, rowIndex, ro, theaterRoom);
+                if (seat.isLockedOut()) {
+                    System.out.println("Seat has already been locked.");
+                    continue;
+                } else {
+                    seat.setLockedOut(true);
+                }
+                System.out.println("Enter a time");
+                String time = scan.nextLine().trim();
+                out.write(time + "\n");
+                out.flush();
+                String accept = buf.readLine();
+                if (accept.equals("X")) {
+                    System.out.println("Time for this movie has already passed");
+                    continue;
 
-            reserve = new Reservation(seat, time, p);
-            reservations.add(reserve);
+                }
+                System.out.println("Are you a child, senior, or adult?");
+                String price = scan.nextLine().trim();
+                double p = Double.parseDouble(price);
+
+                reserve = new Reservation(seat, time, p);
+                reservations.add(reserve);
+                good = false;
+            } while (good);
         } catch (NumberFormatException e) {
             System.out.println(e.getMessage());
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
     }

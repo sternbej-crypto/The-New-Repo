@@ -2,12 +2,15 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.time.Clock;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 public class MovieTheaterServer implements Runnable {
     private static ArrayList<String> accounts;
-
+    private Clock clock;
     public MovieTheaterServer() {
         accounts = new ArrayList<>();
+        clock = Clock.systemDefaultZone();
     }
     public static void main(String[] args) {
         try {
@@ -81,6 +84,13 @@ public class MovieTheaterServer implements Runnable {
                 String acc = usernames.get(i) + " " + passwords.get(i);
                 accounts.add(acc);
             }
+            String time = br.readLine();
+            LocalTime localTime = LocalTime.parse(time);
+            long millis = localTime.toNanoOfDay() / 1_000_000;
+            if (millis > System.currentTimeMillis()) {
+                output.write("X");
+                output.flush();
+            }
 
 
             for (String element : usernames) {
@@ -112,6 +122,8 @@ public class MovieTheaterServer implements Runnable {
                 lin2 = weta.readLine();
 
             }
+
+
 
         } catch (IOException e) {
             e.printStackTrace();
