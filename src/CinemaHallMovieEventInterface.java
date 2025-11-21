@@ -17,11 +17,9 @@ import java.util.List;
 public interface CinemaHallMovieEventInterface {
     /**
      * Calculates the end time from the start time string and movie length (in minutes).
-     * @param startTime String which represents the start time of the movie
-     * @param movieLength integer which represents the length of the movie in minutes
      * @return String representing the end time in HH:mm format
      */
-    String endTimeCalculator(String startTime, int movieLength);
+    String endTimeCalculator();
 
     /**
      * Gets the CinemaHallReservations object associated with this event.

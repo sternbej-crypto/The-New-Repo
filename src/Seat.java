@@ -138,11 +138,11 @@ public class Seat implements SeatInterface, Serializable {
     /**
      * Simple setter method which sets the availability of the seat
      *
-     * @param isAvailable boolean representing if the seat is available or not
+     * @param available boolean representing if the seat is available or not
      */
 
-    public void setAvailability(boolean isAvailable) {
-        this.isAvailable = isAvailable;
+    public void setAvailability(boolean available) {
+        this.isAvailable = available;
     }
 
     /**
