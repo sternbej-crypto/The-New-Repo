@@ -39,7 +39,7 @@ ___
 - Handles account creation, login, deletion, seat reservations, and payment processing.  
 
 **Testing**
-- ClientTestCases.java tests various inputs and methods via reflection.
+- ClientTestCases.java tests various inputs, methods, and console outputs via reflection.
 - Connection to server tested manually  
 
 **Relationships**
@@ -52,7 +52,7 @@ ___
 - Opens up a connection at port 4443 and creates threads for each connected socket.  
 
 **Testing**
-- **TODO**
+- ServerTestCases.java contains tests for receiving and processing various inputs that would be sent by clients.
 - Functionality with multiple clients connected tested manually  
 
 **Relationships**
