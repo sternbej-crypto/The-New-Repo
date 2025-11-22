@@ -2,6 +2,8 @@ import java.util.Scanner;
 import java.io.*;
 import java.net.*;
 
+// TODO: Add javadocs
+
 public class MovieTheaterClient {
     private Socket socket;
     private BufferedReader br;
