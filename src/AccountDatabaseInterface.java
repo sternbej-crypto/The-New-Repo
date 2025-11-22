@@ -59,8 +59,9 @@ public interface AccountDatabaseInterface {
     
     /**
      * This method accesses the account objects stored in DatabaseObjects.ser and returns them
-     * @return Returns each account stored there via the account toString method
+     *
+     * @return Returns the account stored there with the corresponding login info via the account toString method
      * @author Matthew Titzer, L27
      */
-    public Account getObject(String username, String password) throws AccountNotFoundException;
+    public Account getObject(String username, String password);
 }

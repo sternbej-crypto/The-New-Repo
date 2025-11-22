@@ -43,7 +43,4 @@ public interface TheaterRoom {
     // Returns the 2D seat array representing all seats in the cinema hall
     ArrayList<ArrayList<Seat>> getSeatsArray();
 
-    // Writes the movie information for this cinema hall to a file
-    void movieWrite();
-
 }

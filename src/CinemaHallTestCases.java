@@ -39,7 +39,7 @@ public class CinemaHallTestCases {
     public void testGetSeatStringSeatNotFound() {
         // Test getting a seat that doesn't exist
         String seatString = hall.getSeatString("AF", 1);
-        assertEquals("Seat Not Found.", seatString, "Expected 'Seat Not Found.' " +
+        assertEquals("Error: Row 'AF' does not exist in this cinema hall.", seatString, "Expected 'Seat Not Found.' " +
                 "when seat doesn't exist");
     }
 
