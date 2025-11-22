@@ -218,3 +218,6 @@ ___
 - Viewable pricing information per seat type
 - Server-side control over seating layouts and operating hours
 - Support for variable seating arrangements per event
+
+
+* Note about running the ServerTestCases: Do not run the ServerTestCases if the MovieTheaterServerClass is running or run the MovieTheaterServer class if the ServerTestCases is currently running. Doing so will result in a binding error.
