@@ -74,11 +74,11 @@ public class CinemaHallMovieScheduleTest {
 
     @Test
     public void testCinemaHallMovieSchedule() {
-        CinemaHallMovieEvent test1 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Superman","10-" +
-                        "25-25",
-                "15:45");
+        CinemaHallMovieEvent test1 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Superman", "10-"
+                        + "25-25",
+                "15:45", 1);
         CinemaHallMovieEvent test2 = cinemaHallMovieSchedule.findCinemaHallMovieEvent("Fallen Empire",
-                "10-25-25", "13:45");
+                "10-25-25", "13:45", 2);
         assertEquals(cinemaHallMovieEvent, test1, "This Event should equal the test case event!");
         assertEquals(cinemaHallMovieEvent2, test2, "This Event should equal the test case event!");
     }
@@ -87,9 +87,9 @@ public class CinemaHallMovieScheduleTest {
     void testFindCinemaHallMovieEventFail1() {
         assertThrows(CinemaHallEventNotFoundException.class, () -> cinemaHallMovieSchedule
                         .findCinemaHallMovieEvent("Jade's Memes", "NOT A REAL DATE",
-                                "NOT A REAL TIME"),
+                                "NOT A REAL TIME", 3),
                 "Make sure that CinemaHallMovieEvent is " +
-                "throwing the right Exception(CinemaHallEventNotFoundException)!");
+                        "throwing the right Exception(CinemaHallEventNotFoundException)!");
     }
 
     @Test
@@ -142,7 +142,8 @@ public class CinemaHallMovieScheduleTest {
         scheduleToWrite.cinemaHallMovieScheduleWrite();
 
         // Create a new empty schedule to load from file
-        CinemaHallMovieSchedule scheduleToRead = new CinemaHallMovieSchedule(testFile);
+        CinemaHallMovieSchedule scheduleToRead = new CinemaHallMovieSchedule(testFile, "08:00",
+                "23:00");
 
         // Read from file
         scheduleToRead.cinemaHallMovieScheduleRead();

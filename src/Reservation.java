@@ -98,7 +98,7 @@ public class Reservation implements ReservationInterface, Serializable { //
     }
 
     public String toString() {
-        return seat.getRow() + ";" + seat.getSeatNumber() + ";" + time + ";" + seat.getTheaterRoomNumber() +
-                String.format("%.2f", price);
+        return seat.getRow() + ";" + seat.getSeatNumber() + ";" + time + ";" +
+                seat.getTheaterRoomNumber() + ";" + String.format("%.2f", price);
     }
 }

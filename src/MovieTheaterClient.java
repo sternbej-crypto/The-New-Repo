@@ -4,7 +4,7 @@ import java.io.File;
 
 /**
  * MovieTheaterClient*
- * Client-side main menu system for the movie theater reservation system
+ * Client-side main movie theater reservations
  * Handles account creation, login, deletion, seat reservations, and payment processing
  *
  * @author Juwon Adeyiolu, L27
@@ -14,12 +14,10 @@ import java.io.File;
 public class MovieTheaterClient {
     private AccountDatabase accountDatabase;
     private CinemaHallMovieSchedule movieSchedule;
-    private Payment paymentValidator;
     private Account currentUser;
 
     public MovieTheaterClient() {
         this.accountDatabase = new AccountDatabase("accounts.txt");
-        this.paymentValidator = new Payment();
         this.currentUser = null;
 
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
@@ -55,7 +53,6 @@ public class MovieTheaterClient {
     //Menu Methods
 
     //Display login menu for users who aren't logged in
-
     private boolean showLoginMenu(Scanner scan) {
         System.out.println("\nLogin Menu");
         System.out.println("1. Create Account");
@@ -82,7 +79,6 @@ public class MovieTheaterClient {
     }
 
     //Display main menu for logged-in users
-
     private boolean showMainMenu(Scanner scan) {
         System.out.println("Welcome, " + currentUser.getUsername() + "!");
         System.out.println("1. View Movie Schedule");
@@ -222,12 +218,34 @@ public class MovieTheaterClient {
 
     //TODO
     private void viewMovieSchedule() {
-
+        ArrayList<CinemaHallMovieEvent> even = this.movieSchedule.getMovieEvents();
+        for (int i = 0; i < even.size(); i++) {
+            System.out.println(even.get(i).toString());
+        }
     }
 
-    //TODO
     private void reserveSeats(Scanner scan) {
-
+//        try {
+//            System.out.println("Enter the theater room");
+//            int theaterRoom = scan.nextInt();
+//            scan.nextLine();
+//            System.out.println("Enter row and row index of seat you would like to book");
+//            String row = scan.nextLine().trim();
+//            int rowIndex = scan.nextInt() - 1;
+//            scan.nextLine();
+//            int ro = Integer.parseInt(row);
+//            seat = new Seat(row, rowIndex, ro, theaterRoom);
+//            System.out.println("Enter a time");
+//            String time = scan.nextLine().trim();
+//            System.out.println("Are you a child, senior, or adult?");
+//            String price = scan.nextLine().trim();
+//            double p = Double.parseDouble(price);
+//
+//            reserve = new Reservation(seat, time, p);
+//            reservations.add(reserve);
+//        } catch (NumberFormatException e) {
+//            System.out.println(e.getMessage());
+//        }
     }
 
     private void cancelPendingReservations(CinemaHallReservations hall, ArrayList<Reservation> reservations) {
@@ -295,22 +313,37 @@ public class MovieTheaterClient {
         }
 
         try {
+            CinemaHallMovieEvent matchingEvent = null;
 
-            // TODO:
-            // need to find the correct CinemaHallReservations object
+            for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
+                if (event.getTheaterNumber() == toCancel.getSeat().getTheaterRoomNumber() &&
+                        event.getStartTime().equals(toCancel.getTime())) {
+                    matchingEvent = event;
+                    break;
+                }
+            }
 
-            // Remove from user's reservations
+            if (matchingEvent == null) {
+                System.out.println("Error: Could not find the movie event for this reservation.");
+                return;
+            }
+
+            CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
+            hall.cancelBooking(toCancel.getSeat().getRow(), toCancel.getSeat().getSeatNumber());
+
             currentUser.getReservations().remove(toCancel);
 
-            // Save changes
             accountDatabase.toFile("accounts.txt");
+            movieSchedule.cinemaHallMovieScheduleWrite();
 
             System.out.println("Reservation cancelled successfully!");
 
+        } catch (SeatNotFoundException e) {
+            System.out.println(e.getMessage());
+        } catch (SeatUnavailableException e) {
+            System.out.println(e.getMessage());
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
-
-
 }
