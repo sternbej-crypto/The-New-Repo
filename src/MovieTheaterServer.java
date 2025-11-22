@@ -1,120 +1,299 @@
 import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
-import java.util.List;
 
 public class MovieTheaterServer implements Runnable {
-    private static ArrayList<String> accounts;
+    private Socket socket;
+    private static AccountDatabase accountDatabase;
+    private static CinemaHallMovieSchedule movieSchedule;
 
-    public MovieTheaterServer() {
-        accounts = new ArrayList<>();
+    public MovieTheaterServer(Socket socket) {
+        this.socket = socket;
     }
+
     public static void main(String[] args) {
+        accountDatabase = new AccountDatabase("accounts.txt");
+        ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
+        movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
+
         try {
-
             ServerSocket serverSocket = new ServerSocket(4443);
-            Socket clientSocket = serverSocket.accept();
-            BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-            PrintWriter output = new PrintWriter(clientSocket.getOutputStream());
-            List<String> usernames = new ArrayList<String>();
-            List<String> passwords = new ArrayList<String>();
-            boolean uVerify = false;
-            MovieTheaterServer movieTheaterServer = new MovieTheaterServer();
-            do {
-                // Loop will continue to read
-                String line = br.readLine();
-                if (usernames.isEmpty()) {
-                    usernames.add(line);
-                }
+            System.out.println("Server started on port 4443");
 
-                for (int i = 0; i < usernames.size(); i++) {
-                    if (line.equals(usernames.get(i))) {
-                        uVerify = true;
-                        output.println("N");
-                        output.flush();
-                        break;
-                    }
-                    if (i == usernames.size() - 1) {
-                        usernames.add(line);
-                    }
-                }
-
-
-            } while (!uVerify);
-            boolean uDo = false;
-            do {
-                String line2 = br.readLine();
-                if (passwords.isEmpty()) {
-                    passwords.add(line2);
-
-                }
-                for (int i = 0; i < passwords.size(); i++) {
-                    if (line2.equals(passwords.get(i))) {
-                        uDo = true;
-                        output.println("N");
-                        output.flush();
-                        break;
-                    }
-                    if (i == passwords.size() - 1) {
-                        passwords.add(line2);
-                    }
-                }
-
-            } while (!uDo);
-
-
-
-            String confirm = br.readLine();
-            if (!confirm.equals("n")) {
-                String pass = br.readLine();
-                for (int i = 0; i < passwords.size(); i++) {
-                    if (passwords.get(i).equals(pass)) {
-                        output.write("this");
-                        output.flush();
-                    }
-                }
-
-                output.write("n");
-                output.flush();
+            while (true) {
+                Socket clientSocket = serverSocket.accept();
+                System.out.println("New client connected");
+                MovieTheaterServer server = new MovieTheaterServer(clientSocket);
+                Thread thread = new Thread(server);
+                thread.start();
             }
-            for (int i = 0; i < usernames.size(); i++) {
-                String acc = usernames.get(i) + " " + passwords.get(i);
-                accounts.add(acc);
-            }
-
-
-            for (String element : usernames) {
-                Thread tr = new Thread();
-                tr.start();
-            }
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    public synchronized void run() {
-        try {
-            BufferedReader br = new BufferedReader(new FileReader("MovieFileTest.txt"));
-            BufferedReader deta = new BufferedReader(new FileReader("DatabaseObjects.ser"));
-            BufferedReader weta = new BufferedReader(new FileReader("CinemaHallObjects.ser"));
-            String line = br.readLine();
-            String lin1 = deta.readLine();
-            String lin2 = weta.readLine();
-            ArrayList<String> movies = new ArrayList<>();
-            ArrayList<String> out = new ArrayList<>();
-            ArrayList<String> in = new ArrayList<>();
-            while (line != null && lin1 != null && lin2 != null) {
-                movies.add(line);
-                out.add(lin1);
-                in.add(lin2);
-                line = br.readLine();
-                lin1 = deta.readLine();
-                lin2 = weta.readLine();
 
+    public void run() {
+        try {
+            BufferedReader br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            PrintWriter pw = new PrintWriter(socket.getOutputStream());
+
+            String request;
+            while ((request = br.readLine()) != null) {
+                String[] parts = request.split("\\|");
+                String command = parts[0];
+
+                if (command.equals("CREATE_ACCOUNT")) {
+                    String username = parts[1];
+                    String password = parts[2];
+                    String response = createAccount(username, password);
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("LOGIN")) {
+                    String username = parts[1];
+                    String password = parts[2];
+                    String response = login(username, password);
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("DELETE_ACCOUNT")) {
+                    String username = parts[1];
+                    String password = parts[2];
+                    String response = deleteAccount(username, password);
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("VIEW_SCHEDULE")) {
+                    String response = viewSchedule();
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("VIEW_RESERVATIONS")) {
+                    String username = parts[1];
+                    String response = viewReservations(username);
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("RESERVE_SEAT")) {
+                    String username = parts[1];
+                    String row = parts[2];
+                    int seatNum = Integer.parseInt(parts[3]);
+                    int theaterNum = Integer.parseInt(parts[4]);
+                    String time = parts[5];
+                    double price = Double.parseDouble(parts[6]);
+                    String response = reserveSeat(username, row, seatNum, theaterNum, time, price);
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("CANCEL_RESERVATION")) {
+                    String username = parts[1];
+                    int index = Integer.parseInt(parts[2]);
+                    String response = cancelReservation(username, index);
+                    pw.println(response);
+                    pw.flush();
+                }
             }
 
+            br.close();
+            pw.close();
+            socket.close();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    private synchronized String createAccount(String username, String password) {
+        try {
+            accountDatabase.getAccount(username, "");
+            return "ERROR|Username already exists.";
+        } catch (AccountNotFoundException e) {
+        }
+
+        if (username.isEmpty() || password.isEmpty()) {
+            return "ERROR|Username and password cannot be empty.";
+        }
+
+        Account newAccount = new Account(username, password);
+        accountDatabase.getAccounts().add(newAccount);
+
+        if (accountDatabase.toFile("accounts.txt")) {
+            return "SUCCESS|Account created successfully!";
+        } else {
+            return "ERROR|Failed to save account.";
+        }
+    }
+
+    private synchronized String login(String username, String password) {
+        try {
+            Account account = accountDatabase.getAccount(username, password);
+            return "SUCCESS|Login successful!";
+        } catch (AccountNotFoundException e) {
+            return "ERROR|" + e.getMessage();
+        }
+    }
+
+    private synchronized String deleteAccount(String username, String password) {
+        try {
+            Account account = accountDatabase.getAccount(username, password);
+            accountDatabase.deleteAccount(account);
+            accountDatabase.toFile("accounts.txt");
+            return "SUCCESS|Account deleted successfully.";
+        } catch (AccountNotFoundException e) {
+            return "ERROR|" + e.getMessage();
+        }
+    }
+
+    private synchronized String viewSchedule() {
+        ArrayList<CinemaHallMovieEvent> events = movieSchedule.getMovieEvents();
+        if (events.isEmpty()) {
+            return "EMPTY|No movies scheduled.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("SCHEDULE");
+        for (int i = 0; i < events.size(); i++) {
+            sb.append("|").append(events.get(i).toString());
+        }
+        return sb.toString();
+    }
+
+    private synchronized String viewReservations(String username) {
+        try {
+            Account account = accountDatabase.getAccount(username, "");
+            Object reservationsObj = account.getReservations();
+
+            if (reservationsObj == null) {
+                return "EMPTY|No reservations.";
+            }
+
+            ArrayList<Reservation> reservations = new ArrayList<>();
+            if (reservationsObj instanceof ArrayList) {
+                reservations = (ArrayList<Reservation>) reservationsObj;
+            } else if (reservationsObj instanceof java.util.List) {
+                for (Object obj : ((java.util.List) reservationsObj)) {
+                    reservations.add((Reservation) obj);
+                }
+            }
+
+            if (reservations.isEmpty()) {
+                return "EMPTY|No reservations.";
+            }
+
+            StringBuilder sb = new StringBuilder();
+            sb.append("RESERVATIONS");
+            for (int i = 0; i < reservations.size(); i++) {
+                Reservation r = reservations.get(i);
+                sb.append("|").append(r.getSeat().getRow()).append(",");
+                sb.append(r.getSeat().getSeatNumber()).append(",");
+                sb.append(r.getSeat().getTheaterRoomNumber()).append(",");
+                sb.append(r.getTime()).append(",");
+                sb.append(r.getPrice());
+            }
+            return sb.toString();
+        } catch (AccountNotFoundException e) {
+            return "ERROR|Account not found.";
+        }
+    }
+
+    private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum, String time, double price) {
+        try {
+            Account account = accountDatabase.getAccount(username, "");
+
+            CinemaHallMovieEvent matchingEvent = null;
+            for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
+                if (event.getTheaterNumber() == theaterNum && event.getStartTime().equals(time)) {
+                    matchingEvent = event;
+                    break;
+                }
+            }
+
+            if (matchingEvent == null) {
+                return "ERROR|Could not find movie event.";
+            }
+
+            CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
+            hall.bookSeats(row, seatNum);
+
+            int rowIndex = 0;
+            for (int i = 0; i < row.length(); i++) {
+                char rowLetter = row.toUpperCase().charAt(i);
+                rowIndex = rowIndex * 26 + (rowLetter - 'A' + 1);
+            }
+            rowIndex = rowIndex - 1;
+
+            Seat seat = new Seat(row, rowIndex, seatNum, theaterNum);
+            Reservation reservation = new Reservation(seat, time, price);
+
+            Object reservationsObj = account.getReservations();
+            if (reservationsObj instanceof java.util.List) {
+                ((java.util.List<Reservation>) reservationsObj).add(reservation);
+            }
+
+            accountDatabase.toFile("accounts.txt");
+            movieSchedule.cinemaHallMovieScheduleWrite();
+
+            return "SUCCESS|Seat reserved successfully!";
+        } catch (AccountNotFoundException e) {
+            return "ERROR|Account not found.";
+        } catch (SeatNotFoundException e) {
+            return "ERROR|" + e.getMessage();
+        } catch (SeatUnavailableException e) {
+            return "ERROR|" + e.getMessage();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+    }
+
+    private synchronized String cancelReservation(String username, int index) {
+        try {
+            Account account = accountDatabase.getAccount(username, "");
+            Object reservationsObj = account.getReservations();
+
+            if (reservationsObj == null) {
+                return "ERROR|Invalid reservation.";
+            }
+
+            ArrayList<Reservation> reservations = new ArrayList<>();
+            if (reservationsObj instanceof ArrayList) {
+                reservations = (ArrayList<Reservation>) reservationsObj;
+            } else if (reservationsObj instanceof java.util.List) {
+                for (Object obj : ((java.util.List) reservationsObj)) {
+                    reservations.add((Reservation) obj);
+                }
+            }
+
+            if (reservations.isEmpty() || index < 0 || index >= reservations.size()) {
+                return "ERROR|Invalid reservation.";
+            }
+
+            Reservation toCancel = reservations.get(index);
+
+            CinemaHallMovieEvent matchingEvent = null;
+            for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
+                if (event.getTheaterNumber() == toCancel.getSeat().getTheaterRoomNumber() &&
+                        event.getStartTime().equals(toCancel.getTime())) {
+                    matchingEvent = event;
+                    break;
+                }
+            }
+
+            if (matchingEvent == null) {
+                return "ERROR|Could not find movie event.";
+            }
+
+            CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
+            hall.cancelBooking(toCancel.getSeat().getRow(), toCancel.getSeat().getSeatNumber());
+
+            if (reservationsObj instanceof java.util.List) {
+                ((java.util.List<Reservation>) reservationsObj).remove(index);
+            }
+
+            accountDatabase.toFile("accounts.txt");
+            movieSchedule.cinemaHallMovieScheduleWrite();
+
+            return "SUCCESS|Reservation cancelled successfully!";
+        } catch (AccountNotFoundException e) {
+            return "ERROR|Account not found.";
+        } catch (SeatNotFoundException e) {
+            return "ERROR|" + e.getMessage();
+        } catch (SeatUnavailableException e) {
+            return "ERROR|" + e.getMessage();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
         }
     }
 }

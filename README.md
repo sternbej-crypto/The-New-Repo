@@ -43,12 +43,12 @@ ___
 
 **Relationships**
 - Implements MovieTheaterClientInterface
-- Connects to MovieTheaterServer.java @ localhost:443
+- Connects to MovieTheaterServer.java @ localhost:4443
 ___
 ### MovieTheaterServer.java
 **Functionality**
 - Server-side program to be run by a server
-- Opens up a connection at port 443 and creates threads for each connected socket.  
+- Opens up a connection at port 4443 and creates threads for each connected socket.  
 
 **Testing**
 - **TODO**  
@@ -207,7 +207,7 @@ All Exceptions implement CustomErrorInterface.
 ___
 ### Phase 2 Functionality Summary
 - Client sends and receives information with Server.
-- Server opens up on port 443 and accepts multiple Sockets as needed.
+- Server opens up on port 4443 and accepts multiple Sockets as needed.
 - All input and output is done through the terminal.
 - User account creation, login, and deletion with password protection
 - Day and time selection for reservations (up to 7 days ahead)
