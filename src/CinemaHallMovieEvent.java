@@ -93,6 +93,15 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
         return String.format("%02d:%02d", endHour, endMinute);
     }
 
+    /**
+     * @param startTime   represents the start time of the movie
+     * @param movieLength represents the length of the movie in minutes
+     * @return
+     */
+    @Override
+    public String endTimeCalculator(String startTime, int movieLength) {
+        return "";
+    }
 
     /**
      * Simple getter method to get the CinemaHallResevations object
