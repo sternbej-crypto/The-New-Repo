@@ -143,7 +143,8 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      * Verifies that user has access to account(via username
      * and password), then, if true, returns the account object
      * associated with that user.
-     * @param String username, String password
+     * @param username Username of account
+     * @param password Password of account
      * @return Account associated with the specified username
      * and password
      */
