@@ -67,7 +67,7 @@ public class CinemaHallReservationsTestCases {
     }
 
     @Test
-    public void seatDoesntExistsTestFail(){
+    public void seatDoesntExistsTestFail() {
         assertThrows(SeatNotFoundException.class, () -> cinemaHallReservations.isSeatAvailable("AZ", 5));
     }
 

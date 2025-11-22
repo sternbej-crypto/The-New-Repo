@@ -24,14 +24,14 @@ public class SeatTestCases {
     @BeforeEach
     public void setup() {
         // Setting up the seat objects before each test
-        Seat seat1 = new Seat("A", 1, 15, 36);
-        Seat seat2 = new Seat("D", 4, 4, 2);
-        Seat seat3 = new Seat();
-        Seat seat4 = new Seat("A", 1, 15, 36);
-        this.seat1 = seat1;
-        this.seat2 = seat2;
-        this.seat3 = seat3;
-        this.seat4 = seat4;
+        Seat newSeat1 = new Seat("A", 1, 15, 36);
+        Seat newSeat2 = new Seat("D", 4, 4, 2);
+        Seat newSeat3 = new Seat();
+        Seat newSeat4 = new Seat("A", 1, 15, 36);
+        this.seat1 = newSeat1;
+        this.seat2 = newSeat2;
+        this.seat3 = newSeat3;
+        this.seat4 = newSeat4;
     }
 
     @Test
