@@ -39,7 +39,8 @@ ___
 - Handles account creation, login, deletion, seat reservations, and payment processing.  
 
 **Testing**
-- ClientTestCases.java tests various inputs and methods via reflection.  
+- ClientTestCases.java tests various inputs and methods via reflection.
+- Connection to server tested manually  
 
 **Relationships**
 - Implements MovieTheaterClientInterface
@@ -51,7 +52,8 @@ ___
 - Opens up a connection at port 4443 and creates threads for each connected socket.  
 
 **Testing**
-- **TODO**  
+- **TODO**
+- Functionality with multiple clients connected tested manually  
 
 **Relationships**
 - Implements MovieTheaterServerInterface and Runnable

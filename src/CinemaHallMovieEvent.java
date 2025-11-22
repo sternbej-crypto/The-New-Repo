@@ -98,7 +98,7 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
      * @param movieLength represents the length of the movie in minutes
      * @return
      */
-    @Override
+
     public String endTimeCalculator(String startTime, int movieLength) {
         return "";
     }
