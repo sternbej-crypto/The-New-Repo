@@ -8,6 +8,6 @@
  * @version Nov. 21, 2025
  */
 public interface MovieTheaterServerInterface {
-    //todo: javadoc
+    //todo: comments on the expected behavior of the server interface
     void run();
 }

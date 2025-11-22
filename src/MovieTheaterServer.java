@@ -2,6 +2,8 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 
+// TODO: Add Java docs and comments explaining some of the code
+
 public class MovieTheaterServer implements Runnable {
     private Socket socket;
     private static AccountDatabase accountDatabase;
@@ -31,6 +33,8 @@ public class MovieTheaterServer implements Runnable {
             e.printStackTrace();
         }
     }
+
+
 
     public void run() {
         try {
