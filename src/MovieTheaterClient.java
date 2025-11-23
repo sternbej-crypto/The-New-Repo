@@ -1,8 +1,10 @@
+import java.io.*;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.io.*;
 import java.net.*;
-
+import java.time.Duration;
+import java.time.LocalTime;
 import java.util.List;
 import java.time.Clock;
 /**
@@ -19,13 +21,14 @@ public class MovieTheaterClient {
     private BufferedReader br;
     private PrintWriter pw;
     private String currentUser;
-
+    private Clock clock;
     public MovieTheaterClient() {
         this.currentUser = null;
         try {
             this.socket = new Socket("localhost", 4443);
             this.br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.pw = new PrintWriter(socket.getOutputStream());
+
         } catch (IOException e) {
             System.out.println("Error connecting to server.");
             e.printStackTrace();
@@ -264,6 +267,9 @@ public class MovieTheaterClient {
             System.out.println("Enter showtime:");
             String time = scan.nextLine().trim();
 
+            pw.println(time);
+            pw.flush();
+
             System.out.println("Enter price:");
             double price = Double.parseDouble(scan.nextLine().trim());
 
@@ -353,4 +359,6 @@ public class MovieTheaterClient {
             e.printStackTrace();
         }
     }
+
+
 }
