@@ -66,17 +66,19 @@ public class MovieTheaterServer implements Runnable {
                 }
                 while (keepGoing) {
                     System.out.printf("Welcome, %s\n", adminAccount.getUsername());
-                    //ADMIN MENU (must be done in main method so as to not declare more than one scanner)
+                    //ADMIN MENU (must be done in main method to not declare more than one scanner)
                     /*
                      * println will be used to generate a menu with different options
                      * each option will call a different method to do that task
                      */
                     System.out.println("Please select an option:\n" +
                         "1. Set hours of operation\n" +
-                        "2. Add/Modify CinemaHall\n" +
-                        "3. Lock out seats\n" +
-                        "4. Set base ticket price\n" +
-                        "5. Exit");
+                        "2. Add/Modify event\n" +
+                        "3. Mass book seats\n" +
+                        "4. Add/Modify CinemaHall\n" +
+                        "5. Lock out seats\n" +
+                        "6. Set base ticket price\n" +
+                        "7. Exit");
                     response = scan.nextLine();
                     if (response.equals("1")) {
 
@@ -87,6 +89,10 @@ public class MovieTheaterServer implements Runnable {
                     } else if (response.equals("4")) {
 
                     } else if (response.equals("5")) {
+
+                    } else if (response.equals("6")) {
+
+                    } else if (response.equals("7")) {
                         System.out.println("Logging out...");
                         keepGoing = false;
                     } else {
@@ -271,7 +277,8 @@ public class MovieTheaterServer implements Runnable {
         }
     }
 
-    private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum, String time, double price) {
+    private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum,
+                                            String time, double price) {
         try {
             Account account = accountDatabase.getAccount(username, "");
 
