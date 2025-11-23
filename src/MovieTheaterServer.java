@@ -9,18 +9,28 @@ import java.util.*;
  * Manages all account and reservation data server-side
  * Each client gets its own thread for concurrent access
  *
- * @author Jack Sternberg, Juwon Adeyiolu
+ * @author Jack Sternberg, Juwon Adeyiolu, Jade Driscoll
  * @version Nov. 21, 2025
  */
 
 
+// TODO: Add a comment before each method explaining its expected behavior(or add it in the interface!)
+
 public class MovieTheaterServer implements Runnable {
     private Socket socket;
+    private String adminCode;
     private static AccountDatabase accountDatabase;
     private static CinemaHallMovieSchedule movieSchedule;
-
+    private String openingHours;
+    private String closingHours;
+    private Clock clock;
     public MovieTheaterServer(Socket socket) {
         this.socket = socket;
+        this.clock = Clock.systemDefaultZone();
+        // Admin Code kept as a defined number for testing
+        this.adminCode = "2407";
+        this.openingHours = "";
+        this.closingHours = "";
     }
 
     public static void main(String[] args) {
@@ -159,6 +169,23 @@ public class MovieTheaterServer implements Runnable {
                     int seatNum = Integer.parseInt(parts[3]);
                     int theaterNum = Integer.parseInt(parts[4]);
                     String time = parts[5];
+                    String[] times = parts[5].split(":");
+                    int timeHour = Integer.parseInt(times[0]);
+                    int timeMinute = Integer.parseInt(times[1]);
+                    Duration duration = Duration.parse(parts[5]);
+                    long num = duration.toMillis();
+                    String[] open = this.openingHours.split(":");
+                    String[] close = this.closingHours.split(":");
+                    int openHour = Integer.parseInt(open[0]);
+                    int closeHour = Integer.parseInt(close[0]);
+                    int openMinutes = Integer.parseInt(open[1]);
+                    int closeMinutes = Integer.parseInt(close[1]);
+                    if (timeHour < openHour || timeHour > closeHour || num > System.currentTimeMillis()) {
+                        // Here is condition for invalid time. This reset may not work idk.
+                        System.out.println("Invalid time!");
+                        continue;
+                    }
+
                     double price = Double.parseDouble(parts[6]);
                     String response = reserveSeat(username, row, seatNum, theaterNum, time, price);
                     pw.println(response);
@@ -169,12 +196,28 @@ public class MovieTheaterServer implements Runnable {
                     String response = cancelReservation(username, index);
                     pw.println(response);
                     pw.flush();
+                } else if (command.equals("ADMIN")) {
+                    System.out.println("Enter admin code");
+                    String inp = parts[6];
+                    if (inp.equals("2407")) {
+                        System.out.println("Hello admin. What would you like to change today?");
+                        String ne = parts[7];
+                        if (ne.equals("CHANGE_OPENING_HOURS")) {
+                            System.out.println("Enter new opening hours: ");
+                            this.openingHours = parts[8];
+                            this.setOpeningHours(openingHours);
+                        } else if (ne.equals("CHANGE_CLOSING_HOURS")) {
+                            System.out.println("Enter new closing hours: ");
+                            this.closingHours = parts[9];
+                            this.setClosingHours(closingHours);
+                        }
+                    }
                 }
             }
 
-            br.close();
-            pw.close();
-            socket.close();
+
+        } catch (NumberFormatException e) {
+            System.out.println("This is a wrong number format");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -205,6 +248,7 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String login(String username, String password) {
         try {
             Account account = accountDatabase.getAccount(username, password);
+
             return "SUCCESS|Login successful!";
         } catch (AccountNotFoundException e) {
             return "ERROR|" + e.getMessage();
@@ -392,5 +436,43 @@ public class MovieTheaterServer implements Runnable {
         } catch (Exception e) {
             return "ERROR|" + e.getMessage();
         }
+    }
+    /**
+     * Method to set the opening hours for the cinema hall schedule.
+     * It validates the format and ensures the opening hours are before closing hours.
+     * @param openingHours a string representing the opening hours in HH:mm format
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+
+    private synchronized String setOpeningHours(String openingHours) {
+        try {
+            movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
+            //movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
+        } catch (IllegalArgumentException e) {
+            return "ERROR|" + e.getMessage();  // If the opening hours are invalid
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+        }
+        return "SUCCESS|Opening hours set to " + openingHours + " successfully!";
+    }
+
+    /**
+     * Method to set the closing hours for the cinema hall schedule.
+     * It validates the format and ensures the closing hours are after opening hours.
+     * @param closingHours a string representing the closing hours in HH:mm format
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    private synchronized String setClosingHours(String closingHours) {
+        try {
+            movieSchedule.setClosingHours(closingHours);  // Set the closing hours for the movie schedule
+            //movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
+        } catch (IllegalArgumentException e) {
+            return "ERROR|" + e.getMessage();  // If the closing hours are invalid
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+        }
+        return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
     }
 }
