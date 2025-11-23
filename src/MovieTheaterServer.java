@@ -300,4 +300,64 @@ public class MovieTheaterServer implements Runnable {
             return "ERROR|" + e.getMessage();
         }
     }
+
+    /**
+     * Method to create a new theater object
+     * @param theaterName name of the theater to create
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    private synchronized String createTheater(String theaterName) {
+        try {
+            Theater theater = new Theater(theaterName);
+            theater.writeTheaterToFile();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|" + theaterName + " created successfully!";
+    }
+
+    /**
+     * Method to create a new cinemaHall object and then add it to the list of cinemaHall Objects in the theater class
+     * @param theaterRoomNumber int value that represents the CinemaHall number
+     * @param totalRows int value that represents the number of total rows
+     * @param seatsPerRow int value that represents the seats per row
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    private synchronized String createCinemaHall(int theaterRoomNumber, int totalRows, int seatsPerRow) {
+        try {
+            Theater theater = Theater.readTheaterFromFile();
+            theater.addCinemaHall(new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow));
+            theater.writeTheaterToFile();
+
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|" + theaterRoomNumber + " created successfully!";
+    }
+
+    /**
+     * Method which deletes a specified cinemaHall if it exists
+     * @param theaterRoomNumber Cinema Hall to delete(identified by its room number)
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    private synchronized String deleteCinemaHall(int theaterRoomNumber) {
+        try {
+            Theater theater = Theater.readTheaterFromFile();
+            theater.removeCinemaHall(theaterRoomNumber);
+            theater.writeTheaterToFile();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|" + theaterRoomNumber + " deleted successfully!";
+    }
+
+
+
+
+
+
+
 }

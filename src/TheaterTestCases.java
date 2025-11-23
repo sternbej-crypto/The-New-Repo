@@ -1,5 +1,7 @@
 import java.io.File;
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +21,20 @@ public class TheaterTestCases {
     CinemaHall cinemaHall1;
     CinemaHall cinemaHall2;
     private static final String CINEMA_FILE = "CinemaHallObjects.ser";
+    private static final String THEATER_FILE= "TheaterObject.ser";
+
+    @AfterEach
+    public void cleanUp() {
+        File file = new File(THEATER_FILE);
+        File file2 = new File(CINEMA_FILE);
+        if (file.exists()) {
+            file.delete();
+        }
+        if (file2.exists()) {
+            file2.delete();
+        }
+    }
+
 
     @BeforeEach
     public void setUp() {
@@ -114,5 +130,17 @@ public class TheaterTestCases {
         assertThrows(CinemaHallNotFoundException.class,
             () -> theaterTest.cinemaHallGet(missingHall),
                 "cinemaHallGet should throw CinemaHallNotFoundException for a hall not in the file.");
+    }
+
+    @Test
+    public void testWriteAndReadTheaterObject() {
+        theaterTest.addCinemaHall(cinemaHall1);
+        theaterTest.addCinemaHall(cinemaHall2);
+        theaterTest.writeTheaterToFile();
+        Theater theaterReadTest = Theater.readTheaterFromFile();
+        CinemaHall testingCinemaHall = theaterReadTest.findCinemaHall(1);
+        assertTrue(testingCinemaHall.getTheaterRoomNumber() == 1, "The cinema hall should be Room 1.");
+
+
     }
 }

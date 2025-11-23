@@ -15,7 +15,7 @@ import java.util.ArrayList;
  *
  */
 
-public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface {
+public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface, Serializable {
 
     ArrayList<CinemaHallMovieEvent> movieEvents;
     File movieFile;
@@ -59,6 +59,13 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public CinemaHallMovieSchedule(File testFile) {
+        this.movieEvents = new ArrayList<>();
+        this.movieFile = null;
+        this.openingHours = null;
+        this.closingHours = null;
+    }
+
+    public CinemaHallMovieSchedule() {
         this.movieEvents = new ArrayList<>();
         this.movieFile = null;
         this.openingHours = null;
@@ -297,4 +304,53 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
         }
     }
+
+    /**
+     * Method which writes the entire CinemaHallMovieSchedule to the designated file. It writes the entire object
+     */
+
+    public synchronized void writeCinemaHallMovieScheduleToFile() {
+        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieSchedule.ser"); // File where schedule will be saved
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+            oos.writeObject(this); // Write the entire CinemaHallMovieSchedule object to the file
+            System.out.println("CinemaHallMovieSchedule object has been serialized and saved to file.");
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Handle file writing errors
+        }
+    }
+
+    /**
+     * Method which reads the entire CinemaHallMovieSchedule from the given file. It reads the entire object that has
+     * been written to the file
+     */
+
+    public static CinemaHallMovieSchedule readCinemaHallMovieScheduleFromFile() {
+        try (FileInputStream fis = new FileInputStream("CinemaHallMovieSchedule.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+            CinemaHallMovieSchedule scheduleToReturn = (CinemaHallMovieSchedule) ois.readObject();
+            System.out.println("CinemaHallMovieSchedule object has been deserialized and loaded from file successfully.");
+            return scheduleToReturn;
+
+        } catch (FileNotFoundException e) {
+            // Log the exception: file doesn't exist
+            System.err.println("Error: CinemaHallMovieSchedule.ser file not found.");
+            e.printStackTrace();
+        } catch (EOFException e) {
+            // Log that the file is empty or malformed
+            System.err.println("Reached the end of the file or file is empty.");
+            e.printStackTrace();
+        } catch (IOException | ClassNotFoundException e) {
+            // Handle other errors (e.g., corrupted file or class not found)
+            System.err.println("Error reading the CinemaHallMovieSchedule object from the file.");
+            e.printStackTrace();
+        }
+        return null;  // Return null if there's an error reading the file
+    }
+
+
+
+
+
 }
