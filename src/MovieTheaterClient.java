@@ -1,4 +1,3 @@
-import java.io.*;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.io.*;
@@ -7,108 +6,59 @@ import java.net.*;
 import java.util.List;
 import java.time.Clock;
 /**
- * MovieTheaterClient*
- * Client-side main movie theater reservations
- * Handles account creation, login, deletion, seat reservations, and payment processing
+ * Client-side interface for theater reservations
+ * Connects to server to handle account management, seat bookings, and reservations
+ * All data stored on server; just sends/receives commands.
  *
- * @author Juwon Adeyiolu, L27
- * @version Nov. 9, 2025
+ * @author Juwon Adeyiolu
+ * @version Nov. 21, 2025
  */
 
-public class MovieTheaterClient implements MovieTheaterClientInterface {
-    private static final int PORT = 443;
-    private static final String SERVER_IP = "localhost";
-
+public class MovieTheaterClient {
     private Socket socket;
-    private BufferedReader serverIn;
-    private PrintWriter serverOut;
+    private BufferedReader br;
+    private PrintWriter pw;
+    private String currentUser;
 
-    private String currentUserUsername;
-    private String currentUserPassword;
-
-    private CinemaHallMovieSchedule movieSchedule;
-    private Payment paymentValidator;
-    private Account currentUser;
-    private Reservation reserve;
-    private Seat seat;
-    private AccountDatabase accountDatabase;
-    private List<Reservation> reservations;
-    private Clock clock;
     public MovieTheaterClient() {
-        try {
-            this.currentUserUsername = null;
-            this.currentUserPassword = null;
-        this.accountDatabase = new AccountDatabase("accounts.txt");
-        this.paymentValidator = new Payment();
         this.currentUser = null;
-        this.reserve = null;
-        this.reservations = new ArrayList<>();
-
-            ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
-            this.movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
-
-            this.socket = new Socket(SERVER_IP, PORT);
-            this.serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.serverOut = new PrintWriter(socket.getOutputStream(), true);
-
+        try {
+            this.socket = new Socket("localhost", 4443);
+            this.br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            this.pw = new PrintWriter(socket.getOutputStream());
         } catch (IOException e) {
-            System.err.println("Could not connect to server on " + SERVER_IP + ":" + PORT);
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error connecting to server.");
+            e.printStackTrace();
         }
-        ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
-        this.movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
-        this.seat = null;
-        this.clock = Clock.systemDefaultZone();
     }
 
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
-
-        // Can we keep this or not? I just saw that the server was the class that needed Thread implementation instead of Client.
-        while (true) {
-
-            Thread cl = new Thread();
-            cl.start();
-            if (!cl.isAlive()) {
-                return;
-            }
-        }
-
-
-
-
-
+        MovieTheaterClient client = new MovieTheaterClient();
+        client.run(scan);
+        scan.close();
     }
 
     public void run(Scanner scan) {
-        MovieTheaterClient movieTheaterClient = new MovieTheaterClient();
         System.out.println("Welcome to Cinema Hall Reservation");
         boolean running = true;
 
+        // Main loop - show login or main menu based on login status
         while (running) {
-            if (currentUserUsername == null) { // Not logged in - show login menu
+            if (currentUser == null) {
                 running = showLoginMenu(scan);
-            } else { // Logged in
+            } else {
                 running = showMainMenu(scan);
             }
         }
 
-        // Close connections on exit
-        try {
-            if (socket != null && !socket.isClosed()) {
-                serverOut.println("EXIT");
-                socket.close();
-            }
-        } catch (IOException e) {
-            System.err.println("Error closing connection: " + e.getMessage());
-        }
-
         System.out.println("\nThank you for using Cinema Hall Reservations!");
+        try {
+            socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
-
-    //Menu Methods
-
-    //Display login menu for users who aren't logged in
 
     private boolean showLoginMenu(Scanner scan) {
         System.out.println("\nLogin Menu");
@@ -135,9 +85,8 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
         return true;
     }
 
-    //Display main menu for logged-in users
     private boolean showMainMenu(Scanner scan) {
-        System.out.println("Welcome, " + currentUserUsername + "!");
+        System.out.println("Welcome, " + currentUser + "!");
         System.out.println("1. View Movie Schedule");
         System.out.println("2. Reserve Seats");
         System.out.println("3. View My Reservations");
@@ -176,84 +125,39 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
         return true;
     }
 
-    //Account Management
-
-    // Create a new user account
     private void createAccount(Scanner scan) {
         System.out.println("\nCreate Account");
 
+        System.out.println("Enter username:");
+        String username = scan.nextLine().trim();
 
+        System.out.println("Enter password:");
+        String password = scan.nextLine().trim();
 
-
-            System.out.println("Enter username: ");
-            String username = scan.nextLine().trim();
-            serverOut.println(username + "\n");
-            serverOut.flush();
-            try {
-                //accountDatabase.getAccount(username, "");
-
-                String in = serverIn.readLine();
-                if (in.charAt(0) == 'N') {
-                    System.out.println("Username already exists.");
-                    return;
-                }
-            } catch (AccountNotFoundException e) {
-                // username doesn't exist
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-
-            System.out.print("Enter password: ");
-            String password = scan.nextLine().trim();
-            serverOut.println(password + "\n");
-            serverOut.flush();
-            try {
-                //accountDatabase.getAccount(username, "");
-                String in = serverIn.readLine();
-                if (in.charAt(0) == 'N') {
-                    System.out.println("Password already exists.");
-                    return;
-                }
-            } catch (AccountNotFoundException e) {
-                // username doesn't exist
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            if (username.isEmpty() || password.isEmpty()) {
-                System.out.println("Error: Username and password cannot be empty.");
-                return;
-            }
+        if (username.isEmpty() || password.isEmpty()) {
+            System.out.println("Error: Username and password cannot be empty.");
+            return;
+        }
 
         try {
-            serverOut.println("CREATE_ACCOUNT");
-            serverOut.println(username);
-            serverOut.println(password);
-            //Create new account
-            // Problem: In Account constructor, it will create a default Account with a blank username and password with these parameters.
-            // Add more parameters for reservation
-            Account newAccount = new Account(username, password, reservations);
-            String send = newAccount.toString();
-            serverOut.println(send + "\n");
-            serverOut.flush();
-            accountDatabase.getAccounts().add(newAccount);
+            // Send create account request to server
+            pw.println("CREATE_ACCOUNT|" + username + "|" + password);
+            pw.flush();
 
-            String response = serverIn.readLine();
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
 
-            if (response != null && response.startsWith("SUCCESS")) {
-                System.out.println("Account created successfully!");
+            if (parts[0].equals("SUCCESS")) {
+                System.out.println(parts[1]);
             } else {
-                System.out.println("Error: Failed to create account on server. " + response);
+                System.out.println(parts[1]);
             }
-
         } catch (IOException e) {
-            System.out.println(e.getMessage());
-
-        } catch (Exception e) {
+            System.out.println("Error communicating with server.");
             e.printStackTrace();
         }
     }
 
-    //Login to Existing account
     private void login(Scanner scan) {
         System.out.println("\nLogin");
 
@@ -264,243 +168,189 @@ public class MovieTheaterClient implements MovieTheaterClientInterface {
         String password = scan.nextLine().trim();
 
         try {
-            serverOut.println("LOGIN");
-            serverOut.println(username);
-            serverOut.println(password);
+            // Send login request to server
+            pw.println("LOGIN|" + username + "|" + password);
+            pw.flush();
 
-            String response = serverIn.readLine();
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
 
-            if (response != null && response.startsWith("SUCCESS")) {
-                currentUserUsername = username;
-                currentUserPassword = password;
-                System.out.println("Login successful!");
+            if (parts[0].equals("SUCCESS")) {
+                currentUser = username;
+                System.out.println(parts[1]);
             } else {
-                System.out.println("Login failed: " + (response != null ? response : "No response from server."));
-                currentUserUsername = null;
-                currentUserPassword = null;
+                System.out.println(parts[1]);
             }
         } catch (IOException e) {
-            System.out.println(e.getMessage());
-            currentUserUsername = null;
-            currentUserPassword = null;
+            System.out.println("Error communicating with server.");
+            e.printStackTrace();
         }
     }
 
-    //logout current user
     private void logout() {
         System.out.println("Logging out...");
-        currentUserUsername = null;
-        currentUserPassword = null;
+        currentUser = null;
         System.out.println("Logged out successfully.");
     }
 
-    //Delete the user's account
     private void deleteAccount(Scanner scan) {
+        System.out.println("\nDelete Account");
+        System.out.println("Warning: This action cannot be undone!");
+        System.out.println("Are you sure you want to delete your account? (y/n):");
 
+        String confirmation = scan.nextLine().trim().toLowerCase();
 
+        if (confirmation.equals("n")) {
+            System.out.println("Account deletion cancelled.");
+            return;
+        }
 
-            System.out.println("\nDelete Account");
-            System.out.println("Warning: This action cannot be undone!");
-            System.out.print("Are you sure you want to delete your account? (y/n): ");
+        System.out.println("Enter your password to confirm:");
+        String password = scan.nextLine().trim();
 
-            String confirmation = scan.nextLine().trim().toLowerCase();
+        try {
+            // Request to delete account
+            pw.println("DELETE_ACCOUNT|" + currentUser + "|" + password);
+            pw.flush();
 
-            if (confirmation.equals("n")) {
-                System.out.println("Account deletion cancelled.");
-                return;
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            if (parts[0].equals("SUCCESS")) {
+                System.out.println(parts[1]);
+                currentUser = null;
+            } else {
+                System.out.println(parts[1]);
             }
-
-
-
-
-
-            try {
-                serverOut.println("DELETE_ACCOUNT");
-                serverOut.println(currentUserUsername);
-
-                System.out.print("Enter your password to confirm: ");
-                String password = scan.nextLine().trim();
-                serverOut.write(password + "\n");
-                serverOut.flush();
-                String res = serverIn.readLine();
-                if (res.equals("n")) {
-                    if (!password.equals(currentUser.getPassword())) {
-                        System.out.println("Incorrect password. Account deletion cancelled.");
-                        return;
-                    }
-                }
-                try {
-                    accountDatabase.deleteAccount(currentUser);
-                    accountDatabase.toFile("accounts.txt");
-
-                    String response = serverIn.readLine();
-
-                    if (response != null && response.startsWith("SUCCESS")) {
-                        System.out.println("Account deleted successfully.");
-                        currentUserUsername = null;
-                        currentUserPassword = null;
-                    } else {
-                        System.out.println("Account deletion failed on server: " + (response != null ? response : "No response."));
-                    }
-                } catch (IOException e) {
-                    System.out.println("Communication error with server: " + e.getMessage());
-
-                } catch (AccountNotFoundException e) {
-                    System.out.println(e.getMessage());
-
-                }
-
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
-
+        } catch (IOException e) {
+            System.out.println("Error communicating with server.");
+            e.printStackTrace();
+        }
     }
 
-    //Movie and Reservation Management
+    private void viewMovieSchedule() {
+        try {
+            // Request for movie schedule
+            pw.println("VIEW_SCHEDULE");
+            pw.flush();
 
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
 
-    public void viewMovieSchedule() {
-        ArrayList<CinemaHallMovieEvent> even = this.movieSchedule.getMovieEvents();
-        for (int i = 0; i < even.size(); i++) {
-            System.out.println(even.get(i).toString());
+            if (parts[0].equals("EMPTY")) {
+                System.out.println(parts[1]);
+            } else if (parts[0].equals("SCHEDULE")) {
+                for (int i = 1; i < parts.length; i++) {
+                    System.out.println(parts[i]);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error communicating with server.");
+            e.printStackTrace();
         }
     }
 
     private void reserveSeats(Scanner scan) {
-//        try {
-//            System.out.println("Enter the theater room");
-//            int theaterRoom = scan.nextInt();
-//            scan.nextLine();
-//            System.out.println("Enter row and row index of seat you would like to book");
-//            String row = scan.nextLine().trim();
-//            int rowIndex = scan.nextInt() - 1;
-//            scan.nextLine();
-//            int ro = Integer.parseInt(row);
-//            seat = new Seat(row, rowIndex, ro, theaterRoom);
-//            System.out.println("Enter a time");
-//            String time = scan.nextLine().trim();
-//            System.out.println("Are you a child, senior, or adult?");
-//            String price = scan.nextLine().trim();
-//            double p = Double.parseDouble(price);
-//
-//            reserve = new Reservation(seat, time, p);
-//            reservations.add(reserve);
-//        } catch (NumberFormatException e) {
-//            System.out.println(e.getMessage());
-//        }
-
         try {
+            System.out.println("Enter the theater room:");
+            int theaterRoom = Integer.parseInt(scan.nextLine().trim());
 
+            System.out.println("Enter row:");
+            String row = scan.nextLine().trim();
 
-            boolean good = true;
-            do {
-                System.out.println("Enter a movie");
-                String movieName = scan.nextLine().trim();
-                ArrayList<CinemaHallMovieEvent> even = this.movieSchedule.getMovieEvents();
-                for (int i = 0; i < even.size(); i++) {
-                    if (movieName.equals(even.get(i).getMovieName())) {
-                        System.out.println("Error in finding the movie you want");
-                        good = false;
-                    }
-                }
-                if (!good) {
-                    continue;
-                }
-                System.out.println("Enter the theater room");
-                int theaterRoom = scan.nextInt();
-                scan.nextLine();
-                System.out.println("Enter row and row index of seat you would like to book");
-                String row = scan.nextLine().trim();
-                int rowIndex = scan.nextInt() - 1;
-                scan.nextLine();
-                int ro = Integer.parseInt(row);
-                seat = new Seat(row, rowIndex, ro, theaterRoom);
-                if (seat.isLockedOut()) {
-                    System.out.println("Seat has already been locked.");
-                    continue;
-                } else {
-                    seat.setLockedOut(true);
-                }
-                System.out.println("Enter a time");
-                String time = scan.nextLine().trim();
-                serverOut.write(time + "\n");
-                serverOut.flush();
-                String accept = serverIn.readLine();
-                if (accept.equals("X")) {
-                    System.out.println("Time for this movie has already passed");
-                    continue;
+            System.out.println("Enter seat number:");
+            int seatNum = Integer.parseInt(scan.nextLine().trim());
 
-                }
-                System.out.println("Are you a child, senior, or adult?");
-                String price = scan.nextLine().trim();
-                double p = Double.parseDouble(price);
+            System.out.println("Enter showtime:");
+            String time = scan.nextLine().trim();
 
-                reserve = new Reservation(seat, time, p);
-                reservations.add(reserve);
-                good = false;
-            } while (good);
+            System.out.println("Enter price:");
+            double price = Double.parseDouble(scan.nextLine().trim());
+
+            // Send reservation request to server
+            pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" + theaterRoom + "|" + time + "|" + price);
+            pw.flush();
+
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            System.out.println(parts[1]);
         } catch (NumberFormatException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Please enter valid numbers.");
         } catch (IOException e) {
+            System.out.println("Error communicating with server.");
             e.printStackTrace();
         }
-
-    }
-
-    private void cancelPendingReservations(CinemaHallReservations hall, ArrayList<Reservation> reservations) {
-        for (Reservation r : reservations) {
-            try {
-                hall.cancelBooking(r.getSeat().getRow(), r.getSeat().getSeatNumber());
-            } catch (Exception e) {
-                // ignore for now
-            }
-        }
-        System.out.println("All pending reservations have been cancelled.");
     }
 
     private void viewMyReservations() {
+        System.out.println("\nMy Reservations");
+
         try {
-            serverOut.println("VIEW_RESERVATIONS");
-            serverOut.println(currentUserUsername);
-            String line;
-            System.out.println("\nMy Reservations");
-            while (!(line = serverIn.readLine()).equals("END_RESERVATIONS")) {
-                System.out.println(line);
+            // User's reservations Request
+            pw.println("VIEW_RESERVATIONS|" + currentUser);
+            pw.flush();
+
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            if (parts[0].equals("EMPTY")) {
+                System.out.println(parts[1]);
+                return;
+            }
+
+            // Parse and display each reservation
+            if (parts[0].equals("RESERVATIONS")) {
+                for (int i = 1; i < parts.length; i++) {
+                    String[] reservationData = parts[i].split(",");
+                    String row = reservationData[0];
+                    int seatNum = Integer.parseInt(reservationData[1]);
+                    int theaterNum = Integer.parseInt(reservationData[2]);
+                    String time = reservationData[3];
+                    double price = Double.parseDouble(reservationData[4]);
+
+                    System.out.printf("%d. Seat %s%d - %s - Theater %d - $%.2f%n",
+                            i, row, seatNum, time, theaterNum, price);
+                }
             }
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error communicating with server.");
+            e.printStackTrace();
         }
     }
 
     private void cancelReservation(Scanner scan) {
         System.out.println("\nCancel Reservation");
-        System.out.print("Enter Reservation ID/Index to cancel: ");
-        String reservationId = scan.nextLine().trim();
 
-        if (reservationId.isEmpty()) {
-            System.out.println("Error: Must enter a reservation ID.");
-            return;
-        }
+        viewMyReservations();
+
+        System.out.println("\nSelect reservation to cancel (enter number):");
+        int choice;
 
         try {
-            serverOut.println("CANCEL_RESERVATION");
-            serverOut.println(currentUserUsername);
-            serverOut.println(reservationId);
+            choice = Integer.parseInt(scan.nextLine().trim());
 
-            String response = serverIn.readLine();
-            if (response != null && response.startsWith("SUCCESS")) {
-                System.out.println(response);
-            } else {
-                if (response == null) {
-                System.out.println("Cancellation failed");
-                } else {
-                System.out.println("Cancellation failed: " + response);
-                }
+            System.out.println("Are you sure you want to cancel this reservation? (y/n):");
+            String confirmation = scan.nextLine().trim().toLowerCase();
+
+            if (confirmation.equals("n")) {
+                System.out.println("Cancellation aborted.");
+                return;
             }
+
+            // Send cancel request to server
+            pw.println("CANCEL_RESERVATION|" + currentUser + "|" + (choice - 1));
+            pw.flush();
+
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            System.out.println(parts[1]);
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.");
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error communicating with server.");
+            e.printStackTrace();
         }
     }
-
-
 }

@@ -54,7 +54,6 @@ public class CinemaHallMovieEventTestCases {
                 , "Method should throw SeatUnavailableException");
     }
 
-
     @Test
     public void testReservationMethodSuccess() throws SeatUnavailableException, SeatNotFoundException {
         // Test to ensure reservations fo valid seats is successful and that available seats decreases properly

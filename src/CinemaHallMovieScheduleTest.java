@@ -89,7 +89,7 @@ public class CinemaHallMovieScheduleTest {
                         .findCinemaHallMovieEvent("Jade's Memes", "NOT A REAL DATE",
                                 "NOT A REAL TIME", 3),
                 "Make sure that CinemaHallMovieEvent is " +
-                "throwing the right Exception(CinemaHallEventNotFoundException)!");
+                        "throwing the right Exception(CinemaHallEventNotFoundException)!");
     }
 
     @Test

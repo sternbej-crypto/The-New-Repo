@@ -1,0 +1,126 @@
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+import java.io.*;
+import java.net.Socket;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+/**
+ * ServerTestCases
+ *
+ * Test cases for MovieTheaterServer
+ * Starts the server main on its own within the @beforeclass on a seperate thread to run tests on the server
+ * If the server class is already running or is run while the test cases are running, it will result in a binding error
+ *
+ * @author Jacob Young, L27
+ *
+ * @version Nov. 22, 2025
+ */
+
+public class ServerTestCases {
+
+    private static ByteArrayOutputStream serverOutput;
+
+    private static final int SERVER_PORT = 4443;
+
+    @BeforeClass
+    public static void startServer() throws Exception {
+
+        // Capture server output
+        serverOutput = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(serverOutput));
+
+        // Start server on a separate thread
+        Thread serverThread = new Thread(() -> {
+            try {
+                MovieTheaterServer.main(new String[]{});
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+        serverThread.setDaemon(true);
+        // According to Java documentation setting the serverThread to Daemon to true allows JVM to exit even if the
+        // thread is running
+        serverThread.start();
+
+        // Give the server time to bind to port 4443
+        Thread.sleep(1000);
+    }
+
+    @AfterClass
+    public static void cleanup() {
+        // Restore stdout after tests to its default behavior
+        System.setOut(System.out);
+    }
+
+    private String getCapturedOutput() {
+        return serverOutput.toString();
+    }
+
+    @Test
+    public void testServerStarts() {
+        String output = getCapturedOutput();
+
+        // Only check for substring is correct
+        assertTrue(
+                output.contains("Server started on port " + SERVER_PORT)
+        );
+    }
+
+    @Test
+    public void testServerHandlesClientRequest() throws Exception {
+        // Test to ensure that the server is receiving requests from the client, specifically commands such as
+        // requests to view schedule
+        Socket clientSocket = new Socket("localhost", SERVER_PORT);
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+        PrintWriter pw = new PrintWriter(clientSocket.getOutputStream(), true);
+
+        // send request to server to view schedule
+        pw.println("VIEW_SCHEDULE");
+
+        // get response
+        String response = br.readLine();
+
+        // Response should contain an empty schedule as schedule file does not have any assigned/created schedules yet
+        assertEquals("EMPTY|No movies scheduled.", response);
+
+        br.close();
+        pw.close();
+        clientSocket.close();
+    }
+
+    @Test
+    public void createAccountDeleteAccountTest() throws Exception {
+        // Test to ensure that the creating and deleting account works as intended
+
+        // Connect to the running server
+        Socket clientSocket = new Socket("localhost", SERVER_PORT);
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+        PrintWriter pw = new PrintWriter(clientSocket.getOutputStream(), true);
+
+        //Attempt to create a test account
+        pw.println("CREATE_ACCOUNT|testuser|testpass");
+        String createResponse = br.readLine();
+        System.out.println("Create account response: " + createResponse);
+
+        assertEquals("SUCCESS|Account created successfully!", createResponse);
+
+        pw.println("DELETE_ACCOUNT|testuser|testpass");
+
+        String deleteResponse = br.readLine();
+        System.out.println("Delete account response: " + deleteResponse);
+
+        assertEquals("SUCCESS|Account deleted successfully.", deleteResponse);
+
+        br.close();
+        pw.close();
+        clientSocket.close();
+    }
+
+
+}
