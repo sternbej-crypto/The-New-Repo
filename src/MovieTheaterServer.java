@@ -1,6 +1,6 @@
 import java.io.*;
 import java.net.*;
-import java.util.ArrayList;
+import java.util.*;
 
 /**
  * MovieTheaterServer
@@ -28,11 +28,33 @@ public class MovieTheaterServer implements Runnable {
         accountDatabase = new AccountDatabase("accounts.txt");
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
         movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
-
         try {
+            Scanner scan = new Scanner(System.in);
             ServerSocket serverSocket = new ServerSocket(4443);
             System.out.println("Server started on port 4443");
+            System.out.println("Would you like to access the admin menu?");
+            String response = scan.nextLine();
+            if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
+                Account adminAccount;
+                boolean keepGoing = true;
+                do {
+                    //Login
+                    boolean validLogin = true;
+                    do {
+                        System.out.println("Username:");
+                        String username = scan.nextLine();
+                        System.out.println("Password:");
+                        String password = scan.nextLine();
 
+                    } while (!validLogin);
+
+                    //ADMIN MENU (must be done in main method so as to not declare more than one scanner)
+                    /*
+                     * println will be used to generate a menu with different options
+                     * each option will call a different method to do that task
+                     */
+                } while (keepGoing);
+            }
             // Keep accepting new clients forever
             while (true) {
                 Socket clientSocket = serverSocket.accept();
