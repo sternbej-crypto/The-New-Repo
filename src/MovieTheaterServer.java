@@ -14,6 +14,8 @@ import java.util.ArrayList;
  */
 
 
+// TODO: Add a comment before each method explaining its expected behavior(or add it in the interface!)
+
 public class MovieTheaterServer implements Runnable {
     private Socket socket;
     private static AccountDatabase accountDatabase;
