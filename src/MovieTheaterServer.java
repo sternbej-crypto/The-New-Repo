@@ -9,7 +9,7 @@ import java.util.*;
  * Manages all account and reservation data server-side
  * Each client gets its own thread for concurrent access
  *
- * @author Jack Sternberg, Juwon Adeyiolu
+ * @author Jack Sternberg, Juwon Adeyiolu, Jade Driscoll
  * @version Nov. 21, 2025
  */
 
