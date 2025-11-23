@@ -1,26 +1,49 @@
 import java.io.*;
 import java.net.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
+
+/**
+ * CS 18000 MovieTheaterServer.java for Team Project
+ * Handles all the data inputted by the client for their account credentials, movie events choices, and theater hall instances
+ * @author Jack Sternberg sternbej-crypto, Email: sternbej@purdue.edu
+ * @version November 21, 2025
+ */
+
 
 /**
  * MovieTheaterServer
- * <p>
+ *
  * Handles multiple client connections for movie theater reservations
  * Manages all account and reservation data server-side
  * Each client gets its own thread for concurrent access
  *
- * @author Jack Sternberg, Juwon Adeyiolu, Jade Driscoll
+ * @author Jack Sternberg, Juwon Adeyiolu
  * @version Nov. 21, 2025
  */
 
 
+// TODO: Add a comment before each method explaining its expected behavior(or add it in the interface!)
+
 public class MovieTheaterServer implements Runnable {
     private Socket socket;
+    private String adminCode;
     private static AccountDatabase accountDatabase;
     private static CinemaHallMovieSchedule movieSchedule;
-
+    private String openingHours;
+    private String closingHours;
+    private Clock clock;
     public MovieTheaterServer(Socket socket) {
         this.socket = socket;
+        this.clock = Clock.systemDefaultZone();
+        // Admin Code kept as a defined number for testing
+        this.adminCode = "2407";
+        this.openingHours = "";
+        this.closingHours = "";
     }
 
     public static void main(String[] args) {
@@ -28,80 +51,12 @@ public class MovieTheaterServer implements Runnable {
         accountDatabase = new AccountDatabase("accounts.txt");
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
         movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
+
         try {
-            Scanner scan = new Scanner(System.in);
             ServerSocket serverSocket = new ServerSocket(4443);
             System.out.println("Server started on port 4443");
-            System.out.println("Would you like to access the admin menu?");
-            String response = scan.nextLine();
-            if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
-                Account adminAccount = null;
-                boolean keepGoing = true;
-                //Login
-                boolean validLogin = true;
-                do {
-                    System.out.println("Username:");
-                    String username = scan.nextLine();
-                    System.out.println("Password:");
-                    String password = scan.nextLine();
-                    if (!accountDatabase.isLoginValid(username, password)) {
-                        validLogin = false;
-                        System.out.println("Invalid username or password!");
-                    } else {
-                        adminAccount = accountDatabase.getAccount(username, password);
-                        break;
-                    }
-                } while (!validLogin);
-                if (!adminAccount.isAdmin()) {
-                    System.out.println(adminAccount.getUsername() + " is not an admin. Give admin privileges?" +
-                        "\n1. Yes\n2. No, log out");
-                    response = scan.nextLine();
-                    if (response.equalsIgnoreCase("1")) {
-                        adminAccount.setAdmin(true);
-                        accountDatabase.toFile("accounts.txt");
-                    } else {
-                        System.out.println("Logging out of admin menu...");
-                        keepGoing = false;
-                    }
-                }
-                while (keepGoing) {
-                    System.out.printf("Welcome, %s\n", adminAccount.getUsername());
-                    //ADMIN MENU (must be done in main method to not declare more than one scanner)
-                    /*
-                     * println will be used to generate a menu with different options
-                     * each option will call a different method to do that task
-                     */
-                    System.out.println("Please select an option:\n" +
-                        "1. Set hours of operation\n" +
-                        "2. Add/Modify event\n" +
-                        "3. Mass book seats\n" +
-                        "4. Add/Modify CinemaHall\n" +
-                        "5. Lock out seats\n" +
-                        "6. Set base ticket price\n" +
-                        "7. Exit");
-                    response = scan.nextLine();
-                    if (response.equals("1")) {
 
-                    } else if (response.equals("2")) {
-
-                    } else if (response.equals("3")) {
-
-                    } else if (response.equals("4")) {
-
-                    } else if (response.equals("5")) {
-
-                    } else if (response.equals("6")) {
-
-                    } else if (response.equals("7")) {
-                        System.out.println("Logging out...");
-                        keepGoing = false;
-                    } else {
-                        System.out.println("Invalid input.");
-                    }
-                }
-            }
             // Keep accepting new clients forever
-            System.out.println("Server is ready to accept clients.");
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("New client connected");
@@ -159,6 +114,23 @@ public class MovieTheaterServer implements Runnable {
                     int seatNum = Integer.parseInt(parts[3]);
                     int theaterNum = Integer.parseInt(parts[4]);
                     String time = parts[5];
+                    String[] times = parts[5].split(":");
+                    int timeHour = Integer.parseInt(times[0]);
+                    int timeMinute = Integer.parseInt(times[1]);
+                    Duration duration = Duration.parse(parts[5]);
+                    long num = duration.toMillis();
+                    String[] open = this.openingHours.split(":");
+                    String[] close = this.closingHours.split(":");
+                    int openHour = Integer.parseInt(open[0]);
+                    int closeHour = Integer.parseInt(close[0]);
+                    int openMinutes = Integer.parseInt(open[1]);
+                    int closeMinutes = Integer.parseInt(close[1]);
+                    if (timeHour < openHour || timeHour > closeHour || num > System.currentTimeMillis()) {
+                        // Here is condition for invalid time. This reset may not work idk.
+                        System.out.println("Invalid time!");
+                        continue;
+                    }
+
                     double price = Double.parseDouble(parts[6]);
                     String response = reserveSeat(username, row, seatNum, theaterNum, time, price);
                     pw.println(response);
@@ -169,12 +141,28 @@ public class MovieTheaterServer implements Runnable {
                     String response = cancelReservation(username, index);
                     pw.println(response);
                     pw.flush();
+                } else if (command.equals("ADMIN")) {
+                    System.out.println("Enter admin code");
+                    String inp = parts[6];
+                    if (inp.equals("2407")) {
+                        System.out.println("Hello admin. What would you like to change today?");
+                        String ne = parts[7];
+                        if (ne.equals("CHANGE_OPENING_HOURS")) {
+                            System.out.println("Enter new opening hours: ");
+                            this.openingHours = parts[8];
+                            this.setOpeningHours(openingHours);
+                        } else if (ne.equals("CHANGE_CLOSING_HOURS")) {
+                            System.out.println("Enter new closing hours: ");
+                            this.closingHours = parts[9];
+                            this.setClosingHours(closingHours);
+                        }
+                    }
                 }
             }
 
-            br.close();
-            pw.close();
-            socket.close();
+
+        } catch (NumberFormatException e) {
+            System.out.println("This is a wrong number format");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -205,6 +193,7 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String login(String username, String password) {
         try {
             Account account = accountDatabase.getAccount(username, password);
+
             return "SUCCESS|Login successful!";
         } catch (AccountNotFoundException e) {
             return "ERROR|" + e.getMessage();
@@ -250,8 +239,8 @@ public class MovieTheaterServer implements Runnable {
             ArrayList<Reservation> reservations = new ArrayList<>();
             if (reservationsObj instanceof ArrayList) {
                 reservations = (ArrayList<Reservation>) reservationsObj;
-            } else if (reservationsObj instanceof List) {
-                for (Object obj : ((List) reservationsObj)) {
+            } else if (reservationsObj instanceof java.util.List) {
+                for (Object obj : ((java.util.List) reservationsObj)) {
                     reservations.add((Reservation) obj);
                 }
             }
@@ -277,8 +266,7 @@ public class MovieTheaterServer implements Runnable {
         }
     }
 
-    private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum,
-                                            String time, double price) {
+    private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum, String time, double price) {
         try {
             Account account = accountDatabase.getAccount(username, "");
 
@@ -310,8 +298,8 @@ public class MovieTheaterServer implements Runnable {
 
             // Add reservation to account's list
             Object reservationsObj = account.getReservations();
-            if (reservationsObj instanceof List) {
-                ((List<Reservation>) reservationsObj).add(reservation);
+            if (reservationsObj instanceof java.util.List) {
+                ((java.util.List<Reservation>) reservationsObj).add(reservation);
             }
 
             // Save everything to files
@@ -343,8 +331,8 @@ public class MovieTheaterServer implements Runnable {
             ArrayList<Reservation> reservations = new ArrayList<>();
             if (reservationsObj instanceof ArrayList) {
                 reservations = (ArrayList<Reservation>) reservationsObj;
-            } else if (reservationsObj instanceof List) {
-                for (Object obj : ((List) reservationsObj)) {
+            } else if (reservationsObj instanceof java.util.List) {
+                for (Object obj : ((java.util.List) reservationsObj)) {
                     reservations.add((Reservation) obj);
                 }
             }
@@ -359,7 +347,7 @@ public class MovieTheaterServer implements Runnable {
             CinemaHallMovieEvent matchingEvent = null;
             for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
                 if (event.getTheaterNumber() == toCancel.getSeat().getTheaterRoomNumber() &&
-                    event.getStartTime().equals(toCancel.getTime())) {
+                        event.getStartTime().equals(toCancel.getTime())) {
                     matchingEvent = event;
                     break;
                 }
@@ -374,8 +362,8 @@ public class MovieTheaterServer implements Runnable {
             hall.cancelBooking(toCancel.getSeat().getRow(), toCancel.getSeat().getSeatNumber());
 
             // Remove from account's reservation list
-            if (reservationsObj instanceof List) {
-                ((List<Reservation>) reservationsObj).remove(index);
+            if (reservationsObj instanceof java.util.List) {
+                ((java.util.List<Reservation>) reservationsObj).remove(index);
             }
 
             // Save changes
@@ -392,5 +380,43 @@ public class MovieTheaterServer implements Runnable {
         } catch (Exception e) {
             return "ERROR|" + e.getMessage();
         }
+    }
+    /**
+     * Method to set the opening hours for the cinema hall schedule.
+     * It validates the format and ensures the opening hours are before closing hours.
+     * @param openingHours a string representing the opening hours in HH:mm format
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+
+    private synchronized String setOpeningHours(String openingHours) {
+        try {
+            movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
+            //movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
+        } catch (IllegalArgumentException e) {
+            return "ERROR|" + e.getMessage();  // If the opening hours are invalid
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+        }
+        return "SUCCESS|Opening hours set to " + openingHours + " successfully!";
+    }
+
+    /**
+     * Method to set the closing hours for the cinema hall schedule.
+     * It validates the format and ensures the closing hours are after opening hours.
+     * @param closingHours a string representing the closing hours in HH:mm format
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    private synchronized String setClosingHours(String closingHours) {
+        try {
+            movieSchedule.setClosingHours(closingHours);  // Set the closing hours for the movie schedule
+            //movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
+        } catch (IllegalArgumentException e) {
+            return "ERROR|" + e.getMessage();  // If the closing hours are invalid
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+        }
+        return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
     }
 }

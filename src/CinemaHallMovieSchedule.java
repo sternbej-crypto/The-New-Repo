@@ -76,7 +76,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> events, File movieFile) {
-        this.movieEvents = new ArrayList<>();
+        this.movieEvents = events;
         this.movieFile = movieFile;
     }
 
