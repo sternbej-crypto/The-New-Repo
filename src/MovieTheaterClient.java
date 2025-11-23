@@ -2,7 +2,14 @@ import java.util.Scanner;
 import java.io.*;
 import java.net.*;
 
-// TODO: Add javadocs
+/**
+ * Client-side interface for theater reservations
+ * Connects to server to handle account management, seat bookings, and reservations
+ * All data stored on server; just sends/receives commands.
+ *
+ * @author Juwon Adeyiolu
+ * @version Nov. 21, 2025
+ */
 
 public class MovieTheaterClient {
     private Socket socket;
@@ -33,6 +40,7 @@ public class MovieTheaterClient {
         System.out.println("Welcome to Cinema Hall Reservation");
         boolean running = true;
 
+        // Main loop - show login or main menu based on login status
         while (running) {
             if (currentUser == null) {
                 running = showLoginMenu(scan);
@@ -129,6 +137,7 @@ public class MovieTheaterClient {
         }
 
         try {
+            // Send create account request to server
             pw.println("CREATE_ACCOUNT|" + username + "|" + password);
             pw.flush();
 
@@ -156,6 +165,7 @@ public class MovieTheaterClient {
         String password = scan.nextLine().trim();
 
         try {
+            // Send login request to server
             pw.println("LOGIN|" + username + "|" + password);
             pw.flush();
 
@@ -196,6 +206,7 @@ public class MovieTheaterClient {
         String password = scan.nextLine().trim();
 
         try {
+            // Request to delete account
             pw.println("DELETE_ACCOUNT|" + currentUser + "|" + password);
             pw.flush();
 
@@ -216,6 +227,7 @@ public class MovieTheaterClient {
 
     private void viewMovieSchedule() {
         try {
+            // Request for movie schedule
             pw.println("VIEW_SCHEDULE");
             pw.flush();
 
@@ -252,6 +264,7 @@ public class MovieTheaterClient {
             System.out.println("Enter price:");
             double price = Double.parseDouble(scan.nextLine().trim());
 
+            // Send reservation request to server
             pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" + theaterRoom + "|" + time + "|" + price);
             pw.flush();
 
@@ -271,6 +284,7 @@ public class MovieTheaterClient {
         System.out.println("\nMy Reservations");
 
         try {
+            // User's reservations Request
             pw.println("VIEW_RESERVATIONS|" + currentUser);
             pw.flush();
 
@@ -282,6 +296,7 @@ public class MovieTheaterClient {
                 return;
             }
 
+            // Parse and display each reservation
             if (parts[0].equals("RESERVATIONS")) {
                 for (int i = 1; i < parts.length; i++) {
                     String[] reservationData = parts[i].split(",");
@@ -320,6 +335,7 @@ public class MovieTheaterClient {
                 return;
             }
 
+            // Send cancel request to server
             pw.println("CANCEL_RESERVATION|" + currentUser + "|" + (choice - 1));
             pw.flush();
 

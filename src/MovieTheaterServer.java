@@ -2,8 +2,17 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 
-// TODO: Add Java docs and comments explaining some of the code
-// TODO: Each method needs to have a comment before it about what the method does and its excepted behavior!
+/**
+ * MovieTheaterServer
+ *
+ * Handles multiple client connections for movie theater reservations
+ * Manages all account and reservation data server-side
+ * Each client gets its own thread for concurrent access
+ *
+ * @author Jack Sternberg, Juwon Adeyiolu
+ * @version Nov. 21, 2025
+ */
+
 
 public class MovieTheaterServer implements Runnable {
     private Socket socket;
@@ -15,6 +24,7 @@ public class MovieTheaterServer implements Runnable {
     }
 
     public static void main(String[] args) {
+        // Load all the data once when server starts
         accountDatabase = new AccountDatabase("accounts.txt");
         ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
         movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
@@ -23,9 +33,11 @@ public class MovieTheaterServer implements Runnable {
             ServerSocket serverSocket = new ServerSocket(4443);
             System.out.println("Server started on port 4443");
 
+            // Keep accepting new clients forever
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("New client connected");
+                // Give each client their own thread
                 MovieTheaterServer server = new MovieTheaterServer(clientSocket);
                 Thread thread = new Thread(server);
                 thread.start();
@@ -35,14 +47,13 @@ public class MovieTheaterServer implements Runnable {
         }
     }
 
-
-
     public void run() {
         try {
             BufferedReader br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter pw = new PrintWriter(socket.getOutputStream());
 
             String request;
+            // Keep reading client commands until they disconnect
             while ((request = br.readLine()) != null) {
                 String[] parts = request.split("\\|");
                 String command = parts[0];
@@ -112,6 +123,7 @@ public class MovieTheaterServer implements Runnable {
             return "ERROR|Username and password cannot be empty.";
         }
 
+        // Add new account and save to file
         Account newAccount = new Account(username, password);
         accountDatabase.getAccounts().add(newAccount);
 
@@ -133,6 +145,7 @@ public class MovieTheaterServer implements Runnable {
 
     private synchronized String deleteAccount(String username, String password) {
         try {
+            // Find account, delete it, and save changes
             Account account = accountDatabase.getAccount(username, password);
             accountDatabase.deleteAccount(account);
             accountDatabase.toFile("accounts.txt");
@@ -148,6 +161,7 @@ public class MovieTheaterServer implements Runnable {
             return "EMPTY|No movies scheduled.";
         }
 
+        // Build response with all movie events
         StringBuilder sb = new StringBuilder();
         sb.append("SCHEDULE");
         for (int i = 0; i < events.size(); i++) {
@@ -178,6 +192,7 @@ public class MovieTheaterServer implements Runnable {
                 return "EMPTY|No reservations.";
             }
 
+            // Build response with reservation details
             StringBuilder sb = new StringBuilder();
             sb.append("RESERVATIONS");
             for (int i = 0; i < reservations.size(); i++) {
@@ -198,6 +213,7 @@ public class MovieTheaterServer implements Runnable {
         try {
             Account account = accountDatabase.getAccount(username, "");
 
+            // Find the movie event that matches theater and time
             CinemaHallMovieEvent matchingEvent = null;
             for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
                 if (event.getTheaterNumber() == theaterNum && event.getStartTime().equals(time)) {
@@ -223,11 +239,13 @@ public class MovieTheaterServer implements Runnable {
             Seat seat = new Seat(row, rowIndex, seatNum, theaterNum);
             Reservation reservation = new Reservation(seat, time, price);
 
+            // Add reservation to account's list
             Object reservationsObj = account.getReservations();
             if (reservationsObj instanceof java.util.List) {
                 ((java.util.List<Reservation>) reservationsObj).add(reservation);
             }
 
+            // Save everything to files
             accountDatabase.toFile("accounts.txt");
             movieSchedule.cinemaHallMovieScheduleWrite();
 
@@ -252,6 +270,7 @@ public class MovieTheaterServer implements Runnable {
                 return "ERROR|Invalid reservation.";
             }
 
+            // Convert to ArrayList to work with
             ArrayList<Reservation> reservations = new ArrayList<>();
             if (reservationsObj instanceof ArrayList) {
                 reservations = (ArrayList<Reservation>) reservationsObj;
@@ -267,6 +286,7 @@ public class MovieTheaterServer implements Runnable {
 
             Reservation toCancel = reservations.get(index);
 
+            // Find the matching movie event
             CinemaHallMovieEvent matchingEvent = null;
             for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
                 if (event.getTheaterNumber() == toCancel.getSeat().getTheaterRoomNumber() &&
@@ -280,13 +300,16 @@ public class MovieTheaterServer implements Runnable {
                 return "ERROR|Could not find movie event.";
             }
 
+            // Free up the seat in the cinema hall
             CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
             hall.cancelBooking(toCancel.getSeat().getRow(), toCancel.getSeat().getSeatNumber());
 
+            // Remove from account's reservation list
             if (reservationsObj instanceof java.util.List) {
                 ((java.util.List<Reservation>) reservationsObj).remove(index);
             }
 
+            // Save changes
             accountDatabase.toFile("accounts.txt");
             movieSchedule.cinemaHallMovieScheduleWrite();
 
