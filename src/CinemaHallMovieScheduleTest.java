@@ -69,24 +69,24 @@ public class CinemaHallMovieScheduleTest {
                 "Superman", 12.50);
         cinemaHallMovieEvent2 = new CinemaHallMovieEvent(cinemaHall2, 100, "13:45",
                 "10-25-25", "Fallen Empire", 12.75);
-        cinemaHallMovieEvent3 = new CinemaHallMovieEvent(cinemaHall3, 75, "15:45", "10-25-25",
+        cinemaHallMovieEvent3 = new CinemaHallMovieEvent(cinemaHall3, 75, "8:45", "10-24-25",
                 "Superman", 12.50);
-        cinemaHallMovieEvent4 = new CinemaHallMovieEvent(cinemaHall1, 86, "8:45", "10-25-25",
+        cinemaHallMovieEvent4 = new CinemaHallMovieEvent(cinemaHall1, 86, "8:45", "10-24-25",
                 "Once More", 11.50);
         cinemaHallMovieEvent5 = new CinemaHallMovieEvent(cinemaHall2, 75, "18:45", "10-25-25",
                 "Jade's Minion Memes ", 13.99);
 
         cinemaHallMovieEvents = new ArrayList();
-        cinemaHallMovieEvents.add(cinemaHallMovieEvent);
-        cinemaHallMovieEvents.add(cinemaHallMovieEvent2);
-        cinemaHallMovieEvents.add(cinemaHallMovieEvent3);
-        cinemaHallMovieEvents.add(cinemaHallMovieEvent4);
-        cinemaHallMovieEvents.add(cinemaHallMovieEvent5);
         File movieTestFile = new File("MovieTest.txt");
+
 
         cinemaHallMovieSchedule = new CinemaHallMovieSchedule(cinemaHallMovieEvents, movieTestFile, "8:00",
                 "11:00");
-        System.out.println(cinemaHallMovieSchedule.toString());
+        cinemaHallMovieSchedule.addMovieEvent(cinemaHallMovieEvent);
+        cinemaHallMovieSchedule.addMovieEvent(cinemaHallMovieEvent2);
+        cinemaHallMovieSchedule.addMovieEvent(cinemaHallMovieEvent3);
+        cinemaHallMovieSchedule.addMovieEvent(cinemaHallMovieEvent4);
+        cinemaHallMovieSchedule.addMovieEvent(cinemaHallMovieEvent5);
     }
 
     @Test
@@ -198,6 +198,8 @@ public class CinemaHallMovieScheduleTest {
                         + "25-25",
                 "15:45", 1);
         assertEquals(test1.getMovieName(), "Superman");
+
+        System.out.println(scheduleToRead.toString());
 
 
     }

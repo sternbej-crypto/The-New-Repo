@@ -26,6 +26,11 @@ public class ServerTestCases {
 
     private static final int SERVER_PORT = 4443;
 
+    private static final String CINEMA_FILE = "CinemaHallObjects.ser";
+    private static final String THEATER_FILE= "TheaterObject.ser";
+    private static final String SCHEDULE_FILE = "CinemaHallMovieSchedule.ser";
+    private static final String EVENT_FILE = "CinemaHallMovieEvent.ser";
+
     @BeforeClass
     public static void startServer() throws Exception {
 
@@ -54,6 +59,22 @@ public class ServerTestCases {
     public static void cleanup() {
         // Restore stdout after tests to its default behavior
         System.setOut(System.out);
+        File file = new File(THEATER_FILE);
+        File file2 = new File(CINEMA_FILE);
+        File file3 = new File(EVENT_FILE);
+        File file4 = new File(SCHEDULE_FILE);
+        if (file.exists()) {
+            file.delete();
+        }
+        if (file2.exists()) {
+            file2.delete();
+        }
+        if (file3.exists()) {
+            file3.delete();
+        }
+        if (file4.exists()) {
+            file4.delete();
+        }
     }
 
     private String getCapturedOutput() {
@@ -120,13 +141,6 @@ public class ServerTestCases {
         br.close();
         pw.close();
         clientSocket.close();
-    }
-
-    @Test
-    public void theaterCreationTest() throws Exception {
-        Socket clientSocket = new Socket("localhost", SERVER_PORT);
-
-
     }
 
 

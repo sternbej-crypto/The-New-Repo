@@ -310,6 +310,10 @@ public class MovieTheaterServer implements Runnable {
 
     public static synchronized String createTheater(String theaterName) {
         try {
+            // Check to prevent the user from overriding the current theater
+            if(theater != null) {
+                return "ERROR|The theater already exists.";
+            }
             // Performs theater creation with synchronized access
             theater = new Theater(theaterName);
             theater.writeTheaterToFile();
@@ -365,7 +369,7 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String setOpeningHours(String openingHours) {
         try {
             movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
-            movieSchedule.cinemaHallMovieScheduleWrite();  // Save the updated schedule to file
+            movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
         } catch (IllegalArgumentException e) {
             return "ERROR|" + e.getMessage();  // If the opening hours are invalid
         } catch (Exception e) {
@@ -384,7 +388,7 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String setClosingHours(String closingHours) {
         try {
             movieSchedule.setClosingHours(closingHours);  // Set the closing hours for the movie schedule
-            movieSchedule.cinemaHallMovieScheduleWrite();  // Save the updated schedule to file
+            movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
         } catch (IllegalArgumentException e) {
             return "ERROR|" + e.getMessage();  // If the closing hours are invalid
         } catch (Exception e) {
@@ -393,16 +397,22 @@ public class MovieTheaterServer implements Runnable {
         return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
     }
 
+    /**
+     * Method to create a movie schedule object
+     * It will by default be empty
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
     public static synchronized String createSchedule() {
         try {
-            // Performs theater creation with synchronized access
+            // Checks to see if the user would override a current schedule
+            if (movieSchedule != null) {
+                return "ERROR|Movie schedule already exists.";
+            }
             movieSchedule = new CinemaHallMovieSchedule();
         } catch (Exception e) {
             return "ERROR|" + e.getMessage();
         }
         return "SUCCESS|Movie Schedule created successfully!";
     }
-
-
-
 }
