@@ -4,7 +4,7 @@ import java.util.*;
 
 /**
  * MovieTheaterServer
- *
+ * <p>
  * Handles multiple client connections for movie theater reservations
  * Manages all account and reservation data server-side
  * Each client gets its own thread for concurrent access
@@ -35,27 +35,67 @@ public class MovieTheaterServer implements Runnable {
             System.out.println("Would you like to access the admin menu?");
             String response = scan.nextLine();
             if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
-                Account adminAccount;
+                Account adminAccount = null;
                 boolean keepGoing = true;
+                //Login
+                boolean validLogin = true;
                 do {
-                    //Login
-                    boolean validLogin = true;
-                    do {
-                        System.out.println("Username:");
-                        String username = scan.nextLine();
-                        System.out.println("Password:");
-                        String password = scan.nextLine();
-
-                    } while (!validLogin);
-
+                    System.out.println("Username:");
+                    String username = scan.nextLine();
+                    System.out.println("Password:");
+                    String password = scan.nextLine();
+                    if (!accountDatabase.isLoginValid(username, password)) {
+                        validLogin = false;
+                        System.out.println("Invalid username or password!");
+                    } else {
+                        adminAccount = accountDatabase.getAccount(username, password);
+                        break;
+                    }
+                } while (!validLogin);
+                if (!adminAccount.isAdmin()) {
+                    System.out.println(adminAccount.getUsername() + " is not an admin. Give admin privileges?" +
+                        "\n1. Yes\n2. No, log out");
+                    response = scan.nextLine();
+                    if (response.equalsIgnoreCase("1")) {
+                        adminAccount.setAdmin(true);
+                        accountDatabase.toFile("accounts.txt");
+                    } else {
+                        System.out.println("Logging out of admin menu...");
+                        keepGoing = false;
+                    }
+                }
+                while (keepGoing) {
+                    System.out.printf("Welcome, %s\n", adminAccount.getUsername());
                     //ADMIN MENU (must be done in main method so as to not declare more than one scanner)
                     /*
                      * println will be used to generate a menu with different options
                      * each option will call a different method to do that task
                      */
-                } while (keepGoing);
+                    System.out.println("Please select an option:\n" +
+                        "1. Set hours of operation\n" +
+                        "2. Add/Modify CinemaHall\n" +
+                        "3. Lock out seats\n" +
+                        "4. Set base ticket price\n" +
+                        "5. Exit");
+                    response = scan.nextLine();
+                    if (response.equals("1")) {
+
+                    } else if (response.equals("2")) {
+
+                    } else if (response.equals("3")) {
+
+                    } else if (response.equals("4")) {
+
+                    } else if (response.equals("5")) {
+                        System.out.println("Logging out...");
+                        keepGoing = false;
+                    } else {
+                        System.out.println("Invalid input.");
+                    }
+                }
             }
             // Keep accepting new clients forever
+            System.out.println("Server is ready to accept clients.");
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("New client connected");
@@ -204,8 +244,8 @@ public class MovieTheaterServer implements Runnable {
             ArrayList<Reservation> reservations = new ArrayList<>();
             if (reservationsObj instanceof ArrayList) {
                 reservations = (ArrayList<Reservation>) reservationsObj;
-            } else if (reservationsObj instanceof java.util.List) {
-                for (Object obj : ((java.util.List) reservationsObj)) {
+            } else if (reservationsObj instanceof List) {
+                for (Object obj : ((List) reservationsObj)) {
                     reservations.add((Reservation) obj);
                 }
             }
@@ -263,8 +303,8 @@ public class MovieTheaterServer implements Runnable {
 
             // Add reservation to account's list
             Object reservationsObj = account.getReservations();
-            if (reservationsObj instanceof java.util.List) {
-                ((java.util.List<Reservation>) reservationsObj).add(reservation);
+            if (reservationsObj instanceof List) {
+                ((List<Reservation>) reservationsObj).add(reservation);
             }
 
             // Save everything to files
@@ -296,8 +336,8 @@ public class MovieTheaterServer implements Runnable {
             ArrayList<Reservation> reservations = new ArrayList<>();
             if (reservationsObj instanceof ArrayList) {
                 reservations = (ArrayList<Reservation>) reservationsObj;
-            } else if (reservationsObj instanceof java.util.List) {
-                for (Object obj : ((java.util.List) reservationsObj)) {
+            } else if (reservationsObj instanceof List) {
+                for (Object obj : ((List) reservationsObj)) {
                     reservations.add((Reservation) obj);
                 }
             }
@@ -312,7 +352,7 @@ public class MovieTheaterServer implements Runnable {
             CinemaHallMovieEvent matchingEvent = null;
             for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
                 if (event.getTheaterNumber() == toCancel.getSeat().getTheaterRoomNumber() &&
-                        event.getStartTime().equals(toCancel.getTime())) {
+                    event.getStartTime().equals(toCancel.getTime())) {
                     matchingEvent = event;
                     break;
                 }
@@ -327,8 +367,8 @@ public class MovieTheaterServer implements Runnable {
             hall.cancelBooking(toCancel.getSeat().getRow(), toCancel.getSeat().getSeatNumber());
 
             // Remove from account's reservation list
-            if (reservationsObj instanceof java.util.List) {
-                ((java.util.List<Reservation>) reservationsObj).remove(index);
+            if (reservationsObj instanceof List) {
+                ((List<Reservation>) reservationsObj).remove(index);
             }
 
             // Save changes
