@@ -3,6 +3,7 @@ import java.net.*;
 import java.util.ArrayList;
 
 // TODO: Add Java docs and comments explaining some of the code
+// TODO: Each method needs to have a comment before it about what the method does and its excepted behavior!
 
 public class MovieTheaterServer implements Runnable {
     private Socket socket;
