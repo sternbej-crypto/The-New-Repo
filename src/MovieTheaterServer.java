@@ -8,6 +8,7 @@ public class MovieTheaterServer implements Runnable {
     private Socket socket;
     private static AccountDatabase accountDatabase;
     private static CinemaHallMovieSchedule movieSchedule;
+    private static Theater theater;
 
     public MovieTheaterServer(Socket socket) {
         this.socket = socket;
@@ -307,15 +308,17 @@ public class MovieTheaterServer implements Runnable {
      * @return String value which represents the status of the command and the associated message with it
      */
 
-    private synchronized String createTheater(String theaterName) {
+    public static synchronized String createTheater(String theaterName) {
         try {
-            Theater theater = new Theater(theaterName);
+            // Performs theater creation with synchronized access
+            theater = new Theater(theaterName);
             theater.writeTheaterToFile();
         } catch (Exception e) {
             return "ERROR|" + e.getMessage();
         }
         return "SUCCESS|" + theaterName + " created successfully!";
     }
+
 
     /**
      * Method to create a new cinemaHall object and then add it to the list of cinemaHall Objects in the theater class
@@ -325,12 +328,10 @@ public class MovieTheaterServer implements Runnable {
      * @return String value which represents the status of the command and the associated message with it
      */
 
-    private synchronized String createCinemaHall(int theaterRoomNumber, int totalRows, int seatsPerRow) {
+    public static synchronized String createCinemaHall(int theaterRoomNumber, int totalRows, int seatsPerRow) {
         try {
-            Theater theater = Theater.readTheaterFromFile();
             theater.addCinemaHall(new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow));
             theater.writeTheaterToFile();
-
         } catch (Exception e) {
             return "ERROR|" + e.getMessage();
         }
@@ -343,9 +344,8 @@ public class MovieTheaterServer implements Runnable {
      * @return String value which represents the status of the command and the associated message with it
      */
 
-    private synchronized String deleteCinemaHall(int theaterRoomNumber) {
+    public static synchronized String deleteCinemaHall(int theaterRoomNumber) {
         try {
-            Theater theater = Theater.readTheaterFromFile();
             theater.removeCinemaHall(theaterRoomNumber);
             theater.writeTheaterToFile();
         } catch (Exception e) {
@@ -354,10 +354,50 @@ public class MovieTheaterServer implements Runnable {
         return "SUCCESS|" + theaterRoomNumber + " deleted successfully!";
     }
 
+    /**
+     * Method to set the opening hours for the cinema hall schedule.
+     * It validates the format and ensures the opening hours are before closing hours.
+     * @param openingHours a string representing the opening hours in HH:mm format
+     * @return String value which represents the status of the command and the associated message with it
+     */
+    private synchronized String setOpeningHours(String openingHours) {
+        try {
+            movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
+            movieSchedule.cinemaHallMovieScheduleWrite();  // Save the updated schedule to file
+        } catch (IllegalArgumentException e) {
+            return "ERROR|" + e.getMessage();  // If the opening hours are invalid
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+        }
+        return "SUCCESS|Opening hours set to " + openingHours + " successfully!";
+    }
 
+    /**
+     * Method to set the closing hours for the cinema hall schedule.
+     * It validates the format and ensures the closing hours are after opening hours.
+     * @param closingHours a string representing the closing hours in HH:mm format
+     * @return String value which represents the status of the command and the associated message with it
+     */
 
+    private synchronized String setClosingHours(String closingHours) {
+        try {
+            movieSchedule.setClosingHours(closingHours);  // Set the closing hours for the movie schedule
+            movieSchedule.cinemaHallMovieScheduleWrite();  // Save the updated schedule to file
+        } catch (IllegalArgumentException e) {
+            return "ERROR|" + e.getMessage();  // If the closing hours are invalid
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+        }
+        return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
+    }
 
-
-
-
+    public static synchronized String createSchedule() {
+        try {
+            // Performs theater creation with synchronized access
+            movieSchedule = new CinemaHallMovieSchedule();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|Movie Schedule created successfully!";
+    }
 }
