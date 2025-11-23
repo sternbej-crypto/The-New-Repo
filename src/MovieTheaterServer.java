@@ -360,6 +360,8 @@ public class MovieTheaterServer implements Runnable {
      * @param openingHours a string representing the opening hours in HH:mm format
      * @return String value which represents the status of the command and the associated message with it
      */
+
+
     private synchronized String setOpeningHours(String openingHours) {
         try {
             movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
@@ -400,4 +402,7 @@ public class MovieTheaterServer implements Runnable {
         }
         return "SUCCESS|Movie Schedule created successfully!";
     }
+
+
+
 }

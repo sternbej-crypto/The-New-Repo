@@ -122,5 +122,12 @@ public class ServerTestCases {
         clientSocket.close();
     }
 
+    @Test
+    public void theaterCreationTest() throws Exception {
+        Socket clientSocket = new Socket("localhost", SERVER_PORT);
+
+
+    }
+
 
 }
