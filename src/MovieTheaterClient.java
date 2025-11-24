@@ -267,9 +267,6 @@ public class MovieTheaterClient {
             System.out.println("Enter showtime:");
             String time = scan.nextLine().trim();
 
-            pw.println(time);
-            pw.flush();
-
             System.out.println("Enter price:");
             double price = Double.parseDouble(scan.nextLine().trim());
 
@@ -281,7 +278,7 @@ public class MovieTheaterClient {
             String response = br.readLine();
             String[] parts = response.split("\\|");
 
-            System.out.println(parts[1]);
+            System.out.println(parts[0]);
         } catch (NumberFormatException e) {
             System.out.println("Please enter valid numbers.");
         } catch (IOException e) {
