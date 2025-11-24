@@ -87,29 +87,20 @@ public class MovieTheaterServer implements Runnable {
                     }
                 } while (!validLogin);
                 if (!adminAccount.isAdmin()) {
-                    System.out.println(adminAccount.getUsername() + " is not an admin. Give admin privileges?" +
-                        "\n1. Yes\n2. No, log out");
-                    response = scan.nextLine();
-                    if (response.equalsIgnoreCase("1")) {
-                        adminAccount.setAdmin(true);
-                        accountDatabase.toFile("accounts.txt");
-                    } else {
-                        System.out.println("Logging out of admin menu...");
-                        keepGoing = false;
-                    }
+                    adminAccount.setAdmin(true);
+                }
+                System.out.printf("Welcome, %s\n", adminAccount.getUsername());
+                System.out.println("Would you like to run first-time setup?\n" +
+                    "WARNING: If previously run, this may override previous options.");
+                response = scan.nextLine();
+                if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
+                    System.out.println("Enter theater name:");
+                    String theaterName = scan.nextLine();
+                    createTheater(theaterName);
+                    createSchedule();
+                    System.out.println("Setup done!");
                 }
                 while (keepGoing) {
-                    System.out.printf("Welcome, %s\n", adminAccount.getUsername());
-                    System.out.println("Would you like to run first-time setup?\n" +
-                        "WARNING: If previously run, this may override previous options.");
-                    response = scan.nextLine();
-                    if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
-                        System.out.println("Enter theater name:");
-                        String theaterName = scan.nextLine();
-                        createTheater(theaterName);
-                        createSchedule();
-                        System.out.println("Setup done!");
-                    }
                     //ADMIN MENU
                     /*
                      * println will be used to generate a menu with different options
@@ -189,13 +180,13 @@ public class MovieTheaterServer implements Runnable {
 
                                 while (true) {
                                     System.out.println("Please input number of cinema hall you would like the screening"
-                                            + "to take place in");
+                                            + " to take place in");
                                     String numberOfCinemaHall = scan.nextLine();
 
                                     try {
                                         theaterNumber = Integer.parseInt(numberOfCinemaHall);
                                         break;
-                                    }  catch(NumberFormatException e) {
+                                    } catch (NumberFormatException e) {
                                         System.out.println("Invalid number.");
                                     }
                                 }
@@ -203,19 +194,18 @@ public class MovieTheaterServer implements Runnable {
                                 System.out.println("Please input the name of the movie");
                                 movieName =  scan.nextLine();
                                 while (true) {
-                                    System.out.println("Please input the duration of the movie(in minutes)");
+                                    System.out.println("Please input the duration of the movie (in minutes)");
                                     String duration = scan.nextLine();
                                     try {
                                         movieLength = Integer.parseInt(duration);
                                         break;
                                     } catch (NumberFormatException e) {
                                         System.out.println("Invalid number.");
-                                        break;
                                     }
                                 }
 
                                 while (true) {
-                                    System.out.println("Please input the start time of the movie(HH:MM)" +
+                                    System.out.println("Please input the start time of the movie (HH:MM)" +
                                             " in 24 hour time");
                                     timeStart = scan.nextLine();
                                     if (timeStart.matches("^(?:[01]\\d|2[0-3]):([0-5]\\d)$")) {
@@ -284,14 +274,14 @@ public class MovieTheaterServer implements Runnable {
                                     String date;
 
                                     while (true) {
-                                        System.out.println("Please input number of cinema hall you would like the screening"
-                                                + "to take place in");
+                                        System.out.println("Please input number of cinema hall you would " +
+                                            "like the screening to take place in");
                                         String numberOfCinemaHall = scan.nextLine();
 
                                         try {
                                             theaterNumber = Integer.parseInt(numberOfCinemaHall);
                                             break;
-                                        }  catch(NumberFormatException e) {
+                                        }  catch (NumberFormatException e) {
                                             System.out.println("Invalid number.");
                                         }
                                     }
@@ -329,16 +319,17 @@ public class MovieTheaterServer implements Runnable {
                                             int year = Integer.parseInt(dateParts[2]);
 
                                             // Further check if the day is valid for the given month (basic validation)
-                                            if ((month == 2 && day > 29) || // February has max 29 days(Specific edge case)
-                                                    (month == 4 || month == 6 || month == 9 || month == 11) && day > 30 ||
-                                                    day > 31) { // All other months have max 31 days
-                                                System.out.println("Invalid day for the given month. Please try again.");
+                                            if ((month == 2 && day > 29) || // February has 29 days(Specific edge case)
+                                                    (month == 4 || month == 6 || month == 9 || month == 11)
+                                                        && day > 30 || day > 31) { // All other months have max 31 days
+                                                System.out.println("Invalid day for the given month. " +
+                                                    "Please try again.");
                                             } else {
                                                 break;  // Exit loop after valid date input
                                             }
                                         } else {
-                                            System.out.println("Invalid date format. Please enter a date in the format" +
-                                                    " MM-DD-YY.");
+                                            System.out.println("Invalid date format. Please enter a date in " +
+                                                "the format MM-DD-YY.");
                                         }
                                     }
 
@@ -762,7 +753,7 @@ public class MovieTheaterServer implements Runnable {
     public static synchronized String createTheater(String theaterName) {
         try {
             // Check to prevent the user from overriding the current theater
-            if(theater != null) {
+            if (theater != null) {
                 return "Error: The theater already exists.";
             }
             // Performs theater creation with synchronized access
@@ -1016,9 +1007,11 @@ public class MovieTheaterServer implements Runnable {
         return "Success: Movie Schedule created successfully!";
     }
 
-    public static synchronized String removeEvent(int cinemaHallNumber, String movieName, String date, String startTime) {
+    public static synchronized String removeEvent(int cinemaHallNumber, String movieName,
+                                                  String date, String startTime) {
         try {
-            CinemaHallMovieEvent cinemaHallMovieEvent = movieSchedule.findCinemaHallMovieEvent(movieName, date, startTime, cinemaHallNumber);
+            CinemaHallMovieEvent cinemaHallMovieEvent = movieSchedule.findCinemaHallMovieEvent(movieName, date,
+                startTime, cinemaHallNumber);
             movieSchedule.removeMovieEvent(cinemaHallMovieEvent);
             movieSchedule.writeCinemaHallMovieScheduleToFile();
         } catch (Exception e) {

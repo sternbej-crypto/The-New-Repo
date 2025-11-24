@@ -189,7 +189,7 @@ public class CinemaHallMovieScheduleTest {
     }
 
     @Test
-    void CinemaHallMovieScheduleSerializationTest() {
+    void cinemaHallMovieScheduleSerializationTest() {
         cinemaHallMovieSchedule.writeCinemaHallMovieScheduleToFile();
 
         CinemaHallMovieSchedule scheduleToRead = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();

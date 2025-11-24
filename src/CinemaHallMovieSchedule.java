@@ -59,7 +59,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
     }
 
     /**
-     * Empty constructor to be called if a CinemaHallMovieSchedule object needs to be initialized with none of the fields filled out
+     * Empty constructor to be called if a CinemaHallMovieSchedule object needs to be
+     * initialized with none of the fields filled out
      */
     public CinemaHallMovieSchedule() {
         this.movieEvents = new ArrayList<>();
@@ -308,7 +309,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public synchronized void writeCinemaHallMovieScheduleToFile() {
-        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieSchedule.ser"); // File where schedule will be saved
+        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieSchedule.ser"); // File to save schedule
              ObjectOutputStream oos = new ObjectOutputStream(fos)) {
             oos.writeObject(this); // Write the entire CinemaHallMovieSchedule object to the file
             System.out.println("CinemaHallMovieSchedule object has been serialized and saved to file.");
@@ -328,7 +329,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
              ObjectInputStream ois = new ObjectInputStream(fis)) {
 
             CinemaHallMovieSchedule scheduleToReturn = (CinemaHallMovieSchedule) ois.readObject();
-            System.out.println("CinemaHallMovieSchedule object has been deserialized and loaded from file successfully.");
+            System.out.println("CinemaHallMovieSchedule object has been deserialized and " +
+                "loaded from file successfully.");
             return scheduleToReturn;
 
         } catch (FileNotFoundException e) {

@@ -12,16 +12,24 @@ ___
 - Java Development Kit (JDK) version 8 or higher
 - JUnit 5 (for unit testing)
 
-**Compilation**
+**Compilation**  
 From the project directory, run `javac *.java`
 
-**Execution**
+**Execution**  
 Once compiled, to open up the server and a client, run
 ```
 java MovieTheaterServer
 java MovieTheaterClient
 ```
-Repeat the second line as needed to open more clients.
+Repeat the second line as needed to open more clients.  
+
+**Admin Login**  
+In order to access admin menu:  
+- After running the server, type "yes" when prompted to access the admin login.
+- Login using an account created on a client.
+- If this is the first time accessing the admin menu, type "yes" when prompted to perform first-time setup. Type in the theater name.
+- Type in the number of the option you want to access. Follow prompts as needed.
+- After you are done, type "7" to exit. The server will automatically open up for clients to access afterwards.
 ___
 ## Submission Details
 Submitted on November XX, 2025 by [][]  
@@ -49,7 +57,8 @@ ___
 ### MovieTheaterServer.java
 **Functionality**
 - Server-side program to be run by a server
-- Opens up a connection at port 4443 and creates threads for each connected socket.  
+- Opens up a connection at port 4443 and creates threads for each connected socket.
+- Allows access to "admin menu" to perform first-time setup and change various settings related to the theater.
 
 **Testing**
 - ServerTestCases.java contains tests for receiving and processing various inputs that would be sent by clients.
