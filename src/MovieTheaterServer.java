@@ -1,7 +1,6 @@
 import java.io.*;
 import java.net.*;
-import java.time.Clock;
-import java.time.Duration;
+import java.time.*;
 import java.util.*;
 
 
@@ -28,6 +27,8 @@ public class MovieTheaterServer implements Runnable {
     private String closingHours;
     private Clock clock;
     private static Theater theater;
+    private static boolean cinemaHallScheduleExists;
+    private static boolean theaterExists;
 
     public MovieTheaterServer(Socket socket) {
         this.socket = socket;
@@ -41,8 +42,23 @@ public class MovieTheaterServer implements Runnable {
     public static void main(String[] args) {
         // Load all the data once when server starts
         accountDatabase = new AccountDatabase("accounts.txt");
-        ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
-        movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
+        try {
+            movieSchedule = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();
+            cinemaHallScheduleExists = true;
+
+        } catch (Exception e) {
+            cinemaHallScheduleExists = false;
+
+
+        }
+        try {
+            theater = Theater.readTheaterFromFile();
+            theaterExists = true;
+        }  catch (Exception e) {
+            theaterExists = false;
+
+        }
+
         try {
             Scanner scan = new Scanner(System.in);
             ServerSocket serverSocket = new ServerSocket(4443);
