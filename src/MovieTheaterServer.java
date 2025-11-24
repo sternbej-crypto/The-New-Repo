@@ -947,7 +947,7 @@ public class MovieTheaterServer implements Runnable {
 
     /**
      * Method to lock out a specific seat for a movie event
-     * @param scan
+     * @param scan Scanner object which is used to read user input from the terminal
      */
     public static synchronized void lockSeat(Scanner scan) {
         try {
@@ -993,6 +993,17 @@ public class MovieTheaterServer implements Runnable {
             System.out.println("Error: An error occurred while locking the seat: " + e.getMessage());
         }
     }
+
+    /**
+     * Creates an event based on the given parameters and then writes it to a file
+     * @param cinemaHallNumber cinema hall event takes place in
+     * @param movieLength length of movie
+     * @param startTime start time of the movie
+     * @param date date of the movie
+     * @param movieName name of the movie
+     * @param baseTicketPrice ticket price of the movie
+     * @return String value of success or failure oof
+     */
     public static synchronized String createEvent(int cinemaHallNumber, int movieLength, String startTime,
                                                   String date, String movieName, double baseTicketPrice) {
         try {
@@ -1007,6 +1018,15 @@ public class MovieTheaterServer implements Runnable {
         return "Success: Movie Schedule created successfully!";
     }
 
+    /**
+     * Method to remove a specific cinema hall event from the schedule
+     * @param cinemaHallNumber cinema hall movie is taking place in
+     * @param movieName name of the movie
+     * @param date date of the movie screening
+     * @param startTime start time of the movie
+     * @return String value of whether operations was a success or failure and an associated message if failed
+     */
+
     public static synchronized String removeEvent(int cinemaHallNumber, String movieName,
                                                   String date, String startTime) {
         try {
@@ -1020,6 +1040,12 @@ public class MovieTheaterServer implements Runnable {
         return "Success: Movie Schedule removed successfully!";
     }
 
+    /**
+     * Method to remove a cinema Hall and then write that result to the file
+     * @param cinemaHallNumber number of the Cinema hall to remove
+     * @return String value representing of success or failure of the operation
+     */
+
     public static synchronized String removeCinemaHall(int cinemaHallNumber) {
         try {
             theater.removeCinemaHall(cinemaHallNumber);
@@ -1028,6 +1054,12 @@ public class MovieTheaterServer implements Runnable {
         }
         return "Success: Cinema Hall removed successfully!";
     }
+
+    /**
+     * Method which runs the cinema hall add and remove ui and some basic checks to ensure that the inputs are actually
+     * valid from the use
+     * @param scan Scanner used to read inputs from the console
+     */
 
     public static synchronized void cinemaHallAddRemove(Scanner scan) {
         while (true) {
@@ -1102,7 +1134,7 @@ public class MovieTheaterServer implements Runnable {
                         System.out.println("Error: Please enter valid numbers.");
                     }
                     try {
-                        theater.removeCinemaHall(cinemaHallNumber);
+                        removeCinemaHall(cinemaHallNumber);
                         System.out.println("Success: Cinema Hall removed successfully!");
                     } catch (CinemaHallEventNotFoundException e) {
                         System.out.println("Error: Cinema Hall not found.");
