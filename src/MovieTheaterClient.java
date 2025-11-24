@@ -274,7 +274,8 @@ public class MovieTheaterClient {
             double price = Double.parseDouble(scan.nextLine().trim());
 
             // Send reservation request to server
-            pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" + theaterRoom + "|" + time + "|" + price);
+            pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" + theaterRoom + "|" +
+                time + "|" + price);
             pw.flush();
 
             String response = br.readLine();
