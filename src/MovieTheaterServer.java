@@ -98,7 +98,17 @@ public class MovieTheaterServer implements Runnable {
                 }
                 while (keepGoing) {
                     System.out.printf("Welcome, %s\n", adminAccount.getUsername());
-                    //ADMIN MENU (must be done in main method to not declare more than one scanner)
+                    System.out.println("Would you like to run first-time setup?\n" +
+                        "WARNING: If previously run, this may override previous options.");
+                    response = scan.nextLine();
+                    if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
+                        System.out.println("Enter theater name:");
+                        String theaterName = scan.nextLine();
+                        createTheater(theaterName);
+                        createSchedule();
+                        System.out.println("Setup done!");
+                    }
+                    //ADMIN MENU
                     /*
                      * println will be used to generate a menu with different options
                      * each option will call a different method to do that task
