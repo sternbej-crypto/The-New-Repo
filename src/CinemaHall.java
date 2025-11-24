@@ -236,6 +236,4 @@ public class CinemaHall implements TheaterRoom, Serializable {
         return seatsArray;
     }
 
-
-
 }

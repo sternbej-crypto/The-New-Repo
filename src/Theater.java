@@ -14,7 +14,7 @@ import java.io.*;
  *
  */
 
-public class Theater implements TheaterInterface {
+public class Theater implements TheaterInterface, Serializable {
     private ArrayList<CinemaHall> cinemaHalls;
     private String theaterName;
 
@@ -131,8 +131,8 @@ public class Theater implements TheaterInterface {
              ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
             if (hall.size() == 0) {
-                return null;
-                //CHANGE!!!
+                throw new CinemaHallNotFoundException("Error: There are noe CinemaHalls!");
+
             }
             boolean foundHall = false;
             for (int i = 0; i < hall.size(); i++) {
@@ -149,6 +149,35 @@ public class Theater implements TheaterInterface {
         } catch (Exception e) {
             e.printStackTrace();
             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+        }
+    }
+
+    /**
+     * Method which writes the entire theater object to a TheaterObject.ser file
+     * Theater
+     */
+
+    public void writeTheaterToFile() {
+        try (FileOutputStream fos = new FileOutputStream("TheaterObject.ser");
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+            oos.writeObject(this);  // Write the entire Theater object to the file
+            System.out.println("Theater object written to file successfully.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * This method reads a Theater object from a file and returns it.
+     */
+
+    public static Theater readTheaterFromFile() {
+        try (FileInputStream fis = new FileInputStream("TheaterObject.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            return (Theater) ois.readObject();  // Deserialize and return the Theater object
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

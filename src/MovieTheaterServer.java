@@ -1,6 +1,8 @@
 import java.io.*;
 import java.net.*;
+import java.time.*;
 import java.util.*;
+
 
 /**
  * MovieTheaterServer
@@ -24,6 +26,10 @@ public class MovieTheaterServer implements Runnable {
     private String openingHours;
     private String closingHours;
     private Clock clock;
+    private static Theater theater;
+    private static boolean cinemaHallScheduleExists;
+    private static boolean theaterExists;
+
     public MovieTheaterServer(Socket socket) {
         this.socket = socket;
         this.clock = Clock.systemDefaultZone();
@@ -36,8 +42,23 @@ public class MovieTheaterServer implements Runnable {
     public static void main(String[] args) {
         // Load all the data once when server starts
         accountDatabase = new AccountDatabase("accounts.txt");
-        ArrayList<CinemaHallMovieEvent> events = new ArrayList<>();
-        movieSchedule = new CinemaHallMovieSchedule(events, new File("schedule.txt"));
+        try {
+            movieSchedule = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();
+            cinemaHallScheduleExists = true;
+
+        } catch (Exception e) {
+            cinemaHallScheduleExists = false;
+
+
+        }
+        try {
+            theater = Theater.readTheaterFromFile();
+            theaterExists = true;
+        }  catch (Exception e) {
+            theaterExists = false;
+
+        }
+
         try {
             Scanner scan = new Scanner(System.in);
             ServerSocket serverSocket = new ServerSocket(4443);
@@ -437,6 +458,63 @@ public class MovieTheaterServer implements Runnable {
             return "ERROR|" + e.getMessage();
         }
     }
+
+    /**
+     * Method to create a new theater object
+     * @param theaterName name of the theater to create
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    public static synchronized String createTheater(String theaterName) {
+        try {
+            // Check to prevent the user from overriding the current theater
+            if(theater != null) {
+                return "ERROR|The theater already exists.";
+            }
+            // Performs theater creation with synchronized access
+            theater = new Theater(theaterName);
+            theater.writeTheaterToFile();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|" + theaterName + " created successfully!";
+    }
+
+
+    /**
+     * Method to create a new cinemaHall object and then add it to the list of cinemaHall Objects in the theater class
+     * @param theaterRoomNumber int value that represents the CinemaHall number
+     * @param totalRows int value that represents the number of total rows
+     * @param seatsPerRow int value that represents the seats per row
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    public static synchronized String createCinemaHall(int theaterRoomNumber, int totalRows, int seatsPerRow) {
+        try {
+            theater.addCinemaHall(new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow));
+            theater.writeTheaterToFile();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|" + theaterRoomNumber + " created successfully!";
+    }
+
+    /**
+     * Method which deletes a specified cinemaHall if it exists
+     * @param theaterRoomNumber Cinema Hall to delete(identified by its room number)
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    public static synchronized String deleteCinemaHall(int theaterRoomNumber) {
+        try {
+            theater.removeCinemaHall(theaterRoomNumber);
+            theater.writeTheaterToFile();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|" + theaterRoomNumber + " deleted successfully!";
+    }
+
     /**
      * Method to set the opening hours for the cinema hall schedule.
      * It validates the format and ensures the opening hours are before closing hours.
@@ -448,7 +526,7 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String setOpeningHours(String openingHours) {
         try {
             movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
-            //movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
+            movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
         } catch (IllegalArgumentException e) {
             return "ERROR|" + e.getMessage();  // If the opening hours are invalid
         } catch (Exception e) {
@@ -467,7 +545,7 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String setClosingHours(String closingHours) {
         try {
             movieSchedule.setClosingHours(closingHours);  // Set the closing hours for the movie schedule
-            //movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
+            movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
         } catch (IllegalArgumentException e) {
             return "ERROR|" + e.getMessage();  // If the closing hours are invalid
         } catch (Exception e) {
@@ -475,4 +553,25 @@ public class MovieTheaterServer implements Runnable {
         }
         return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
     }
+
+    /**
+     * Method to create a movie schedule object
+     * It will by default be empty
+     * @return String value which represents the status of the command and the associated message with it
+     */
+
+    public static synchronized String createSchedule() {
+        try {
+            // Checks to see if the user would override a current schedule
+            if (movieSchedule != null) {
+                return "ERROR|Movie schedule already exists.";
+            }
+            movieSchedule = new CinemaHallMovieSchedule();
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+        return "SUCCESS|Movie Schedule created successfully!";
+    }
+
+
 }
