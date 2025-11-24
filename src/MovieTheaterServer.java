@@ -7,7 +7,6 @@ import java.time.*;
 
 /**
  * MovieTheaterServer
- * <p>
  * Handles multiple client connections for movie theater reservations
  * Manages all account and reservation data server-side
  * Each client gets its own thread for concurrent access
@@ -46,15 +45,18 @@ public class MovieTheaterServer implements Runnable {
         try {
             movieSchedule = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();
             cinemaHallScheduleExists = true;
-
+        } catch (NullPointerException e) {
+            System.out.println("Movie schedule file is empty or corrupted.");
+            cinemaHallScheduleExists = false;
         } catch (Exception e) {
             cinemaHallScheduleExists = false;
-
-
         }
         try {
             theater = Theater.readTheaterFromFile();
             theaterExists = true;
+        } catch (NullPointerException e) {
+            System.out.println("Theater file is empty or corrupted.");
+            theaterExists = false;
         }  catch (Exception e) {
             theaterExists = false;
 
@@ -127,11 +129,11 @@ public class MovieTheaterServer implements Runnable {
                     } else if (response.equals("2")) {
 
                     } else if (response.equals("3")) {
-
+                        massBookSeats(scan, adminAccount.getUsername());
                     } else if (response.equals("4")) {
 
                     } else if (response.equals("5")) {
-
+                        lockSeat(scan);
                     } else if (response.equals("6")) {
                         setPrice(scan);
                     } else if (response.equals("7")) {
@@ -307,12 +309,12 @@ public class MovieTheaterServer implements Runnable {
     private synchronized String createAccount(String username, String password) {
         try {
             accountDatabase.getAccount(username, "");
-            return "ERROR|Username already exists.";
+            return "Error: Username already exists.";
         } catch (AccountNotFoundException e) {
         }
 
         if (username.isEmpty() || password.isEmpty()) {
-            return "ERROR|Username and password cannot be empty.";
+            return "Error: Username and password cannot be empty.";
         }
 
         // Add new account and save to file
@@ -322,7 +324,7 @@ public class MovieTheaterServer implements Runnable {
         if (accountDatabase.toFile("accounts.txt")) {
             return "SUCCESS|Account created successfully!";
         } else {
-            return "ERROR|Failed to save account.";
+            return "Error: Failed to save account.";
         }
     }
 
@@ -332,7 +334,7 @@ public class MovieTheaterServer implements Runnable {
 
             return "SUCCESS|Login successful!";
         } catch (AccountNotFoundException e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
     }
 
@@ -344,7 +346,7 @@ public class MovieTheaterServer implements Runnable {
             accountDatabase.toFile("accounts.txt");
             return "SUCCESS|Account deleted successfully.";
         } catch (AccountNotFoundException e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
     }
 
@@ -398,7 +400,7 @@ public class MovieTheaterServer implements Runnable {
             }
             return sb.toString();
         } catch (AccountNotFoundException e) {
-            return "ERROR|Account not found.";
+            return "Error: Account not found.";
         }
     }
 
@@ -417,7 +419,7 @@ public class MovieTheaterServer implements Runnable {
             }
 
             if (matchingEvent == null) {
-                return "ERROR|Could not find movie event.";
+                return "Error: Could not find movie event.";
             }
 
             CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
@@ -445,13 +447,13 @@ public class MovieTheaterServer implements Runnable {
 
             return "SUCCESS|Seat reserved successfully!";
         } catch (AccountNotFoundException e) {
-            return "ERROR|Account not found.";
+            return "Error: Account not found.";
         } catch (SeatNotFoundException e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         } catch (SeatUnavailableException e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
     }
 
@@ -461,7 +463,7 @@ public class MovieTheaterServer implements Runnable {
             Object reservationsObj = account.getReservations();
 
             if (reservationsObj == null) {
-                return "ERROR|Invalid reservation.";
+                return "Error: Invalid reservation.";
             }
 
             // Convert to ArrayList to work with
@@ -475,7 +477,7 @@ public class MovieTheaterServer implements Runnable {
             }
 
             if (reservations.isEmpty() || index < 0 || index >= reservations.size()) {
-                return "ERROR|Invalid reservation.";
+                return "Error: Invalid reservation.";
             }
 
             Reservation toCancel = reservations.get(index);
@@ -491,7 +493,7 @@ public class MovieTheaterServer implements Runnable {
             }
 
             if (matchingEvent == null) {
-                return "ERROR|Could not find movie event.";
+                return "Error: Could not find movie event.";
             }
 
             // Free up the seat in the cinema hall
@@ -509,13 +511,13 @@ public class MovieTheaterServer implements Runnable {
 
             return "SUCCESS|Reservation cancelled successfully!";
         } catch (AccountNotFoundException e) {
-            return "ERROR|Account not found.";
+            return "Error: Account not found.";
         } catch (SeatNotFoundException e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         } catch (SeatUnavailableException e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
     }
 
@@ -529,13 +531,13 @@ public class MovieTheaterServer implements Runnable {
         try {
             // Check to prevent the user from overriding the current theater
             if(theater != null) {
-                return "ERROR|The theater already exists.";
+                return "Error: The theater already exists.";
             }
             // Performs theater creation with synchronized access
             theater = new Theater(theaterName);
             theater.writeTheaterToFile();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
         return "SUCCESS|" + theaterName + " created successfully!";
     }
@@ -554,7 +556,7 @@ public class MovieTheaterServer implements Runnable {
             theater.addCinemaHall(new CinemaHall(theaterRoomNumber, totalRows, seatsPerRow));
             theater.writeTheaterToFile();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
         return "SUCCESS|" + theaterRoomNumber + " created successfully!";
     }
@@ -570,7 +572,7 @@ public class MovieTheaterServer implements Runnable {
             theater.removeCinemaHall(theaterRoomNumber);
             theater.writeTheaterToFile();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
         return "SUCCESS|" + theaterRoomNumber + " deleted successfully!";
     }
@@ -588,9 +590,9 @@ public class MovieTheaterServer implements Runnable {
             movieSchedule.setOpeningHours(openingHours);  // Set the opening hours for the movie schedule
             movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
         } catch (IllegalArgumentException e) {
-            return "ERROR|" + e.getMessage();  // If the opening hours are invalid
+            return "Error: " + e.getMessage();  // If the opening hours are invalid
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+            return "Error: " + e.getMessage();  // Handle any other exceptions
         }
         return "SUCCESS|Opening hours set to " + openingHours + " successfully!";
     }
@@ -607,9 +609,9 @@ public class MovieTheaterServer implements Runnable {
             movieSchedule.setClosingHours(closingHours);  // Set the closing hours for the movie schedule
             movieSchedule.writeCinemaHallMovieScheduleToFile();  // Save the updated schedule to file
         } catch (IllegalArgumentException e) {
-            return "ERROR|" + e.getMessage();  // If the closing hours are invalid
+            return "Error: " + e.getMessage();  // If the closing hours are invalid
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();  // Handle any other exceptions
+            return "Error: " + e.getMessage();  // Handle any other exceptions
         }
         return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
     }
@@ -624,14 +626,148 @@ public class MovieTheaterServer implements Runnable {
         try {
             // Checks to see if the user would override a current schedule
             if (movieSchedule != null) {
-                return "ERROR|Movie schedule already exists.";
+                return "Error: Movie schedule already exists.";
             }
             movieSchedule = new CinemaHallMovieSchedule();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
         return "SUCCESS|Movie Schedule created successfully!";
     }
 
+    /**
+     * Method to mass book seats for a specific movie event and assign them to admin's account
+     * @param scan Scanner
+     * @param adminUsername username of admin booking seats
+     */
+    public static synchronized void massBookSeats(Scanner scan, String adminUsername) {
+        try {
+            if (movieSchedule == null) {
+                System.out.println("Error: Movie schedule does not exist.");
+                return;
+            }
 
+            System.out.println("\nMass Book Seats:");
+            System.out.println("Enter movie name:");
+            String movieName = scan.nextLine();
+            System.out.println("Enter date (MM-dd-yy):");
+            String date = scan.nextLine();
+            System.out.println("Enter start time (HH:mm):");
+            String startTime = scan.nextLine();
+            System.out.println("Enter theater number:");
+            int theaterNumber = Integer.parseInt(scan.nextLine());
+            System.out.println("Enter number of seats to book:");
+            int numberOfSeats = Integer.parseInt(scan.nextLine());
+            System.out.println("Enter price per seat:");
+            double price = Double.parseDouble(scan.nextLine());
+
+            // Get the admin account
+            Account adminAccount = null;
+            for (int i = 0; i < accountDatabase.getAccounts().size(); i++) {
+                Account account = accountDatabase.getAccounts().get(i);
+                if (account.getUsername().equals(adminUsername)) {
+                    adminAccount = account;
+                    break;
+                }
+            }
+
+            if (adminAccount == null) {
+                System.out.println("Error: Admin account not found.");
+                return;
+            }
+
+            CinemaHallMovieEvent event = movieSchedule.findCinemaHallMovieEvent(movieName, date, startTime,
+                    theaterNumber);
+
+            // Check if there are enough available seats
+            if (event.getAvailableSeats() < numberOfSeats) {
+                System.out.println("Error: Not enough available seats. Only " + event.getAvailableSeats() +
+                        " seats available.");
+                return;
+            }
+
+            // Mass book the seats
+            List<Seat> bookedSeats = event.massBookMethod(numberOfSeats);
+
+            // Create reservations for each seat and add them to admin's account
+            List<Reservation> adminReservations = adminAccount.getReservations();
+            for (int i = 0; i < bookedSeats.size(); i++) {
+                Seat seat = bookedSeats.get(i);
+                Reservation newReservation = new Reservation(seat, startTime, price);
+                adminReservations.add(newReservation);
+            }
+
+            // Save the changes to files
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
+            accountDatabase.toFile("accounts.txt");
+
+            System.out.print("Successfully booked " + numberOfSeats + " seats for " + adminUsername + ": ");
+            for (int i = 0; i < bookedSeats.size(); i++) {
+                Seat seat = bookedSeats.get(i);
+                System.out.print(seat.getRow() + seat.getSeatNumber());
+                if (i < bookedSeats.size() - 1) {
+                    System.out.print(", ");
+                }
+            }
+            System.out.println();
+
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Please enter valid numbers.");
+        } catch (CinemaHallEventNotFoundException e) {
+            System.out.println("Error: Movie event not found.");
+        } catch (SeatUnavailableException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error: An error occurred while booking seats: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Method to lock out a specific seat for a movie event
+     * @param scan
+     */
+    public static synchronized void lockSeat(Scanner scan) {
+        try {
+            if (movieSchedule == null) {
+                System.out.println("Error: Movie schedule does not exist.");
+                return;
+            }
+
+            System.out.println("\nLock Seat:");
+            System.out.println("Enter movie name:");
+            String movieName = scan.nextLine();
+            System.out.println("Enter date (MM-dd-yy):");
+            String date = scan.nextLine();
+            System.out.println("Enter start time (HH:mm):");
+            String startTime = scan.nextLine();
+            System.out.println("Enter theater number:");
+            int theaterNumber = Integer.parseInt(scan.nextLine());
+            System.out.println("Enter seat row:");
+            String row = scan.nextLine();
+            System.out.println("Enter seat number:");
+            int seatNumber = Integer.parseInt(scan.nextLine());
+
+            CinemaHallMovieEvent event = movieSchedule.findCinemaHallMovieEvent(movieName, date, startTime,
+                    theaterNumber);
+
+            // Lock the seat
+            event.seatLock(row, seatNumber);
+
+            // Save the changes to file
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
+
+            System.out.println("Seat " + row + seatNumber + " locked successfully!");
+
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Please enter valid numbers.");
+        } catch (CinemaHallEventNotFoundException e) {
+            System.out.println("Error: Movie event not found.");
+        } catch (SeatNotFoundException e) {
+            System.out.println("Error: Seat does not exist.");
+        } catch (SeatUnavailableException e) {
+            System.out.println("Error: Seat is already locked.");
+        } catch (Exception e) {
+            System.out.println("Error: An error occurred while locking the seat: " + e.getMessage());
+        }
+    }
 }
