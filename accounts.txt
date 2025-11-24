@@ -5,3 +5,4 @@ testuser|testpass|
 testuser|testpass|
 testuser|testpass|
 testuser|testpass|
+jade2|pass2|
