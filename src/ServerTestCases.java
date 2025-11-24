@@ -38,13 +38,14 @@ public class ServerTestCases {
         // Capture server output
         serverOutput = new ByteArrayOutputStream();
         System.setOut(new PrintStream(serverOutput));
-        String input = "no\n";
+        String input = "no\nVIEW_SCHEDULE";
         ByteArrayInputStream bais = new ByteArrayInputStream(input.getBytes());
         System.setIn(bais);
         // Start server on a separate thread
         Thread serverThread = new Thread(() -> {
             try {
                 MovieTheaterServer.main(new String[]{});
+                System.setIn(System.in);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -55,7 +56,7 @@ public class ServerTestCases {
         serverThread.start();
 
         // Give the server time to bind to port 4443
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @AfterClass
