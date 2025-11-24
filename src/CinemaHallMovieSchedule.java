@@ -1,9 +1,5 @@
 import java.io.*;
 import java.util.ArrayList;
-import java.util.*;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 
 /**
  * CS 18000 Group Project -- CinemaHallMovieSchedule class
@@ -19,7 +15,7 @@ import java.time.format.DateTimeFormatter;
  *
  */
 
-public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface, Serializable {
+public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface {
 
     ArrayList<CinemaHallMovieEvent> movieEvents;
     File movieFile;
@@ -59,9 +55,10 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
     }
 
     /**
-     * Empty constructor to be called if a CinemaHallMovieSchedule object needs to be initialized with none of the fields filled out
+     * Empty constructor to be called if a new object needs to be initialized with none of the fields filled out
      */
-    public CinemaHallMovieSchedule() {
+
+    public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> events, File file) {
         this.movieEvents = new ArrayList<>();
         this.movieFile = null;
         this.openingHours = null;
@@ -71,18 +68,16 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
 
     /**
-     * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the
+     * Constructor for CinemaHallMovieSchedule with 1 parameter. The parameter is a File object representing the 
      * movie event file.
-     *
-     * @param events
      * @param movieFile file with movie information
      */
 
-    public CinemaHallMovieSchedule(ArrayList<CinemaHallMovieEvent> events, File movieFile) {
-        this.movieEvents = events;
+    public CinemaHallMovieSchedule(File movieFile) {
+        this.movieEvents = new ArrayList<>();
         this.movieFile = movieFile;
     }
-
+    
     /**
      * Simple getter method to get the list of movie events
      * @return ArrayList of CinemaHallMovieEvent objects
@@ -106,22 +101,19 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param movieName name of movie
      * @param date date of movie event
      * @param startTime start time of movie event
-     * @param theaterNumber theaterNumber the event is in
      * @return CinemaHallMovieEvent object if found, null otherwise
      */
 
-    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime,
-                                                         int theaterNumber)
+    public CinemaHallMovieEvent findCinemaHallMovieEvent(String movieName, String date, String startTime)
             throws CinemaHallEventNotFoundException {
         for (CinemaHallMovieEvent event : movieEvents) {
             if (event.getMovieName().equals(movieName) &&
-                    event.getDate().equals(date) &&
-                    event.getStartTime().equals(startTime) && event.getTheaterNumber() == theaterNumber) {
+                event.getDate().equals(date) &&
+                event.getStartTime().equals(startTime)) {
                 return event;
             }
         }
-        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist");
-        // Return null if no matching event is found
+        throw new CinemaHallEventNotFoundException("CinemaHallEvent does not exist"); // Return null if no matching event is found
     }
 
     /**
@@ -129,9 +121,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param event CinemaHallMovieEvent object to be added
      */
 
-    public synchronized void addMovieEvent(CinemaHallMovieEvent event) {
+    public void addMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.add(event);
-        sortMovieEvents();
     }
 
     /**
@@ -139,9 +130,8 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @param event
      */
 
-    public synchronized void removeMovieEvent(CinemaHallMovieEvent event) {
+    public void removeMovieEvent(CinemaHallMovieEvent event) {
         movieEvents.remove(event);
-        sortMovieEvents();
     }
 
 
@@ -160,7 +150,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @throws IllegalArgumentException Throws this error when the time is not a valid time imput
      */
 
-    public synchronized void setOpeningHours(String openingHours) throws IllegalArgumentException {
+    public void setOpeningHours(String openingHours) throws IllegalArgumentException {
         // Validate the time format
         if (openingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
@@ -204,7 +194,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * @throws IllegalArgumentException Exception thrown when inputs is invalid
      */
 
-    public synchronized void setClosingHours(String closingHours) throws IllegalArgumentException {
+    public void setClosingHours(String closingHours) throws IllegalArgumentException {
         // Validate the time format
         if (closingHours.matches("^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) {
             // Split the input time into hours and minutes
@@ -266,7 +256,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * Writes the movie events closing hours and opening hours
      */
 
-    public synchronized void cinemaHallMovieScheduleWrite() {
+    public void cinemaHallMovieScheduleWrite () {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieEvents.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.movieEvents);
@@ -285,7 +275,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      * hours. Sets these object parameters to these read in values
      */
 
-    public synchronized void cinemaHallMovieScheduleRead() throws EOFException {
+    public void cinemaHallMovieScheduleRead() throws EOFException {
 
         try (FileInputStream fis = new FileInputStream("CinemaHallMovieEvents.ser");
              ObjectInputStream ois = new ObjectInputStream(fis)) {
@@ -303,85 +293,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
         }
     }
 
-    /**
-     * Method which writes the entire CinemaHallMovieSchedule to the designated file. It writes the entire object
-     */
 
-    public synchronized void writeCinemaHallMovieScheduleToFile() {
-        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieSchedule.ser"); // File where schedule will be saved
-             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
-            oos.writeObject(this); // Write the entire CinemaHallMovieSchedule object to the file
-            System.out.println("CinemaHallMovieSchedule object has been serialized and saved to file.");
-        } catch (IOException e) {
-            e.printStackTrace();
-            // Handle file writing errors
-        }
-    }
 
-    /**
-     * Method which reads the entire CinemaHallMovieSchedule from the given file. It reads the entire object that has
-     * been written to the file
-     */
-
-    public static CinemaHallMovieSchedule readCinemaHallMovieScheduleFromFile() {
-        try (FileInputStream fis = new FileInputStream("CinemaHallMovieSchedule.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis)) {
-
-            CinemaHallMovieSchedule scheduleToReturn = (CinemaHallMovieSchedule) ois.readObject();
-            System.out.println("CinemaHallMovieSchedule object has been deserialized and loaded from file successfully.");
-            return scheduleToReturn;
-
-        } catch (FileNotFoundException e) {
-            // Log the exception: file doesn't exist
-            System.err.println("Error: CinemaHallMovieSchedule.ser file not found.");
-            e.printStackTrace();
-        } catch (EOFException e) {
-            // Log that the file is empty or malformed
-            System.err.println("Reached the end of the file or file is empty.");
-            e.printStackTrace();
-        } catch (IOException | ClassNotFoundException e) {
-            // Handle other errors (e.g., corrupted file or class not found)
-            System.err.println("Error reading the CinemaHallMovieSchedule object from the file.");
-            e.printStackTrace();
-        }
-        return null;  // Return null if there's an error reading the file
-    }
-
-    /**
-     * Method to sort movie events alphabetically by title name and then by date and time
-     */
-
-    public void sortMovieEvents() {
-        Collections.sort(movieEvents, new Comparator<CinemaHallMovieEvent>() {
-            //Collections.sort is a utility method according to javadocumentation that allows you to sort a list based
-            // on natural order or custom order with a comparator
-            @Override
-            // overrides default compare method with a custom one in order to compare alphabetical nd then by time
-            public int compare(CinemaHallMovieEvent event1, CinemaHallMovieEvent event2) {
-                // First compare by movie name alphabetically
-                int movieNameComparison = event1.getMovieName().compareTo(event2.getMovieName());
-                if (movieNameComparison != 0) {
-                    return movieNameComparison;
-                }
-
-                // If movie names are the same, compare by date and start time
-                // Parse the date and start time for chronological comparison
-                LocalDate date1 = LocalDate.parse(event1.getDate(), DateTimeFormatter.ofPattern("MM-dd-yy"));
-                LocalDate date2 = LocalDate.parse(event2.getDate(), DateTimeFormatter.ofPattern("MM-dd-yy"));
-
-                if (!date1.equals(date2)) {
-                    return date1.compareTo(date2); // Compare dates
-                    // Used from localdate class
-                }
-
-                // If dates are the same, compare by start time
-                LocalTime startTime1 = LocalTime.parse(event1.getStartTime(), DateTimeFormatter.ofPattern("HH:mm"));
-                LocalTime startTime2 = LocalTime.parse(event2.getStartTime(), DateTimeFormatter.ofPattern("HH:mm"));
-
-                return startTime1.compareTo(startTime2); // Compare times
-                // Used from local time classes
-            }
-        });
-    }
 
 }

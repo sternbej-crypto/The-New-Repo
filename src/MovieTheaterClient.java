@@ -359,6 +359,4 @@ public class MovieTheaterClient {
             e.printStackTrace();
         }
     }
-
-
 }
