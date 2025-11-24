@@ -297,7 +297,7 @@ public class MovieTheaterClient {
 
             String response = br.readLine();
             String[] parts = response.split("\\|");
-
+            System.out.println(parts[0]);
             if (parts[0].equals("EMPTY")) {
                 System.out.println(parts[1]);
                 return;

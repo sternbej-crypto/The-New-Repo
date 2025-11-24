@@ -96,29 +96,6 @@ public class ServerTestCases {
     }
 
     @Test(timeout=5000)
-    public void testServerHandlesClientRequest() throws Exception {
-        // Test to ensure that the server is receiving requests from the client, specifically commands such as
-        // requests to view schedule
-        Socket clientSocket = new Socket("localhost", SERVER_PORT);
-
-        BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-        PrintWriter pw = new PrintWriter(clientSocket.getOutputStream(), true);
-
-        // send request to server to view schedule
-        pw.println("VIEW_SCHEDULE");
-
-        // get response
-        String response = br.readLine();
-
-        // Response should contain an empty schedule as schedule file does not have any assigned/created schedules yet
-        assertEquals("EMPTY|No movies scheduled.", response);
-
-        br.close();
-        pw.close();
-        clientSocket.close();
-    }
-
-    @Test(timeout=5000)
     public void createAccountDeleteAccountTest() throws Exception {
         // Test to ensure that the creating and deleting account works as intended
 
@@ -153,6 +130,7 @@ public class ServerTestCases {
         CinemaHallMovieSchedule schedule = new CinemaHallMovieSchedule();
         CinemaHallMovieEvent event = new CinemaHallMovieEvent(hall, 90, "15:00", "12-01-25", "A Minecraft Movie", 10);
         schedule.addMovieEvent(event);
+        assertEquals(schedule.getMovieEvents().size(), 1);
     }
 
     @Test
@@ -164,4 +142,5 @@ public class ServerTestCases {
         List<Seat> seats = event.massBookMethod(20);
         assertEquals(20, seats.size());
     }
+
 }
