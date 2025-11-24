@@ -586,14 +586,15 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
         StringBuilder sb = new StringBuilder();
         sb.append("SCHEDULE");
         for (int i = 0; i < events.size(); i++) {
-            sb.append("|").append(events.get(i).toString());
+            sb.append("|");
+            sb.append(events.get(i).toString());
         }
         return sb.toString();
     }
 
     private synchronized String viewReservations(String username) {
         try {
-            Account account = accountDatabase.getAccount(username, "");
+            Account account = accountDatabase.getAccount(username);
             Object reservationsObj = account.getReservations();
 
             if (reservationsObj == null) {

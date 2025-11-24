@@ -1,9 +1,9 @@
 American|fuck|
-jade2|pass2|
+jade2|pass2|B;3;01:00;1;10.00;|
 testuser|testpass|
 testuser|testpass|
 testuser|testpass|
 testuser|testpass|
 testuser|testpass|
 testuser|testpass|
-jade62|osr|F;18;15:00;2;10.00;|
+jade62|osr|
