@@ -27,7 +27,7 @@ public class ServerTestCases {
     private static final int SERVER_PORT = 4443;
 
     private static final String CINEMA_FILE = "CinemaHallObjects.ser";
-    private static final String THEATER_FILE= "TheaterObject.ser";
+    private static final String THEATER_FILE = "TheaterObject.ser";
     private static final String SCHEDULE_FILE = "CinemaHallMovieSchedule.ser";
     private static final String EVENT_FILE = "CinemaHallMovieEvent.ser";
 
