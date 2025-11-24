@@ -12,16 +12,17 @@ ___
 - Java Development Kit (JDK) version 8 or higher
 - JUnit 5 (for unit testing)
 
-**Compilation**
+**Compilation**  
 From the project directory, run `javac *.java`
 
-**Execution**
+**Execution**  
 Once compiled, to open up the server and a client, run
 ```
 java MovieTheaterServer
 java MovieTheaterClient
 ```
 Repeat the second line as needed to open more clients.  
+
 **Admin Login**  
 In order to access admin menu:  
 - After running the server, type "yes" when prompted to access the admin login.
