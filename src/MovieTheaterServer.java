@@ -2,6 +2,7 @@ import java.io.*;
 import java.net.*;
 import java.time.*;
 import java.util.*;
+import java.time.*;
 
 
 /**
@@ -97,7 +98,17 @@ public class MovieTheaterServer implements Runnable {
                 }
                 while (keepGoing) {
                     System.out.printf("Welcome, %s\n", adminAccount.getUsername());
-                    //ADMIN MENU (must be done in main method to not declare more than one scanner)
+                    System.out.println("Would you like to run first-time setup?\n" +
+                        "WARNING: If previously run, this may override previous options.");
+                    response = scan.nextLine();
+                    if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
+                        System.out.println("Enter theater name:");
+                        String theaterName = scan.nextLine();
+                        createTheater(theaterName);
+                        createSchedule();
+                        System.out.println("Setup done!");
+                    }
+                    //ADMIN MENU
                     /*
                      * println will be used to generate a menu with different options
                      * each option will call a different method to do that task
@@ -122,7 +133,7 @@ public class MovieTheaterServer implements Runnable {
                     } else if (response.equals("5")) {
 
                     } else if (response.equals("6")) {
-
+                        setPrice(scan);
                     } else if (response.equals("7")) {
                         System.out.println("Logging out...");
                         keepGoing = false;
@@ -242,6 +253,55 @@ public class MovieTheaterServer implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private static synchronized void setPrice(Scanner scan) {
+
+        CinemaHallMovieEvent event = null;
+        do {
+            try {
+                System.out.println("Event Lookup:");
+                System.out.println("Enter Movie Name:");
+                String movieName = scan.nextLine();
+                System.out.println("Enter Date:");
+                String date = scan.nextLine();
+                System.out.println("Enter Start Time:");
+                String startTime = scan.nextLine();
+                System.out.println("Enter Theater Number:");
+                int theaterNumber = Integer.parseInt(scan.nextLine());
+                event = movieSchedule.findCinemaHallMovieEvent(movieName, date, startTime, theaterNumber);
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Not a Number");
+                System.out.println("Do you want to retry?");
+                String response = scan.nextLine();
+                if (!response.equals("yes")) {
+                    return;
+                }
+            } catch (CinemaHallEventNotFoundException e) {
+                System.out.println("Error: Cinema Hall Event not found");
+                System.out.println("Do you want to retry?");
+                String response = scan.nextLine();
+                if (!response.equals("yes")) {
+                    return;
+                }
+            }
+        } while (event != null);
+        System.out.println("Current base price is " + event.getBaseTicketPrice());
+        do {
+            System.out.println("Set new base price:");
+            try {
+                double newBasePrice = Double.parseDouble(scan.nextLine());
+                if (newBasePrice < 0) {
+                    System.out.println("Base price cannot be negative.");
+                } else {
+                    event.setBaseTicketPrice(newBasePrice);
+                    break;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number!");
+            }
+        } while (true);
+        System.out.println("Base price set to " + event.getBaseTicketPrice());
     }
 
     private synchronized String createAccount(String username, String password) {
