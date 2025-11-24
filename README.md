@@ -64,7 +64,8 @@ ___
 - Allows access to "admin menu" to perform first-time setup and change various settings related to the theater.
 
 **Testing**
-- ServerTestCases.java contains tests for receiving and processing various inputs that would be sent by clients.
+- ServerTestCases.java contains tests for receiving and processing simple inputs that would be sent by clients.
+- Much of the testing related to communicating with clients has been done manually.
 - Functionality with multiple clients connected tested manually  
 
 **Relationships**
