@@ -142,4 +142,5 @@ public class ServerTestCases {
         List<Seat> seats = event.massBookMethod(20);
         assertEquals(20, seats.size());
     }
+
 }
