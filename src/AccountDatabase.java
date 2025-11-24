@@ -151,7 +151,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     public Account getObject(String username, String password) throws AccountNotFoundException {
         Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             boolean userFound = false;
             for (int i = 0; i < myAccounts.size(); i++) {
