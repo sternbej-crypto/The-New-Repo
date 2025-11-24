@@ -15,9 +15,6 @@ import java.time.*;
  * @version Nov. 21, 2025
  */
 
-
-// TODO: Add a comment before each method explaining its expected behavior(or add it in the interface!)
-
 public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable {
     private Socket socket;
     private String adminCode;
@@ -44,6 +41,9 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
         accountDatabase = new AccountDatabase("accounts.txt");
         try {
             movieSchedule = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();
+            if (movieSchedule == null) {
+                movieSchedule = new CinemaHallMovieSchedule();
+            }
             cinemaHallScheduleExists = true;
         } catch (NullPointerException e) {
             System.out.println("Movie schedule file is empty or corrupted.");
@@ -117,7 +117,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     response = scan.nextLine();
                     if (response.equals("1")) {
                         while (true) {
-                            System.out.println("Please select an option:\n +" +
+                            System.out.println("Please select an option:\n" +
                                     "1. Set opening hours\n" +
                                     "2. Set closing hours\n" +
                                     "3. Exit");
@@ -133,7 +133,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                                     if (result[0].equals("Error")) {
                                         System.out.println(result[1]);
                                         continue;
-                                    } else if (result[1].equals("Success")) {
+                                    } else if (result[0].equals("Success")) {
                                         System.out.println(result[1]);
                                         break;
                                     }
@@ -149,7 +149,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                                     if (result[0].equals("Error")) {
                                         System.out.println(result[1]);
                                         continue;
-                                    } else if (result[1].equals("Success")) {
+                                    } else if (result[0].equals("Success")) {
                                         System.out.println(result[1]);
                                         break;
                                     }
@@ -164,7 +164,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     } else if (response.equals("2")) {
 
                         while (true) {
-                            System.out.println("Please select an option:\n +" +
+                            System.out.println("Please select an option:\n" +
                                     "1. Create a new movie screening\n" +
                                     "2. Delete a movie screening \n" +
                                     "3. Exit");
@@ -428,19 +428,21 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     String[] times = parts[5].split(":");
                     int timeHour = Integer.parseInt(times[0]);
                     int timeMinute = Integer.parseInt(times[1]);
-                    Duration duration = Duration.parse(parts[5]);
-                    long num = duration.toMillis();
+                    //Duration duration = Duration.parse(parts[5]);
+                    //long num = duration.toMillis();
                     String[] open = this.openingHours.split(":");
                     String[] close = this.closingHours.split(":");
+                    /*
                     int openHour = Integer.parseInt(open[0]);
                     int closeHour = Integer.parseInt(close[0]);
                     int openMinutes = Integer.parseInt(open[1]);
                     int closeMinutes = Integer.parseInt(close[1]);
-                    if (timeHour < openHour || timeHour > closeHour || num > System.currentTimeMillis()) {
+                    if (timeHour < openHour || timeHour > closeHour) {
                         // Here is condition for invalid time. This reset may not work idk.
                         System.out.println("Invalid time!");
                         continue;
                     }
+                     */
 
                     double price = Double.parseDouble(parts[6]);
                     String response = reserveSeat(username, row, seatNum, theaterNum, time, price);
@@ -474,6 +476,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
         } catch (NumberFormatException e) {
             System.out.println("This is a wrong number format");
+            e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -630,7 +633,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
     private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum,
                                             String time, double price) {
         try {
-            Account account = accountDatabase.getAccount(username, "");
+            Account account = accountDatabase.getAccount(username);
 
             // Find the movie event that matches theater and time
             CinemaHallMovieEvent matchingEvent = null;
@@ -663,6 +666,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             if (reservationsObj instanceof List) {
                 ((List<Reservation>) reservationsObj).add(reservation);
             }
+            account.setReservations((ArrayList<Reservation>) reservationsObj);
 
             // Save everything to files
             accountDatabase.toFile("accounts.txt");
@@ -670,6 +674,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
             return "SUCCESS|Seat reserved successfully!";
         } catch (AccountNotFoundException e) {
+            e.printStackTrace();
             return "Error: Account not found.";
         } catch (SeatNotFoundException e) {
             return "Error: " + e.getMessage();
@@ -852,6 +857,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                 return "Error: Movie schedule already exists.";
             }
             movieSchedule = new CinemaHallMovieSchedule();
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
         } catch (Exception e) {
             return "Error: " + e.getMessage();
         }
@@ -1063,7 +1069,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
     public static synchronized void cinemaHallAddRemove(Scanner scan) {
         while (true) {
-            System.out.println("Please select an option:\n +" +
+            System.out.println("Please select an option:\n" +
                     "1. Create a Cinema Hall\n" +
                     "2. Delete a Cinema Hall\n" +
                     "3. Exit");
@@ -1113,11 +1119,10 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     } catch (NumberFormatException e) {
                         System.out.println("Error: Please enter valid numbers.");
                     }
-
-                    createCinemaHall(cinemaHallNumber, rows, seatsPerRow);
-                    System.out.println("Success: Cinema Hall created successfully!");
                     break;
                 }
+                createCinemaHall(cinemaHallNumber, rows, seatsPerRow);
+                System.out.println("Success: Cinema Hall created successfully!");
             }
             else if (response.equals("2")) {
                 int cinemaHallNumber = -1;

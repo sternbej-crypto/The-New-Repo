@@ -38,13 +38,14 @@ public class ServerTestCases {
         // Capture server output
         serverOutput = new ByteArrayOutputStream();
         System.setOut(new PrintStream(serverOutput));
-        String input = "no";
+        String input = "no\nVIEW_SCHEDULE";
         ByteArrayInputStream bais = new ByteArrayInputStream(input.getBytes());
         System.setIn(bais);
         // Start server on a separate thread
         Thread serverThread = new Thread(() -> {
             try {
                 MovieTheaterServer.main(new String[]{});
+                System.setIn(System.in);
             } catch (Exception e) {
                 e.printStackTrace();
             }

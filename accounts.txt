@@ -1,8 +1,9 @@
 American|fuck|
-testuser|testpass|
-testuser|testpass|
-testuser|testpass|
-testuser|testpass|
-testuser|testpass|
-testuser|testpass|
 jade2|pass2|
+testuser|testpass|
+testuser|testpass|
+testuser|testpass|
+testuser|testpass|
+testuser|testpass|
+testuser|testpass|
+jade62|osr|F;18;15:00;2;10.00;|
