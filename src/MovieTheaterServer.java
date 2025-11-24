@@ -138,11 +138,11 @@ public class MovieTheaterServer implements Runnable {
                                     String operationResult = setOpeningHours(scan.nextLine());
                                     // Regex to divide by is |
                                     // Second value contains the message with details on success or failure
-                                    String[] result =  operationResult.split("\\|");
-                                    if (result[0].equals("ERROR")) {
+                                    String[] result =  operationResult.split(": ");
+                                    if (result[0].equals("Error")) {
                                         System.out.println(result[1]);
                                         continue;
-                                    } else if (result[1].equals("SUCCESS")) {
+                                    } else if (result[1].equals("Success")) {
                                         System.out.println(result[1]);
                                         break;
                                     }
@@ -154,11 +154,11 @@ public class MovieTheaterServer implements Runnable {
                                     String operationResult = setClosingHours(scan.nextLine());
                                     // Regex to divide by is |
                                     // Second value contains the message with details on success or failure
-                                    String[] result =  operationResult.split("\\|");
-                                    if (result[0].equals("ERROR")) {
+                                    String[] result =  operationResult.split(": ");
+                                    if (result[0].equals("Error")) {
                                         System.out.println(result[1]);
                                         continue;
-                                    } else if (result[1].equals("SUCCESS")) {
+                                    } else if (result[1].equals("Success")) {
                                         System.out.println(result[1]);
                                         break;
                                     }
@@ -207,6 +207,7 @@ public class MovieTheaterServer implements Runnable {
                                     String duration = scan.nextLine();
                                     try {
                                         movieLength = Integer.parseInt(duration);
+                                        break;
                                     } catch (NumberFormatException e) {
                                         System.out.println("Invalid number.");
                                         break;
@@ -230,7 +231,7 @@ public class MovieTheaterServer implements Runnable {
                                 }
 
                                 while (true) {
-                                    System.out.println("Please input the date of the movie(MM-DD-YY");
+                                    System.out.println("Please input the date of the movie(MM-DD-YY)");
                                     date = scan.nextLine();
 
 
@@ -268,10 +269,10 @@ public class MovieTheaterServer implements Runnable {
 
                                 String operationResult = createEvent(theaterNumber, movieLength,
                                         timeStart, date, movieName, price);
-                                String[] result = operationResult.split("\\|");
-                                if (result[0].equals("ERROR")) {
+                                String[] result = operationResult.split(": ");
+                                if (result[0].equals("Error")) {
                                     System.out.println(result[1]);
-                                } else if(result[0].equals("SUCCESS")) {
+                                } else if(result[0].equals("Success")) {
                                     System.out.println(result[1]);
                                 }
                                 break;
@@ -343,10 +344,10 @@ public class MovieTheaterServer implements Runnable {
 
 
                                     String operationResult = removeEvent(theaterNumber, movieName, date, timeStart);
-                                    String[] result = operationResult.split("\\|");
-                                    if (result[0].equals("ERROR")) {
+                                    String[] result = operationResult.split(": ");
+                                    if (result[0].equals("Error")) {
                                         System.out.println(result[1]);
-                                    } else if(result[0].equals("SUCCESS")) {
+                                    } else if(result[0].equals("Success")) {
                                         System.out.println(result[1]);
                                     }
                                     break;
@@ -361,7 +362,7 @@ public class MovieTheaterServer implements Runnable {
                     } else if (response.equals("3")) {
                         massBookSeats(scan, adminAccount.getUsername());
                     } else if (response.equals("4")) {
-
+                        cinemaHallAddRemove(scan);
                     } else if (response.equals("5")) {
                         lockSeat(scan);
                     } else if (response.equals("6")) {
@@ -541,6 +542,7 @@ public class MovieTheaterServer implements Runnable {
             accountDatabase.getAccount(username, "");
             return "Error: Username already exists.";
         } catch (AccountNotFoundException e) {
+            String error = e.getMessage(); //since catch block cannot be empty
         }
 
         if (username.isEmpty() || password.isEmpty()) {
@@ -769,7 +771,7 @@ public class MovieTheaterServer implements Runnable {
         } catch (Exception e) {
             return "Error: " + e.getMessage();
         }
-        return "SUCCESS|" + theaterName + " created successfully!";
+        return "Success: " + theaterName + " created successfully!";
     }
 
 
@@ -824,7 +826,7 @@ public class MovieTheaterServer implements Runnable {
         } catch (Exception e) {
             return "Error: " + e.getMessage();  // Handle any other exceptions
         }
-        return "SUCCESS|Opening hours set to " + openingHours + " successfully!";
+        return "Success: Opening hours set to " + openingHours + " successfully!";
     }
 
     /**
@@ -843,7 +845,7 @@ public class MovieTheaterServer implements Runnable {
         } catch (Exception e) {
             return "Error: " + e.getMessage();  // Handle any other exceptions
         }
-        return "SUCCESS|Closing hours set to " + closingHours + " successfully!";
+        return "Success: Closing hours set to " + closingHours + " successfully!";
     }
 
     /**
@@ -862,7 +864,7 @@ public class MovieTheaterServer implements Runnable {
         } catch (Exception e) {
             return "Error: " + e.getMessage();
         }
-        return "SUCCESS|Movie Schedule created successfully!";
+        return "Success: Movie Schedule created successfully!";
     }
 
     /**
@@ -1009,9 +1011,9 @@ public class MovieTheaterServer implements Runnable {
             movieSchedule.addMovieEvent(cinemaHallMovieEvent);
             movieSchedule.writeCinemaHallMovieScheduleToFile();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
-        return "SUCCESS|Movie Schedule created successfully!";
+        return "Success: Movie Schedule created successfully!";
     }
 
     public static synchronized String removeEvent(int cinemaHallNumber, String movieName, String date, String startTime) {
@@ -1020,8 +1022,108 @@ public class MovieTheaterServer implements Runnable {
             movieSchedule.removeMovieEvent(cinemaHallMovieEvent);
             movieSchedule.writeCinemaHallMovieScheduleToFile();
         } catch (Exception e) {
-            return "ERROR|" + e.getMessage();
+            return "Error: " + e.getMessage();
         }
-        return "SUCCESS|Movie Schedule removed successfully!";
+        return "Success: Movie Schedule removed successfully!";
+    }
+
+    public static synchronized String removeCinemaHall(int cinemaHallNumber) {
+        try {
+            theater.removeCinemaHall(cinemaHallNumber);
+        } catch (CinemaHallEventNotFoundException e) {
+            System.out.println("Error: Cinema Hall not found.");
+        }
+        return "Success: Cinema Hall removed successfully!";
+    }
+
+    public static synchronized void cinemaHallAddRemove(Scanner scan) {
+        while (true) {
+            System.out.println("Please select an option:\n +" +
+                    "1. Create a Cinema Hall\n" +
+                    "2. Delete a Cinema Hall\n" +
+                    "3. Exit");
+            String response = scan.nextLine();
+            if (response.equals("1")) {
+                int cinemaHallNumber = -1;
+                int rows = -1;
+                int seatsPerRow = -1;
+                while (true) {
+                    System.out.println("Enter cinema hall number");
+                    try {
+                        cinemaHallNumber = Integer.parseInt(scan.nextLine());
+                        if (cinemaHallNumber < 0) {
+                            System.out.println("Error: Please enter a number greater than 0.");
+                            continue;
+                        }
+                        break;
+                    } catch (NumberFormatException e) {
+                        System.out.println("Error: Please enter valid numbers.");
+                    }
+
+                }
+                while (true) {
+                    System.out.println("Enter the number of rows in the cinema hall");
+                    try {
+                        rows = Integer.parseInt(scan.nextLine());
+                        if (rows < 0) {
+                            System.out.println("Error: Please enter a number greater than 0.");
+                            continue;
+                        }
+                        break;
+                    } catch (NumberFormatException e) {
+                        System.out.println("Error: Please enter valid numbers.");
+                    }
+
+                }
+
+                while (true) {
+                    System.out.println("Enter the number of seats per row in the cinema hall");
+                    try {
+                        seatsPerRow = Integer.parseInt(scan.nextLine());
+                        if (seatsPerRow < 0) {
+                            System.out.println("Error: Please enter a number greater than 0.");
+                            continue;
+                        }
+                        break;
+                    } catch (NumberFormatException e) {
+                        System.out.println("Error: Please enter valid numbers.");
+                    }
+
+                    createCinemaHall(cinemaHallNumber, rows, seatsPerRow);
+                    System.out.println("Success: Cinema Hall created successfully!");
+                    break;
+                }
+            }
+            else if (response.equals("2")) {
+                int cinemaHallNumber = -1;
+                while (true) {
+                    System.out.println("Enter cinema hall number");
+                    try {
+                        cinemaHallNumber = Integer.parseInt(scan.nextLine());
+                        if (cinemaHallNumber < 0) {
+                            System.out.println("Error: Please enter a number greater than 0.");
+                            continue;
+                        }
+                        break;
+                    } catch (NumberFormatException e) {
+                        System.out.println("Error: Please enter valid numbers.");
+                    }
+                    try {
+                        theater.removeCinemaHall(cinemaHallNumber);
+                        System.out.println("Success: Cinema Hall removed successfully!");
+                    } catch (CinemaHallEventNotFoundException e) {
+                        System.out.println("Error: Cinema Hall not found.");
+                    }
+                    break;
+                }
+
+            }
+            else if (response.equals("3")) {
+                break;
+            }
+            else {
+                System.out.println("Error: Invalid input.");
+            }
+        }
     }
 }
