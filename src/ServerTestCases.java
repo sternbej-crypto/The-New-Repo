@@ -38,7 +38,7 @@ public class ServerTestCases {
         // Capture server output
         serverOutput = new ByteArrayOutputStream();
         System.setOut(new PrintStream(serverOutput));
-        String input = "no";
+        String input = "no\n";
         ByteArrayInputStream bais = new ByteArrayInputStream(input.getBytes());
         System.setIn(bais);
         // Start server on a separate thread
@@ -55,7 +55,7 @@ public class ServerTestCases {
         serverThread.start();
 
         // Give the server time to bind to port 4443
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @AfterClass
