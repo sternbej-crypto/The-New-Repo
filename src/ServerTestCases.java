@@ -4,6 +4,7 @@ import org.junit.Test;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -37,7 +38,9 @@ public class ServerTestCases {
         // Capture server output
         serverOutput = new ByteArrayOutputStream();
         System.setOut(new PrintStream(serverOutput));
-
+        String input = "no";
+        ByteArrayInputStream bais = new ByteArrayInputStream(input.getBytes());
+        System.setIn(bais);
         // Start server on a separate thread
         Thread serverThread = new Thread(() -> {
             try {
@@ -91,7 +94,7 @@ public class ServerTestCases {
         );
     }
 
-    @Test
+    @Test(timeout=5000)
     public void testServerHandlesClientRequest() throws Exception {
         // Test to ensure that the server is receiving requests from the client, specifically commands such as
         // requests to view schedule
@@ -114,7 +117,7 @@ public class ServerTestCases {
         clientSocket.close();
     }
 
-    @Test
+    @Test(timeout=5000)
     public void createAccountDeleteAccountTest() throws Exception {
         // Test to ensure that the creating and deleting account works as intended
 
@@ -143,5 +146,21 @@ public class ServerTestCases {
         clientSocket.close();
     }
 
+    @Test
+    public void testCreateEvent() {
+        CinemaHall hall = new CinemaHall(1, 20, 20);
+        CinemaHallMovieSchedule schedule = new CinemaHallMovieSchedule();
+        CinemaHallMovieEvent event = new CinemaHallMovieEvent(hall, 90, "15:00", "12-01-25", "A Minecraft Movie", 10);
+        schedule.addMovieEvent(event);
+    }
 
+    @Test
+    public void testMassBookSeats() throws SeatUnavailableException {
+        CinemaHall hall = new CinemaHall(1, 20, 20);
+        CinemaHallMovieSchedule schedule = new CinemaHallMovieSchedule();
+        CinemaHallMovieEvent event = new CinemaHallMovieEvent(hall, 90, "15:00", "12-01-25", "A Minecraft Movie", 10);
+        schedule.addMovieEvent(event);
+        List<Seat> seats = event.massBookMethod(20);
+        assertEquals(20, seats.size());
+    }
 }
