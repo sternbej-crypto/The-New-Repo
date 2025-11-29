@@ -1,3 +1,6 @@
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.Scanner;
 import java.util.ArrayList;
@@ -7,6 +10,7 @@ import java.time.Duration;
 import java.time.LocalTime;
 import java.util.List;
 import java.time.Clock;
+import javax.swing.*;
 /**
  * Client-side interface for theater reservations
  * Connects to server to handle account management, seat bookings, and reservations
@@ -17,29 +21,95 @@ import java.time.Clock;
  */
 
 public class MovieTheaterClient {
+    private final String TITLE = "Movie Reservation Manager";
     private Socket socket;
     private BufferedReader br;
     private PrintWriter pw;
     private String currentUser;
     private Clock clock;
+    private static boolean keepGoing = false;
+
+    private static String username;
+    private static String password;
+
+    //Swing vars
+    JFrame frame;
+    JButton loginButton;
+    JButton cancelButton;
+    JTextField usernameField;
+    JPasswordField passwordField;
+    Object gatekeeper = new Object();
+
+    ActionListener actionListener = new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (e.getSource() == loginButton) {
+                username = usernameField.getText();
+                password = passwordField.getText();
+
+                try {
+                    // Send login request to server
+                    pw.println("LOGIN|" + username + "|" + password);
+                    pw.flush();
+
+                    String response = br.readLine();
+                    String[] parts = response.split("\\|");
+
+                    if (parts[0].equals("SUCCESS")) {
+                        currentUser = username;
+                        System.out.println(parts[1]);
+                    } else {
+                        System.out.println(parts[1]);
+                    }
+                } catch (IOException ex) {
+                    System.out.println("Error communicating with server.");
+                    ex.printStackTrace();
+                }
+                frame.setVisible(false);
+                synchronized (gatekeeper) {
+                    gatekeeper.notifyAll();
+                }
+            }
+            if (e.getSource() == cancelButton) {
+                frame.setVisible(false);
+                synchronized (gatekeeper) {
+                    gatekeeper.notifyAll();
+                }
+            }
+        }
+    };
+
     public MovieTheaterClient() {
         this.currentUser = null;
-        try {
-            this.socket = new Socket("localhost", 4443);
-            this.br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.pw = new PrintWriter(socket.getOutputStream());
+        while (true) {
+            try {
+                this.socket = new Socket("localhost", 4443);
+                this.br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                this.pw = new PrintWriter(socket.getOutputStream());
+                keepGoing = true;
+                break;
 
-        } catch (IOException e) {
-            System.out.println("Error connecting to server.");
-            e.printStackTrace();
+            } catch (IOException e) {
+                Object[] options = {"Retry", "Exit"};
+                int option = JOptionPane.showInternalOptionDialog(null, "Error connecting to server.", TITLE,
+                    JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE, null, options, options[0]);
+                System.out.println(option);
+                if (Math.abs(option) == 1) {
+                    break;
+                }
+            }
         }
     }
 
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
         MovieTheaterClient client = new MovieTheaterClient();
-        client.run(scan);
-        scan.close();
+        if (keepGoing) {
+            client.run(scan);
+            scan.close();
+        } else {
+            throw new RuntimeException("User closed program");
+        }
     }
 
     public void run(Scanner scan) {
@@ -64,27 +134,37 @@ public class MovieTheaterClient {
     }
 
     private boolean showLoginMenu(Scanner scan) {
+        /*
         System.out.println("\nLogin Menu");
         System.out.println("1. Create Account");
         System.out.println("2. Login");
         System.out.println("3. Exit");
         System.out.println("Choose an option:");
+         */
+        Object[] options = {"Login", "Create Account", "Exit"};
+        int choice = -1;
+        do {
+            choice = JOptionPane.showInternalOptionDialog(null, "Please select an option:", TITLE,
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
+            switch (choice) {
+                case 1:
+                    createAccount(scan);
+                    break;
+                case 0:
+                    login(scan);
+                    break;
+                case 2:
+                    return false;
+            }
 
-        String choice = scan.nextLine().trim();
-
-        switch (choice) {
-            case "1":
-                createAccount(scan);
-                break;
-            case "2":
-                login(scan);
-                break;
-            case "3":
-                return false;
-            default:
-                System.out.println("Invalid option. Please try again.");
-        }
-
+            synchronized (gatekeeper) {
+                try {
+                    gatekeeper.wait();
+                } catch (InterruptedException e) {
+                    continue;
+                }
+            }
+        } while (choice != -1 && currentUser == null);
         return true;
     }
 
@@ -162,6 +242,7 @@ public class MovieTheaterClient {
     }
 
     private void login(Scanner scan) {
+        /*
         System.out.println("\nLogin");
 
         System.out.println("Enter username:");
@@ -170,24 +251,39 @@ public class MovieTheaterClient {
         System.out.println("Enter password:");
         String password = scan.nextLine().trim();
 
-        try {
-            // Send login request to server
-            pw.println("LOGIN|" + username + "|" + password);
-            pw.flush();
+         */
+        frame = new JFrame();
+        Container content = frame.getContentPane();
+        content.setLayout(new BorderLayout());
 
-            String response = br.readLine();
-            String[] parts = response.split("\\|");
+        JPanel south = new JPanel();
+        loginButton = new JButton("Login");
+        loginButton.addActionListener(actionListener);
+        cancelButton = new JButton("Cancel");
+        cancelButton.addActionListener(actionListener);
+        south.add(loginButton);
+        south.add(cancelButton);
+        content.add(south, BorderLayout.SOUTH);
 
-            if (parts[0].equals("SUCCESS")) {
-                currentUser = username;
-                System.out.println(parts[1]);
-            } else {
-                System.out.println(parts[1]);
-            }
-        } catch (IOException e) {
-            System.out.println("Error communicating with server.");
-            e.printStackTrace();
-        }
+        JPanel north = new JPanel();
+        JLabel usernameLabel = new JLabel("Username:");
+        usernameField = new JTextField(15);
+        north.add(usernameLabel);
+        north.add(usernameField);
+        content.add(north, BorderLayout.NORTH);
+
+        JPanel center = new JPanel();
+        JLabel passwordLabel = new JLabel("Password:");
+        passwordField = new JPasswordField(15);
+
+        center.add(passwordLabel);
+        center.add(passwordField);
+        content.add(center, BorderLayout.CENTER);
+
+        frame.setSize(400, 150);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setVisible(true);
     }
 
     private void logout() {
