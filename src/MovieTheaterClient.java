@@ -42,6 +42,7 @@ public class MovieTheaterClient {
     JPasswordField passwordField;
     
     Object gatekeeper = new Object();
+    private JFrame mainMenuFrame; // Main Menu Frame
 
     ActionListener actionListener = new ActionListener() {
         @Override
@@ -180,65 +181,71 @@ public class MovieTheaterClient {
 
     public void run(Scanner scan) {
         System.out.println("Welcome to Cinema Hall Reservation");
+        boolean running = true;
 
-        // Start with login menu
-        showLoginMenu();
-
-        // According to Java docs, this is used to help clean up and remove resources of code when JVM is shutting down
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            try {
-                socket.close();
-            } catch (IOException e) {
-                e.printStackTrace();
+        // Main loop - show login or main menu based on login status
+        while (running) {
+            if (currentUser == null) {
+                running = showLoginMenu(scan);
+            } else {
+                showMainMenu(scan);
             }
-        }));
+        }
+
+        JOptionPane.showMessageDialog(null, "Thank you for using Cinema Hall Reservations!",
+            TITLE, JOptionPane.INFORMATION_MESSAGE);
+        try {
+            socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    private void showLoginMenu() {
-        frame = new JFrame();
-        frame.setTitle(TITLE);
-        frame.setSize(400, 150);
-        frame.setLayout(new BorderLayout());
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null);
+    private boolean showLoginMenu(Scanner scan) {
+        Object[] options = {"Login", "Create Account", "Exit"};
+        int choice = -1;
+        do {
+            choice = JOptionPane.showInternalOptionDialog(null, "Please select an option:", TITLE,
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
+            switch (choice) {
+                case 1:
+                    createAccount(scan);
+                    break;
+                case 0:
+                    login(scan);
+                    break;
+                case 2:
+                    return false;
+            }
 
-        // North panel - username
-        JPanel north = new JPanel();
-        north.add(new JLabel("Username:"));
-        usernameField = new JTextField(15);
-        north.add(usernameField);
-        frame.add(north, BorderLayout.NORTH);
-
-        // Center panel - password
-        JPanel center = new JPanel();
-        center.add(new JLabel("Password:"));
-        passwordField = new JPasswordField(15);
-        center.add(passwordField);
-        frame.add(center, BorderLayout.CENTER);
-
-        // South panel - buttons
-        JPanel south = new JPanel();
-        loginButton = new JButton("Login");
-        loginButton.addActionListener(actionListener);
-        createAccountButton = new JButton("Create Account");
-        createAccountButton.addActionListener(actionListener);
-        south.add(loginButton);
-        south.add(createAccountButton);
-        frame.add(south, BorderLayout.SOUTH);
-
-        frame.setVisible(true);
+            synchronized (gatekeeper) {
+                try {
+                    gatekeeper.wait();
+                } catch (InterruptedException e) {
+                    continue;
+                }
+            }
+        } while (choice != -1 && currentUser == null);
+        return true;
     }
 
-    private void showMainMenu() {
+    private void showMainMenu(Scanner scan) {
+        if (mainMenuFrame != null && mainMenuFrame.isVisible()) {
+            mainMenuFrame.toFront(); // frame already exists
+            System.out.println("STaP");
+            return;
+        }
 
-        frame.setSize(400, 350);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLayout(new BorderLayout());
+        JFrame mainMenuFrame = new JFrame();
+
+        mainMenuFrame.setSize(400, 350);
+        mainMenuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        mainMenuFrame.setLayout(new BorderLayout());
 
         // Header
         JLabel welcomeLabel = new JLabel("Welcome, " + currentUser + "!", SwingConstants.CENTER);
         welcomeLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        frame.add(welcomeLabel, BorderLayout.NORTH);
+        mainMenuFrame.add(welcomeLabel, BorderLayout.NORTH);
 
         // Button panel
         JPanel panel = new JPanel();
@@ -261,7 +268,7 @@ public class MovieTheaterClient {
         panel.add(btnLogout);
 
 
-        frame.add(panel, BorderLayout.CENTER);
+        mainMenuFrame.add(panel, BorderLayout.CENTER);
 
         // --- ACTION LISTENERS for the buttons. They use lambda version of Action Listeners. Feel free to change them
         // if it is confusing. More information can be found in the Java docs
@@ -273,11 +280,11 @@ public class MovieTheaterClient {
         //btnDeleteAccount.addActionListener(e -> deleteAccountGUI());
         btnLogout.addActionListener(e -> {
             logout();
-            frame.dispose();
+            mainMenuFrame.dispose();
         });
 
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+        mainMenuFrame.setLocationRelativeTo(null);
+        mainMenuFrame.setVisible(true);
     }
 
     private void createAccount(Scanner scan) {
