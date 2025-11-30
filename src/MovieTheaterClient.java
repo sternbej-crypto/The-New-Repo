@@ -42,6 +42,7 @@ public class MovieTheaterClient {
     JPasswordField passwordField;
     
     Object gatekeeper = new Object();
+    private JFrame mainMenuFrame; // Main Menu Frame
 
     ActionListener actionListener = new ActionListener() {
         @Override
@@ -187,7 +188,7 @@ public class MovieTheaterClient {
             if (currentUser == null) {
                 running = showLoginMenu(scan);
             } else {
-                running = showMainMenu(scan);
+                showMainMenu(scan);
             }
         }
 
@@ -228,44 +229,61 @@ public class MovieTheaterClient {
         return true;
     }
 
-    private boolean showMainMenu(Scanner scan) {
-        System.out.println("Welcome, " + currentUser + "!");
-        System.out.println("1. View Movie Schedule");
-        System.out.println("2. Reserve Seats");
-        System.out.println("3. View My Reservations");
-        System.out.println("4. Cancel Reservation");
-        System.out.println("5. Delete Account");
-        System.out.println("6. Logout");
-        System.out.println("7. Exit");
-        System.out.println("Choose an option:");
-
-        String choice = scan.nextLine().trim();
-
-        switch (choice) {
-            case "1":
-                viewMovieSchedule();
-                break;
-            case "2":
-                reserveSeats(scan);
-                break;
-            case "3":
-                viewMyReservations();
-                break;
-            case "4":
-                cancelReservation(scan);
-                break;
-            case "5":
-                deleteAccount(scan);
-                break;
-            case "6":
-                logout();
-                break;
-            case "7":
-                return false;
-            default:
-                System.out.println("Invalid option. Please try again.");
+    private void showMainMenu(Scanner scan) {
+        if (mainMenuFrame != null && mainMenuFrame.isVisible()) {
+            mainMenuFrame.toFront(); // frame already exists
+            return;
         }
-        return true;
+
+        mainMenuFrame = new JFrame();
+
+        mainMenuFrame.setSize(400, 350);
+        mainMenuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        mainMenuFrame.setLayout(new BorderLayout());
+
+        // Header
+        JLabel welcomeLabel = new JLabel("Welcome, " + currentUser + "!", SwingConstants.CENTER);
+        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        mainMenuFrame.add(welcomeLabel, BorderLayout.NORTH);
+
+        // Button panel
+        JPanel panel = new JPanel();
+        // Panel layout(grid)
+        panel.setLayout(new GridLayout(3, 2, 10, 10));
+
+        JButton btnViewSchedule = new JButton("View Movie Schedule");
+        JButton btnReserveSeats = new JButton("Reserve Seats");
+        JButton btnViewReservations = new JButton("View My Reservations");
+        JButton btnCancelReservation = new JButton("Cancel Reservation");
+        JButton btnDeleteAccount = new JButton("Delete Account");
+        JButton btnLogout = new JButton("Logout");
+
+        // Add buttons to panel
+        panel.add(btnViewSchedule);
+        panel.add(btnReserveSeats);
+        panel.add(btnViewReservations);
+        panel.add(btnCancelReservation);
+        panel.add(btnDeleteAccount);
+        panel.add(btnLogout);
+
+
+        mainMenuFrame.add(panel, BorderLayout.CENTER);
+
+        // --- ACTION LISTENERS for the buttons. They use lambda version of Action Listeners. Feel free to change them
+        // if it is confusing. More information can be found in the Java docs
+        // Commented out code are methods which are not compatible with the current implementation of the main menu
+        btnViewSchedule.addActionListener(e -> viewMovieSchedule());
+        //btnReserveSeats.addActionListener(e -> reserveSeats());
+        btnViewReservations.addActionListener(e -> viewMyReservations());
+        //btnCancelReservation.addActionListener(e -> cancelReservation());
+        //btnDeleteAccount.addActionListener(e -> deleteAccountGUI());
+        btnLogout.addActionListener(e -> {
+            logout();
+            mainMenuFrame.dispose();
+        });
+
+        mainMenuFrame.setLocationRelativeTo(null);
+        mainMenuFrame.setVisible(true);
     }
 
     private void createAccount(Scanner scan) {
