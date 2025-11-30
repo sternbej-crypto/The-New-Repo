@@ -36,6 +36,7 @@ public class MovieTheaterClient {
     JFrame frame;
     JButton loginButton;
     JButton cancelButton;
+    JButton createAccountButton;
     JTextField usernameField;
     JPasswordField passwordField;
     Object gatekeeper = new Object();
@@ -60,9 +61,46 @@ public class MovieTheaterClient {
                         System.out.println(parts[1]);
                     } else {
                         System.out.println(parts[1]);
+                        username = "";
+                        password = "";
                     }
                 } catch (IOException ex) {
-                    System.out.println("Error communicating with server.");
+                    JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                        TITLE, JOptionPane.ERROR_MESSAGE);
+                    ex.printStackTrace();
+                }
+                frame.setVisible(false);
+                synchronized (gatekeeper) {
+                    gatekeeper.notifyAll();
+                }
+            }
+            if (e.getSource() == createAccountButton) {
+                username = usernameField.getText();
+                password = passwordField.getText();
+                if (username.isEmpty() || password.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Username and password cannot be empty.",
+                        TITLE, JOptionPane.ERROR_MESSAGE);
+                    username = "";
+                    password = "";
+                    return;
+                }
+
+                try {
+                    // Send create account request to server
+                    pw.println("CREATE_ACCOUNT|" + username + "|" + password);
+                    pw.flush();
+
+                    String response = br.readLine();
+                    String[] parts = response.split("\\|");
+
+                    if (parts[0].equals("SUCCESS")) {
+                        System.out.println(parts[1]);
+                    } else {
+                        System.out.println(parts[1]);
+                    }
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                        TITLE, JOptionPane.ERROR_MESSAGE);
                     ex.printStackTrace();
                 }
                 frame.setVisible(false);
@@ -125,7 +163,8 @@ public class MovieTheaterClient {
             }
         }
 
-        System.out.println("\nThank you for using Cinema Hall Reservations!");
+        JOptionPane.showMessageDialog(null, "Thank you for using Cinema Hall Reservations!",
+            TITLE, JOptionPane.INFORMATION_MESSAGE);
         try {
             socket.close();
         } catch (IOException e) {
@@ -134,13 +173,6 @@ public class MovieTheaterClient {
     }
 
     private boolean showLoginMenu(Scanner scan) {
-        /*
-        System.out.println("\nLogin Menu");
-        System.out.println("1. Create Account");
-        System.out.println("2. Login");
-        System.out.println("3. Exit");
-        System.out.println("Choose an option:");
-         */
         Object[] options = {"Login", "Create Account", "Exit"};
         int choice = -1;
         do {
@@ -209,49 +241,42 @@ public class MovieTheaterClient {
     }
 
     private void createAccount(Scanner scan) {
-        System.out.println("\nCreate Account");
+        frame = new JFrame();
+        Container content = frame.getContentPane();
+        content.setLayout(new BorderLayout());
 
-        System.out.println("Enter username:");
-        String username = scan.nextLine().trim();
+        JPanel south = new JPanel();
+        createAccountButton = new JButton("Create Account");
+        createAccountButton.addActionListener(actionListener);
+        cancelButton = new JButton("Cancel");
+        cancelButton.addActionListener(actionListener);
+        south.add(createAccountButton);
+        south.add(cancelButton);
+        content.add(south, BorderLayout.SOUTH);
 
-        System.out.println("Enter password:");
-        String password = scan.nextLine().trim();
+        JPanel north = new JPanel();
+        JLabel usernameLabel = new JLabel("Username:");
+        usernameField = new JTextField(15);
+        north.add(usernameLabel);
+        north.add(usernameField);
+        content.add(north, BorderLayout.NORTH);
 
-        if (username.isEmpty() || password.isEmpty()) {
-            System.out.println("Error: Username and password cannot be empty.");
-            return;
-        }
+        JPanel center = new JPanel();
+        JLabel passwordLabel = new JLabel("Password:");
+        passwordField = new JPasswordField(15);
 
-        try {
-            // Send create account request to server
-            pw.println("CREATE_ACCOUNT|" + username + "|" + password);
-            pw.flush();
+        center.add(passwordLabel);
+        center.add(passwordField);
+        content.add(center, BorderLayout.CENTER);
 
-            String response = br.readLine();
-            String[] parts = response.split("\\|");
-
-            if (parts[0].equals("SUCCESS")) {
-                System.out.println(parts[1]);
-            } else {
-                System.out.println(parts[1]);
-            }
-        } catch (IOException e) {
-            System.out.println("Error communicating with server.");
-            e.printStackTrace();
-        }
+        frame.setTitle(TITLE);
+        frame.setSize(400, 150);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setVisible(true);
     }
 
     private void login(Scanner scan) {
-        /*
-        System.out.println("\nLogin");
-
-        System.out.println("Enter username:");
-        String username = scan.nextLine().trim();
-
-        System.out.println("Enter password:");
-        String password = scan.nextLine().trim();
-
-         */
         frame = new JFrame();
         Container content = frame.getContentPane();
         content.setLayout(new BorderLayout());
@@ -280,6 +305,7 @@ public class MovieTheaterClient {
         center.add(passwordField);
         content.add(center, BorderLayout.CENTER);
 
+        frame.setTitle(TITLE);
         frame.setSize(400, 150);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -344,7 +370,8 @@ public class MovieTheaterClient {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error communicating with server.");
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                TITLE, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -376,10 +403,11 @@ public class MovieTheaterClient {
 
             System.out.println(parts[0]);
         } catch (NumberFormatException e) {
-            System.out.println("Please enter valid numbers.");
+            JOptionPane.showMessageDialog(null, "Please enter valid numbers.",
+                TITLE, JOptionPane.ERROR_MESSAGE);
         } catch (IOException e) {
-            System.out.println("Error communicating with server.");
-            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                TITLE, JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -414,8 +442,8 @@ public class MovieTheaterClient {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error communicating with server.");
-            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                TITLE, JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -447,10 +475,11 @@ public class MovieTheaterClient {
 
             System.out.println(parts[1]);
         } catch (NumberFormatException e) {
-            System.out.println("Please enter a valid number.");
+            JOptionPane.showMessageDialog(null, "Please enter a valid number.",
+                TITLE, JOptionPane.ERROR_MESSAGE);
         } catch (IOException e) {
-            System.out.println("Error communicating with server.");
-            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                TITLE, JOptionPane.ERROR_MESSAGE);
         }
     }
 
