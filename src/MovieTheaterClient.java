@@ -37,8 +37,10 @@ public class MovieTheaterClient {
     JButton loginButton;
     JButton cancelButton;
     JButton createAccountButton;
+    JButton deleteAccountButton;
     JTextField usernameField;
     JPasswordField passwordField;
+    
     Object gatekeeper = new Object();
 
     ActionListener actionListener = new ActionListener() {
@@ -110,6 +112,32 @@ public class MovieTheaterClient {
             }
             if (e.getSource() == cancelButton) {
                 frame.setVisible(false);
+                synchronized (gatekeeper) {
+                    gatekeeper.notifyAll();
+                }
+            }
+            if (e.getSource() == deleteAccountButton) {
+                password = passwordField.getText();
+
+                try {
+                    // Request to delete account
+                    pw.println("DELETE_ACCOUNT|" + currentUser + "|" + password);
+                    pw.flush();
+
+                    String response = br.readLine();
+                    String[] parts = response.split("\\|");
+
+                    if (parts[0].equals("SUCCESS")) {
+                        JOptionPane.showMessageDialog(null, "Account deleted successfully!",
+                            TITLE, JOptionPane.INFORMATION_MESSAGE);
+                        currentUser = null;
+                    } else {
+                        JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                        TITLE, JOptionPane.ERROR_MESSAGE);
+                }
                 synchronized (gatekeeper) {
                     gatekeeper.notifyAll();
                 }
@@ -313,12 +341,12 @@ public class MovieTheaterClient {
     }
 
     private void logout() {
-        System.out.println("Logging out...");
         currentUser = null;
-        System.out.println("Logged out successfully.");
+        JOptionPane.showMessageDialog(null, "Logged out successfully.", TITLE, JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void deleteAccount(Scanner scan) {
+        /*
         System.out.println("\nDelete Account");
         System.out.println("Warning: This action cannot be undone!");
         System.out.println("Are you sure you want to delete your account? (y/n):");
@@ -332,25 +360,36 @@ public class MovieTheaterClient {
 
         System.out.println("Enter your password to confirm:");
         String password = scan.nextLine().trim();
-
-        try {
-            // Request to delete account
-            pw.println("DELETE_ACCOUNT|" + currentUser + "|" + password);
-            pw.flush();
-
-            String response = br.readLine();
-            String[] parts = response.split("\\|");
-
-            if (parts[0].equals("SUCCESS")) {
-                System.out.println(parts[1]);
-                currentUser = null;
-            } else {
-                System.out.println(parts[1]);
-            }
-        } catch (IOException e) {
-            System.out.println("Error communicating with server.");
-            e.printStackTrace();
-        }
+        */
+        frame = new JFrame();
+        Container content = frame.getContentPane();
+        content.setLayout(new BorderLayout());
+        JPanel north = new JPanel();
+        JLabel deleteLabel = new JLabel("<html>To delete your account, please enter your password " +
+            "or click \"Cancel\" to cancel.<br>Warning: This cannot be undone!</html>");
+        north.add(deleteLabel);
+        content.add(north, BorderLayout.NORTH);
+        JPanel center = new JPanel();
+        JLabel passwordLabel = new JLabel("Password:");
+        passwordField = new JPasswordField(25);
+        center.add(passwordLabel);
+        center.add(passwordField);
+        content.add(center, BorderLayout.CENTER);
+        
+        JPanel south = new JPanel();
+        deleteAccountButton = new JButton("Delete Account");
+        deleteAccountButton.addActionListener(actionListener);
+        south.add(deleteAccountButton);
+        cancelButton = new JButton("Cancel");
+        cancelButton.addActionListener(actionListener);
+        south.add(cancelButton);
+        content.add(south, BorderLayout.SOUTH);
+        
+        frame.setTitle(TITLE);
+        frame.setSize(500, 150);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setVisible(true);
     }
 
     private void viewMovieSchedule() {
