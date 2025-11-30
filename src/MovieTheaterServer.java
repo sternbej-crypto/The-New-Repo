@@ -572,7 +572,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             accountDatabase.toFile("accounts.txt");
             return "SUCCESS|Account deleted successfully.";
         } catch (AccountNotFoundException e) {
-            return "Error: " + e.getMessage();
+            return "ERROR|Incorrect Password.";
         }
     }
 
