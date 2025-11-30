@@ -232,11 +232,10 @@ public class MovieTheaterClient {
     private void showMainMenu(Scanner scan) {
         if (mainMenuFrame != null && mainMenuFrame.isVisible()) {
             mainMenuFrame.toFront(); // frame already exists
-            System.out.println("STaP");
             return;
         }
 
-        JFrame mainMenuFrame = new JFrame();
+        mainMenuFrame = new JFrame();
 
         mainMenuFrame.setSize(400, 350);
         mainMenuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
