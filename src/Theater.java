@@ -15,7 +15,7 @@ import java.io.*;
  *
  */
 
-public class Theater implements TheaterInterface {
+public class Theater implements TheaterInterface, Serializable {
     private ArrayList<CinemaHall> cinemaHalls;
     private String theaterName;
 
@@ -149,6 +149,36 @@ public class Theater implements TheaterInterface {
              e.printStackTrace();
              throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
          }
-     }
+    }
 
+    /**
+     * Writes the Theater object to TheaterObjects.ser file
+     */
+    public void writeTheaterToFile() {
+        try (FileOutputStream fos = new FileOutputStream("TheaterObjects.ser");
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
+            out.writeObject(this);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Reads Theater object from TheaterObjects.ser file
+     * @return Theater object from file, or null if error occurs
+     */
+    public static Theater readTheaterFromFile() {
+        try (FileInputStream fis = new FileInputStream("TheaterObjects.ser");
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            return (Theater) ois.readObject();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            return null;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }

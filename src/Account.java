@@ -40,6 +40,13 @@ public class Account implements AccountInterface, Serializable {
         this.admin = admin;
     }
 
+    public Account(String username, String password) {
+        this.username = username;
+        this.password = password;
+        this.reservations = new ArrayList<>();
+        this.admin = false;
+    }
+
     /**
      * Default constructor with blank username and password
      */
