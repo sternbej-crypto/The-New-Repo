@@ -1,5 +1,4 @@
 American|fuck|
-jade2|pass2|
 testuser|testpass|
 testuser|testpass|
 testuser|testpass|
@@ -7,3 +6,6 @@ testuser|testpass|
 jade62|osr|
 testuser|testpass|
 testuser|testpass|
+jadegilberts|illinois|
+jade2|pass2|
+jade3|delme|
