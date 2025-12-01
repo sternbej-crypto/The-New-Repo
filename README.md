@@ -3,7 +3,7 @@
 **Course:** CS 18000-GLD  
 **Institution:** Purdue University  
 **Lab Section:** L27  
-**Submission Date:** November XX, 2025  
+**Submission Date:** November 24, 2025  
 **Team Members:** Juwon Adeyiolu, Jade Driscoll, Jack Sternberg, Matthew Titzer, Jacob Young
 ___
 ## Compilation and Execution Instructions
@@ -25,14 +25,17 @@ Repeat the second line as needed to open more clients.
 
 **Admin Login**  
 In order to access admin menu:  
-- After running the server, type "yes" when prompted to access the admin login.
-- Login using an account created on a client.
+- After running the server, type "yes" when prompted to access the admin login. 
+- Login using an account created on a client. (If you do not have an account, skip the admin menu and create an account on the client side, then restart the server and login with that account.)
 - If this is the first time accessing the admin menu, type "yes" when prompted to perform first-time setup. Type in the theater name.
 - Type in the number of the option you want to access. Follow prompts as needed.
 - After you are done, type "7" to exit. The server will automatically open up for clients to access afterwards.
+
+**Test Details**  
+You can test the functionality by adding CinemaHalls and events via the admin menu, and then booking seats on the client side.
 ___
 ## Submission Details
-Submitted on November XX, 2025 by [][]  
+Submitted on November 24, 2025 by Jade Driscoll  
 **Authors:**  
 Juwon Adeyiolu  
 Jade Driscoll  
@@ -61,7 +64,8 @@ ___
 - Allows access to "admin menu" to perform first-time setup and change various settings related to the theater.
 
 **Testing**
-- ServerTestCases.java contains tests for receiving and processing various inputs that would be sent by clients.
+- ServerTestCases.java contains tests for receiving and processing simple inputs that would be sent by clients.
+- Much of the testing related to communicating with clients has been done manually.
 - Functionality with multiple clients connected tested manually  
 
 **Relationships**
