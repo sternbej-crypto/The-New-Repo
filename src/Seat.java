@@ -1,5 +1,3 @@
-import java.io.Serializable;
-
 /**
  * CS 18000 Group Project -- Seat class
  *
@@ -16,7 +14,7 @@ import java.io.Serializable;
  *
  */
 
-public class Seat implements SeatInterface, Serializable {
+public class Seat implements SeatInterface{
     protected String row; // String representing the row of the seat
     protected int rowIndex; // integer representing the index of the row
     protected int seatNumber; // integer representing the seat number

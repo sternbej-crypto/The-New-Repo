@@ -3,13 +3,14 @@ import java.io.*;
 
 /**
  * CS 18000 Group Project -- Theater Class
- * <p>
+ *
  * The Theater class represents an entire theater, made of its CinemaHalls
- * <p>
+ *
  * The class which implements a basic constructor and methods to handle the objects in the array in order
  * to handle/manipulate the Cinema Hall objects in the array.
  *
- * @author Jacob Young, L27
+ * @author Jacob Young and Matthew Titzer, L27
+ *
  * @version November 2, 2025
  *
  */
@@ -28,7 +29,6 @@ public class Theater implements TheaterInterface, Serializable {
 
     /**
      * Adds the CinemaHall object into the array storing the CinemaHallObjects
-     *
      * @param cinemaHall CinemaHall object to add in the array
      **/
 
@@ -39,7 +39,6 @@ public class Theater implements TheaterInterface, Serializable {
 
     /**
      * Simple method which finds the CinemaHall with the given integer which should represent the theater number to find
-     *
      * @param theaterNumber Theater number to search for
      * @return CinemaHall which with the inputted number(if found)
      */
@@ -56,7 +55,6 @@ public class Theater implements TheaterInterface, Serializable {
 
     /**
      * Method which removes the specified CinemaHall based on its TheaterNumber
-     *
      * @param theaterNumber Theater Number to remove
      * @throws CinemaHallNotFoundException Error if the given CinemaHall does not found.
      */
@@ -76,7 +74,6 @@ public class Theater implements TheaterInterface, Serializable {
 
     /**
      * Simple getter method which returns the entire list of the CinemaHalls which represents the theater
-     *
      * @return List<CinemaHall> represents all the theaters in the CinemaHalls
      */
 
@@ -87,7 +84,6 @@ public class Theater implements TheaterInterface, Serializable {
 
     /**
      * Simple getter method to get the theaterName
-     *
      * @return String which is the TheaterName
      */
     public String getTheaterName() {
@@ -96,7 +92,6 @@ public class Theater implements TheaterInterface, Serializable {
 
     /**
      * Simple setter method which sets the theaterName
-     *
      * @param theaterName String to represent the TheaterName
      */
     public void setTheaterName(String theaterName) {
@@ -105,9 +100,12 @@ public class Theater implements TheaterInterface, Serializable {
 
 
     /**
-     * This method writes all CinemaHall objects in the theater to CinemaHallObjects.ser.
+     * Method that writes the list 
+     * of cinemaHalls in the theater to the CinemaHallObjects.ser 
+     * file to save them for later use/reference
      */
-    public void cinemaHallWrite() {
+
+    public void cinemaHallWrite () {
         try (FileOutputStream fos = new FileOutputStream("CinemaHallObjects.ser"); //can be any file
              ObjectOutputStream out = new ObjectOutputStream(fos)) {
             out.writeObject(this.cinemaHalls);
@@ -120,62 +118,65 @@ public class Theater implements TheaterInterface, Serializable {
     }
 
     /**
-     * This method returns a given cinemaHall inside the theater.
-     * @param myHall CinemaHall to search for in the theater
-     * @return Returns the hall inside the theater
+     * Method that retrieves the CinemaHall object that
+     * is specified in the parameter from the CinemaHallObjects.ser file.
+     * If the CinemaHall doesn't exist in the file, it throws an exception.
+     * @param CinemaHall myHall
+     * @return CinemaHall object
      */
 
     public CinemaHall cinemaHallGet(CinemaHall myHall) {
-        CinemaHall myHallToReturn;
-        try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis)) {
-            List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
-            if (hall.size() == 0) {
-                throw new CinemaHallNotFoundException("Error: There are noe CinemaHalls!");
+         CinemaHall myHallToReturn;
+         try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
+              ObjectInputStream ois = new ObjectInputStream(fis);) {
+             List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
+             if(hall.size() == 0) {
+                 return null;
+             }
+             boolean foundHall = false;
+             for(int i = 0; i < hall.size(); i++){
+                 if(myHall.checkIfSameCinemaHall(hall.get(i))){
+                     myHallToReturn = hall.get(i);
+                     foundHall = true;
+                     return myHallToReturn;
+                 }
+             }
+             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+         } catch (FileNotFoundException e) {
+             e.printStackTrace();
+             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+         } catch (Exception e) {
+             e.printStackTrace();
+             throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+         }
+    }
 
-            }
-            boolean foundHall = false;
-            for (int i = 0; i < hall.size(); i++) {
-                if (myHall.checkIfSameCinemaHall(hall.get(i))) {
-                    myHallToReturn = hall.get(i);
-                    foundHall = true;
-                    return myHallToReturn;
-                }
-            }
-            throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
+    /**
+     * Writes the Theater object to TheaterObjects.ser file
+     */
+    public void writeTheaterToFile() {
+        try (FileOutputStream fos = new FileOutputStream("TheaterObjects.ser");
+             ObjectOutputStream out = new ObjectOutputStream(fos)) {
+            out.writeObject(this);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
-            throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
         } catch (Exception e) {
             e.printStackTrace();
-            throw new CinemaHallNotFoundException("Error: Cinema Hall Not Found");
         }
     }
 
     /**
-     * Method which writes the entire theater object to a TheaterObject.ser file
-     * Theater
+     * Reads Theater object from TheaterObjects.ser file
+     * @return Theater object from file, or null if error occurs
      */
-
-    public void writeTheaterToFile() {
-        try (FileOutputStream fos = new FileOutputStream("TheaterObject.ser");
-             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
-            oos.writeObject(this);  // Write the entire Theater object to the file
-            System.out.println("Theater object written to file successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * This method reads a Theater object from a file and returns it.
-     */
-
     public static Theater readTheaterFromFile() {
-        try (FileInputStream fis = new FileInputStream("TheaterObject.ser");
+        try (FileInputStream fis = new FileInputStream("TheaterObjects.ser");
              ObjectInputStream ois = new ObjectInputStream(fis)) {
-            return (Theater) ois.readObject();  // Deserialize and return the Theater object
-        } catch (IOException | ClassNotFoundException e) {
+            return (Theater) ois.readObject();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+            return null;
+        } catch (Exception e) {
             e.printStackTrace();
             return null;
         }

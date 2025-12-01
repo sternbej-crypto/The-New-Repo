@@ -276,7 +276,7 @@ public class MovieTheaterClient {
         //btnReserveSeats.addActionListener(e -> reserveSeats());
         btnViewReservations.addActionListener(e -> viewMyReservations());
         //btnCancelReservation.addActionListener(e -> cancelReservation());
-        //btnDeleteAccount.addActionListener(e -> deleteAccount());
+        //btnDeleteAccount.addActionListener(e -> deleteAccountGUI());
         btnLogout.addActionListener(e -> {
             logout();
             mainMenuFrame.dispose();
@@ -363,8 +363,8 @@ public class MovieTheaterClient {
         JOptionPane.showMessageDialog(null, "Logged out successfully.", TITLE, JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private void deleteAccount() {
-        /*
+    private void deleteAccount(Scanner scan) {
+        /**
         System.out.println("\nDelete Account");
         System.out.println("Warning: This action cannot be undone!");
         System.out.println("Are you sure you want to delete your account? (y/n):");
@@ -412,7 +412,6 @@ public class MovieTheaterClient {
 
     private void viewMovieSchedule() {
         try {
-            // Request for movie schedule
             pw.println("VIEW_SCHEDULE");
             pw.flush();
 
@@ -420,15 +419,58 @@ public class MovieTheaterClient {
             String[] parts = response.split("\\|");
 
             if (parts[0].equals("EMPTY")) {
-                System.out.println(parts[1]);
+                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
             } else if (parts[0].equals("SCHEDULE")) {
+                // Create a frame to display the schedule
+                JFrame scheduleFrame = new JFrame("Movie Schedule");
+                scheduleFrame.setSize(900, 600);
+                scheduleFrame.setLayout(new BorderLayout());
+
+                JLabel headerLabel = new JLabel("Available Movie Screenings", SwingConstants.CENTER);
+                headerLabel.setFont(new Font("Arial", Font.BOLD, 18));
+                scheduleFrame.add(headerLabel, BorderLayout.NORTH);
+
+                JPanel moviesPanel = new JPanel();
+                moviesPanel.setLayout(new BoxLayout(moviesPanel, BoxLayout.Y_AXIS));
+
                 for (int i = 1; i < parts.length; i++) {
-                    System.out.println(parts[i]);
+                    JPanel moviePanel = new JPanel();
+                    moviePanel.setLayout(new BorderLayout());
+                    moviePanel.setBorder(BorderFactory.createCompoundBorder(
+                            BorderFactory.createLineBorder(Color.GRAY, 1),
+                            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+                    ));
+
+                    String eventInfo = parts[i];
+
+                    JTextArea movieDetails = new JTextArea(eventInfo);
+                    movieDetails.setEditable(false);
+                    movieDetails.setWrapStyleWord(true);
+                    movieDetails.setLineWrap(true);
+                    movieDetails.setFont(new Font("Arial", Font.PLAIN, 12));
+                    movieDetails.setBackground(moviePanel.getBackground());
+
+                    moviePanel.add(movieDetails, BorderLayout.CENTER);
+                    moviesPanel.add(moviePanel);
+                    moviesPanel.add(Box.createRigidArea(new java.awt.Dimension(0, 10))); // Spacing
                 }
+
+                JScrollPane scrollPane = new JScrollPane(moviesPanel);
+                scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+                scheduleFrame.add(scrollPane, BorderLayout.CENTER);
+
+                JPanel buttonPanel = new JPanel();
+                JButton closeButton = new JButton("Close");
+                closeButton.addActionListener(e -> scheduleFrame.dispose());
+                buttonPanel.add(closeButton);
+                scheduleFrame.add(buttonPanel, BorderLayout.SOUTH);
+
+                scheduleFrame.setLocationRelativeTo(null);
+                scheduleFrame.setVisible(true);
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                TITLE, JOptionPane.ERROR_MESSAGE);
+                    TITLE, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -539,6 +581,4 @@ public class MovieTheaterClient {
                 TITLE, JOptionPane.ERROR_MESSAGE);
         }
     }
-
-
 }
