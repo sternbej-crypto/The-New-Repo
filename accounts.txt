@@ -9,3 +9,4 @@ testuser|testpass|
 Tester|Test|
 Tester|Tester|
 Tester|Tester|
+JuwonA|passA|
