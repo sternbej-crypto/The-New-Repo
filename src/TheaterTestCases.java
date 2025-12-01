@@ -22,7 +22,7 @@ public class TheaterTestCases {
     CinemaHall cinemaHall1;
     CinemaHall cinemaHall2;
     private static final String CINEMA_FILE = "CinemaHallObjects.ser";
-    private static final String THEATER_FILE= "TheaterObject.ser";
+    private static final String THEATER_FILE = "TheaterObject.ser";
 
     @AfterEach
     public void cleanUp() {

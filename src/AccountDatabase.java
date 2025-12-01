@@ -38,7 +38,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      * @param file File to read from
      */
     public AccountDatabase(String file) {
-        List<Account> accounts = new ArrayList<>();
+        List<Account> accs = new ArrayList<>();
         try {
             FileReader fr = new FileReader(file);
             BufferedReader bfr = new BufferedReader(fr);
@@ -47,7 +47,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 if (line == null) {
                     break;
                 }
-                accounts.add(new Account(line));
+                accs.add(new Account(line));
             }
             bfr.close();
         } catch (FileNotFoundException e) {
@@ -55,7 +55,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-            this.accounts = accounts;
+            this.accounts = accs;
         }
     }
 
@@ -93,6 +93,20 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         } else {
             throw new AccountNotFoundException("Error: Account Not Found");
         }
+    }
+
+    /**
+     * username-only getAccount method to be used by server
+     * @param username Username of account
+     * @return returns account
+     */
+    public synchronized Account getAccount(String username) {
+        for (int i = 0; i < accounts.size(); i++) {
+            if (accounts.get(i).getUsername().equals(username)) {
+                return accounts.get(i);
+            }
+        }
+        throw new AccountNotFoundException("Error: Account Not Found");
     }
 
     public synchronized Account getAccount(int index) {
@@ -151,7 +165,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
     public Account getObject(String username, String password) throws AccountNotFoundException {
         Account toReturn;
         try (FileInputStream fis = new FileInputStream("DatabaseObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<Account> myAccounts = (List<Account>) ois.readObject();
             boolean userFound = false;
             for (int i = 0; i < myAccounts.size(); i++) {

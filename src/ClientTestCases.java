@@ -1,5 +1,4 @@
 import org.junit.*;
-import org.junit.Assert.*;
 import org.junit.jupiter.api.AfterEach;
 
 import java.io.*;
@@ -25,18 +24,18 @@ import static org.junit.Assert.*;
 public class ClientTestCases {
     private Class<?> clientClass;
     private Object clientInstance;
-    private final ByteArrayOutputStream OUT_STREAM = new ByteArrayOutputStream();
-    private final ByteArrayOutputStream ERR_STREAM = new ByteArrayOutputStream();
-    private final PrintStream OUT = System.out;
-    private final PrintStream ERR = System.err;
+    private final ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+    private final ByteArrayOutputStream errStream = new ByteArrayOutputStream();
+    private final PrintStream out = System.out;
+    private final PrintStream err = System.err;
 
     /**
      * tearDown resets the System outputs back to System.out and System.err.
      */
     @AfterEach
     public void tearDown() {
-        System.setOut(OUT);
-        System.setErr(ERR);
+        System.setOut(out);
+        System.setErr(err);
     }
 
     /**
@@ -86,14 +85,14 @@ public class ClientTestCases {
         IllegalAccessException {
         clientClass = MovieTheaterClient.class;
         clientInstance = clientClass.getDeclaredConstructor().newInstance();
-        System.setOut(new PrintStream(OUT_STREAM));
-        System.setErr(new PrintStream(ERR_STREAM));
+        System.setOut(new PrintStream(outStream));
+        System.setErr(new PrintStream(errStream));
         String input = "\npassword";
         Method create = clientClass.getDeclaredMethod("createAccount", Scanner.class);
         create.setAccessible(true);
         Scanner scan = new Scanner(input);
         create.invoke(clientInstance, scan);
-        String output = OUT_STREAM.toString().trim().replace("\r\n", "\n");
+        String output = outStream.toString().trim().replace("\r\n", "\n");
         String expected = "Create Account\n" +
             "Enter username:\n" +
             "Enter password:\n" +
@@ -110,14 +109,14 @@ public class ClientTestCases {
         IllegalAccessException {
         clientClass = MovieTheaterClient.class;
         clientInstance = clientClass.getDeclaredConstructor().newInstance();
-        System.setOut(new PrintStream(OUT_STREAM));
-        System.setErr(new PrintStream(ERR_STREAM));
+        System.setOut(new PrintStream(outStream));
+        System.setErr(new PrintStream(errStream));
         String input = "username\n\n";
         Method create = clientClass.getDeclaredMethod("createAccount", Scanner.class);
         create.setAccessible(true);
         Scanner scan = new Scanner(input);
         create.invoke(clientInstance, scan);
-        String output = OUT_STREAM.toString().trim().replace("\r\n", "\n");
+        String output = outStream.toString().trim().replace("\r\n", "\n");
         String expected = "Create Account\n" +
             "Enter username:\n" +
             "Enter password:\n" +
@@ -134,12 +133,12 @@ public class ClientTestCases {
         IllegalAccessException {
         clientClass = MovieTheaterClient.class;
         clientInstance = clientClass.getDeclaredConstructor().newInstance();
-        System.setOut(new PrintStream(OUT_STREAM));
-        System.setErr(new PrintStream(ERR_STREAM));
+        System.setOut(new PrintStream(outStream));
+        System.setErr(new PrintStream(errStream));
         Method logout = clientClass.getDeclaredMethod("logout");
         logout.setAccessible(true);
         logout.invoke(clientInstance);
-        String output = OUT_STREAM.toString().trim().replace("\r\n", "\n");
+        String output = outStream.toString().trim().replace("\r\n", "\n");
         String expected = "Logging out...\nLogged out successfully.";
         assertEquals(expected, output);
     }
@@ -153,8 +152,8 @@ public class ClientTestCases {
     @Test
     public void sendToServerTest() throws NoSuchMethodException, InvocationTargetException, InstantiationException,
         IllegalAccessException, NoSuchFieldException {
-        System.setOut(new PrintStream(OUT_STREAM));
-        System.setErr(new PrintStream(ERR_STREAM));
+        System.setOut(new PrintStream(outStream));
+        System.setErr(new PrintStream(errStream));
         PrintWriter pw = new PrintWriter(System.out);
         StringReader response = new StringReader("SUCCESS|Account created successfully!");
         BufferedReader br = new BufferedReader(response);
@@ -171,7 +170,7 @@ public class ClientTestCases {
         Method create = clientClass.getDeclaredMethod("createAccount", Scanner.class);
         create.setAccessible(true);
         create.invoke(clientInstance, scan);
-        String output = OUT_STREAM.toString().trim().replace("\r\n", "\n");
+        String output = outStream.toString().trim().replace("\r\n", "\n");
         String expected = "Error connecting to server.\n\nCreate Account\nEnter username:\nEnter password:\n" +
             "CREATE_ACCOUNT|user|pass\nAccount created successfully!";
         assertEquals(expected, output);
@@ -184,9 +183,10 @@ public class ClientTestCases {
      * rather than the client-class fields.
      */
     @Test
-    public void sendToServerTest2() throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchFieldException {
-        System.setOut(new PrintStream(OUT_STREAM));
-        System.setErr(new PrintStream(ERR_STREAM));
+    public void sendToServerTest2() throws NoSuchMethodException, InvocationTargetException, InstantiationException,
+        IllegalAccessException, NoSuchFieldException {
+        System.setOut(new PrintStream(outStream));
+        System.setErr(new PrintStream(errStream));
         PrintWriter pw = new PrintWriter(System.out);
         StringReader response = new StringReader("SUCCESS|Login successful!");
         BufferedReader br = new BufferedReader(response);
@@ -203,7 +203,7 @@ public class ClientTestCases {
         Method login = clientClass.getDeclaredMethod("login", Scanner.class);
         login.setAccessible(true);
         login.invoke(clientInstance, scan);
-        String output = OUT_STREAM.toString().trim().replace("\r\n", "\n");
+        String output = outStream.toString().trim().replace("\r\n", "\n");
         String expected = "Error connecting to server.\n" +
             "\n" +
             "Login\n" +

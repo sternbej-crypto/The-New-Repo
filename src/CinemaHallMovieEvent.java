@@ -47,10 +47,10 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
 
     public CinemaHallMovieEvent(CinemaHall cinemaHall, int movieLength, String startTime,
                                 String date, String movieName, double baseTicketPrice) {
-        int theaterNumber = cinemaHall.getTheaterRoomNumber();
+        int theaterNum = cinemaHall.getTheaterRoomNumber();
         int theaterRows = cinemaHall.getTotalRows();
         int theaterSeatsPerRow = cinemaHall.getSeatsPerRow();
-        this.theaterNumber = theaterNumber;
+        this.theaterNumber = theaterNum;
 
 
         this.cinemaHallReservations = new CinemaHallReservations(theaterNumber, theaterRows, theaterSeatsPerRow);
@@ -94,12 +94,12 @@ public class CinemaHallMovieEvent implements CinemaHallMovieEventInterface, Seri
     }
 
     /**
-     * @param startTime   represents the start time of the movie
-     * @param movieLength represents the length of the movie in minutes
+     * @param movieStartTime   represents the start time of the movie
+     * @param movieRuntime represents the length of the movie in minutes
      * @return
      */
 
-    public String endTimeCalculator(String startTime, int movieLength) {
+    public String endTimeCalculator(String movieStartTime, int movieRuntime) {
         return "";
     }
 
