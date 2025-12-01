@@ -276,7 +276,7 @@ public class MovieTheaterClient {
         //btnReserveSeats.addActionListener(e -> reserveSeats());
         btnViewReservations.addActionListener(e -> viewMyReservations());
         //btnCancelReservation.addActionListener(e -> cancelReservation());
-        //btnDeleteAccount.addActionListener(e -> deleteAccountGUI());
+        //btnDeleteAccount.addActionListener(e -> deleteAccount());
         btnLogout.addActionListener(e -> {
             logout();
             mainMenuFrame.dispose();
@@ -363,7 +363,7 @@ public class MovieTheaterClient {
         JOptionPane.showMessageDialog(null, "Logged out successfully.", TITLE, JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private void deleteAccount(Scanner scan) {
+    private void deleteAccount() {
         /*
         System.out.println("\nDelete Account");
         System.out.println("Warning: This action cannot be undone!");
