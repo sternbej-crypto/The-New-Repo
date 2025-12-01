@@ -364,7 +364,7 @@ public class MovieTheaterClient {
     }
 
     private void deleteAccount(Scanner scan) {
-        /*
+        /**
         System.out.println("\nDelete Account");
         System.out.println("Warning: This action cannot be undone!");
         System.out.println("Are you sure you want to delete your account? (y/n):");
