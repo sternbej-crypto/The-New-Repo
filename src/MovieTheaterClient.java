@@ -3,14 +3,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.Scanner;
-import java.util.ArrayList;
-import java.io.*;
 import java.net.*;
-import java.time.Duration;
-import java.time.LocalTime;
-import java.util.List;
 import java.time.Clock;
 import javax.swing.*;
+
 /**
  * Client-side interface for theater reservations
  * Connects to server to handle account management, seat bookings, and reservations
@@ -40,7 +36,7 @@ public class MovieTheaterClient {
     JButton deleteAccountButton;
     JTextField usernameField;
     JPasswordField passwordField;
-    
+
     Object gatekeeper = new Object();
     private JFrame mainMenuFrame; // Main Menu Frame
 
@@ -63,7 +59,8 @@ public class MovieTheaterClient {
                         currentUser = username;
                         System.out.println(parts[1]);
                     } else {
-                        System.out.println(parts[1]);
+                        JOptionPane.showMessageDialog(null, "Username or Password is incorrect.",
+                            TITLE, JOptionPane.ERROR_MESSAGE);
                         username = "";
                         password = "";
                     }
@@ -116,6 +113,9 @@ public class MovieTheaterClient {
                 synchronized (gatekeeper) {
                     gatekeeper.notifyAll();
                 }
+                if (currentUser != null) {
+                    showMainMenu();
+                }
             }
             if (e.getSource() == deleteAccountButton) {
                 password = passwordField.getText();
@@ -129,6 +129,7 @@ public class MovieTheaterClient {
                     String[] parts = response.split("\\|");
 
                     if (parts[0].equals("SUCCESS")) {
+                        frame.dispose();
                         JOptionPane.showMessageDialog(null, "Account deleted successfully!",
                             TITLE, JOptionPane.INFORMATION_MESSAGE);
                         currentUser = null;
@@ -142,6 +143,9 @@ public class MovieTheaterClient {
                 synchronized (gatekeeper) {
                     gatekeeper.notifyAll();
                 }
+                frame.dispose();
+                currentUser = null;
+                showLoginMenu();
             }
         }
     };
@@ -172,23 +176,23 @@ public class MovieTheaterClient {
         Scanner scan = new Scanner(System.in);
         MovieTheaterClient client = new MovieTheaterClient();
         if (keepGoing) {
-            client.run(scan);
+            client.run();
             scan.close();
         } else {
             throw new RuntimeException("User closed program");
         }
     }
 
-    public void run(Scanner scan) {
+    public void run() {
         System.out.println("Welcome to Cinema Hall Reservation");
         boolean running = true;
 
         // Main loop - show login or main menu based on login status
         while (running) {
             if (currentUser == null) {
-                running = showLoginMenu(scan);
+                running = showLoginMenu();
             } else {
-                showMainMenu(scan);
+                showMainMenu();
             }
         }
 
@@ -201,7 +205,8 @@ public class MovieTheaterClient {
         }
     }
 
-    private boolean showLoginMenu(Scanner scan) {
+    //fixme: cannot login after logging out or deleting account
+    private boolean showLoginMenu() {
         Object[] options = {"Login", "Create Account", "Exit"};
         int choice = -1;
         do {
@@ -209,10 +214,10 @@ public class MovieTheaterClient {
                 JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
             switch (choice) {
                 case 1:
-                    createAccount(scan);
+                    createAccount();
                     break;
                 case 0:
-                    login(scan);
+                    login();
                     break;
                 case 2:
                     return false;
@@ -229,9 +234,9 @@ public class MovieTheaterClient {
         return true;
     }
 
-    private void showMainMenu(Scanner scan) {
+    private void showMainMenu() {
         if (mainMenuFrame != null && mainMenuFrame.isVisible()) {
-            mainMenuFrame.toFront(); // frame already exists
+            //mainMenuFrame.toFront(); // frame already exists
             return;
         }
 
@@ -240,6 +245,7 @@ public class MovieTheaterClient {
         mainMenuFrame.setSize(400, 350);
         mainMenuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainMenuFrame.setLayout(new BorderLayout());
+        mainMenuFrame.setTitle(TITLE);
 
         // Header
         JLabel welcomeLabel = new JLabel("Welcome, " + currentUser + "!", SwingConstants.CENTER);
@@ -276,17 +282,20 @@ public class MovieTheaterClient {
         //btnReserveSeats.addActionListener(e -> reserveSeats());
         btnViewReservations.addActionListener(e -> viewMyReservations());
         //btnCancelReservation.addActionListener(e -> cancelReservation());
-        //btnDeleteAccount.addActionListener(e -> deleteAccountGUI());
-        btnLogout.addActionListener(e -> {
-            logout();
+        btnDeleteAccount.addActionListener(e -> {
+            deleteAccount();
             mainMenuFrame.dispose();
+        });
+        btnLogout.addActionListener(e -> {
+            mainMenuFrame.dispose();
+            logout();
         });
 
         mainMenuFrame.setLocationRelativeTo(null);
         mainMenuFrame.setVisible(true);
     }
 
-    private void createAccount(Scanner scan) {
+    private void createAccount() {
         frame = new JFrame();
         Container content = frame.getContentPane();
         content.setLayout(new BorderLayout());
@@ -322,7 +331,7 @@ public class MovieTheaterClient {
         frame.setVisible(true);
     }
 
-    private void login(Scanner scan) {
+    private void login() {
         frame = new JFrame();
         Container content = frame.getContentPane();
         content.setLayout(new BorderLayout());
@@ -360,25 +369,13 @@ public class MovieTheaterClient {
 
     private void logout() {
         currentUser = null;
+        username = "";
+        password = "";
         JOptionPane.showMessageDialog(null, "Logged out successfully.", TITLE, JOptionPane.INFORMATION_MESSAGE);
+        showLoginMenu();
     }
 
-    private void deleteAccount(Scanner scan) {
-        /**
-        System.out.println("\nDelete Account");
-        System.out.println("Warning: This action cannot be undone!");
-        System.out.println("Are you sure you want to delete your account? (y/n):");
-
-        String confirmation = scan.nextLine().trim().toLowerCase();
-
-        if (confirmation.equals("n")) {
-            System.out.println("Account deletion cancelled.");
-            return;
-        }
-
-        System.out.println("Enter your password to confirm:");
-        String password = scan.nextLine().trim();
-        */
+    private void deleteAccount() {
         frame = new JFrame();
         Container content = frame.getContentPane();
         content.setLayout(new BorderLayout());
@@ -393,7 +390,7 @@ public class MovieTheaterClient {
         center.add(passwordLabel);
         center.add(passwordField);
         content.add(center, BorderLayout.CENTER);
-        
+
         JPanel south = new JPanel();
         deleteAccountButton = new JButton("Delete Account");
         deleteAccountButton.addActionListener(actionListener);
@@ -402,7 +399,7 @@ public class MovieTheaterClient {
         cancelButton.addActionListener(actionListener);
         south.add(cancelButton);
         content.add(south, BorderLayout.SOUTH);
-        
+
         frame.setTitle(TITLE);
         frame.setSize(500, 150);
         frame.setLocationRelativeTo(null);
@@ -437,8 +434,8 @@ public class MovieTheaterClient {
                     JPanel moviePanel = new JPanel();
                     moviePanel.setLayout(new BorderLayout());
                     moviePanel.setBorder(BorderFactory.createCompoundBorder(
-                            BorderFactory.createLineBorder(Color.GRAY, 1),
-                            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+                        BorderFactory.createLineBorder(Color.GRAY, 1),
+                        BorderFactory.createEmptyBorder(10, 10, 10, 10)
                     ));
 
                     String eventInfo = parts[i];
@@ -470,7 +467,7 @@ public class MovieTheaterClient {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                TITLE, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -537,7 +534,7 @@ public class MovieTheaterClient {
                     double price = Double.parseDouble(reservationData[4]);
 
                     System.out.printf("%d. Seat %s%d - %s - Theater %d - $%.2f%n",
-                            i, row, seatNum, time, theaterNum, price);
+                        i, row, seatNum, time, theaterNum, price);
                 }
             }
         } catch (IOException e) {

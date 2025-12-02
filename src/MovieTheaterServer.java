@@ -560,7 +560,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
             return "SUCCESS|Login successful!";
         } catch (AccountNotFoundException e) {
-            return "Error: " + e.getMessage();
+            return "ERROR|" + e.getMessage();
         }
     }
 
