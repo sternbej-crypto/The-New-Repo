@@ -121,7 +121,7 @@ public class Theater implements TheaterInterface, Serializable {
      * Method that retrieves the CinemaHall object that
      * is specified in the parameter from the CinemaHallObjects.ser file.
      * If the CinemaHall doesn't exist in the file, it throws an exception.
-     * @param CinemaHall myHall
+     * @param myHall
      * @return CinemaHall object
      */
 
@@ -174,7 +174,7 @@ public class Theater implements TheaterInterface, Serializable {
              ObjectInputStream ois = new ObjectInputStream(fis)) {
             return (Theater) ois.readObject();
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            System.out.println("Warning: First-Time Setup has not been run. Login to the Admin menu to perform FTS.");
             return null;
         } catch (Exception e) {
             e.printStackTrace();

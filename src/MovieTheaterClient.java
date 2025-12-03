@@ -372,6 +372,22 @@ public class MovieTheaterClient {
         username = "";
         password = "";
         JOptionPane.showMessageDialog(null, "Logged out successfully.", TITLE, JOptionPane.INFORMATION_MESSAGE);
+        try {
+            this.socket = new Socket("localhost", 4443);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            this.br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            this.pw = new PrintWriter(socket.getOutputStream());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        keepGoing = true;
         showLoginMenu();
     }
 
