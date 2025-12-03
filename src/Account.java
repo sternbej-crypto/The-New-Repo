@@ -98,6 +98,23 @@ public class Account implements AccountInterface, Serializable {
         return reservations;
     }
 
+    public String viewMyReservations() {
+        String toReturn = "";
+        if (reservations == null || reservations.size() == 0) {
+            toReturn = toReturn + "You have no current reservations!";
+            return toReturn;
+        }
+        for (int i = 0; i < reservations.size(); i++) {
+            if (reservations.get(i) != null) {
+                toReturn = toReturn + reservations.get(i).toString();
+                if (i != reservations.size() - 1) {
+                    toReturn = toReturn + "\n";
+                }
+            }
+        }
+        return toReturn;
+    }
+
     public boolean isAdmin() {
         return admin;
     }
