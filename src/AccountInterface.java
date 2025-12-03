@@ -26,6 +26,14 @@ public interface AccountInterface {
      * @return a Seat List containing all of an account's reserved seats
      */
     public List<Reservation> getReservations();
+
+    /**
+     * toString getter for reservations
+     * @return a String representation of all reservations
+     * associated with an account
+     */
+    public String viewMyReservations();
+
     /**
      * Getter for if an Account has admin privileges
      * @return True for admin, false if not
