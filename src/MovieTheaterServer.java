@@ -478,7 +478,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             System.out.println("This is a wrong number format");
             e.printStackTrace();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("User disconnected from server");
         }
     }
 
