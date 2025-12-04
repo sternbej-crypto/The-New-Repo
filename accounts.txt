@@ -8,4 +8,3 @@ testuser|testpass|
 testuser|testpass|
 jadegilberts|illinois|
 jade2|pass2|
-jade3|delme|
