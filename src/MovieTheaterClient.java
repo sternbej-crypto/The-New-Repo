@@ -130,8 +130,8 @@ public class MovieTheaterClient {
 
                     if (parts[0].equals("SUCCESS")) {
                         frame.dispose();
-                        JOptionPane.showMessageDialog(null, "Account deleted successfully!",
-                            TITLE, JOptionPane.INFORMATION_MESSAGE);
+                        JOptionPane.showMessageDialog(null, "Account deleted successfully. Thank you for using " +
+                            "Movie Reservation Manager.", TITLE, JOptionPane.INFORMATION_MESSAGE);
                         currentUser = null;
                     } else {
                         JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.ERROR_MESSAGE);
@@ -145,7 +145,7 @@ public class MovieTheaterClient {
                 }
                 frame.dispose();
                 currentUser = null;
-                showLoginMenu();
+                keepGoing = false;
             }
         }
     };
@@ -371,24 +371,9 @@ public class MovieTheaterClient {
         currentUser = null;
         username = "";
         password = "";
-        JOptionPane.showMessageDialog(null, "Logged out successfully.", TITLE, JOptionPane.INFORMATION_MESSAGE);
-        try {
-            this.socket = new Socket("localhost", 4443);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        try {
-            this.br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        try {
-            this.pw = new PrintWriter(socket.getOutputStream());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        keepGoing = true;
-        showLoginMenu();
+        JOptionPane.showMessageDialog(null, "Logged out successfully. Thank you for using Movie Reservation Manager.",
+            TITLE, JOptionPane.INFORMATION_MESSAGE);
+        keepGoing = false;
     }
 
     private void deleteAccount() {
