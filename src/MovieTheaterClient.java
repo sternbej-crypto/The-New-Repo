@@ -536,6 +536,7 @@ public class MovieTheaterClient {
             System.out.println(parts[0]);
             if (parts[0].equals("EMPTY")) {
                 System.out.println(parts[1]);
+                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
 
