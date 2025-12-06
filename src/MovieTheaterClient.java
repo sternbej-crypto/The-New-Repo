@@ -60,13 +60,13 @@ public class MovieTheaterClient {
                         System.out.println(parts[1]);
                     } else {
                         JOptionPane.showMessageDialog(null, "Username or Password is incorrect.",
-                            TITLE, JOptionPane.ERROR_MESSAGE);
+                                TITLE, JOptionPane.ERROR_MESSAGE);
                         username = "";
                         password = "";
                     }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                        TITLE, JOptionPane.ERROR_MESSAGE);
+                            TITLE, JOptionPane.ERROR_MESSAGE);
                     ex.printStackTrace();
                 }
                 frame.setVisible(false);
@@ -79,7 +79,7 @@ public class MovieTheaterClient {
                 password = passwordField.getText();
                 if (username.isEmpty() || password.isEmpty()) {
                     JOptionPane.showMessageDialog(null, "Username and password cannot be empty.",
-                        TITLE, JOptionPane.ERROR_MESSAGE);
+                            TITLE, JOptionPane.ERROR_MESSAGE);
                     username = "";
                     password = "";
                     return;
@@ -100,7 +100,7 @@ public class MovieTheaterClient {
                     }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                        TITLE, JOptionPane.ERROR_MESSAGE);
+                            TITLE, JOptionPane.ERROR_MESSAGE);
                     ex.printStackTrace();
                 }
                 frame.setVisible(false);
@@ -131,14 +131,14 @@ public class MovieTheaterClient {
                     if (parts[0].equals("SUCCESS")) {
                         frame.dispose();
                         JOptionPane.showMessageDialog(null, "Account deleted successfully. Thank you for using " +
-                            "Movie Reservation Manager.", TITLE, JOptionPane.INFORMATION_MESSAGE);
+                                "Movie Reservation Manager.", TITLE, JOptionPane.INFORMATION_MESSAGE);
                         currentUser = null;
                     } else {
                         JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.ERROR_MESSAGE);
                     }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                        TITLE, JOptionPane.ERROR_MESSAGE);
+                            TITLE, JOptionPane.ERROR_MESSAGE);
                 }
                 synchronized (gatekeeper) {
                     gatekeeper.notifyAll();
@@ -163,7 +163,7 @@ public class MovieTheaterClient {
             } catch (IOException e) {
                 Object[] options = {"Retry", "Exit"};
                 int option = JOptionPane.showInternalOptionDialog(null, "Error connecting to server.", TITLE,
-                    JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE, null, options, options[0]);
+                        JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE, null, options, options[0]);
                 System.out.println(option);
                 if (Math.abs(option) == 1) {
                     break;
@@ -197,7 +197,7 @@ public class MovieTheaterClient {
         }
 
         JOptionPane.showMessageDialog(null, "Thank you for using Cinema Hall Reservations!",
-            TITLE, JOptionPane.INFORMATION_MESSAGE);
+                TITLE, JOptionPane.INFORMATION_MESSAGE);
         try {
             socket.close();
         } catch (IOException e) {
@@ -205,13 +205,12 @@ public class MovieTheaterClient {
         }
     }
 
-    //fixme: cannot login after logging out or deleting account
     private boolean showLoginMenu() {
         Object[] options = {"Login", "Create Account", "Exit"};
         int choice = -1;
         do {
             choice = JOptionPane.showInternalOptionDialog(null, "Please select an option:", TITLE,
-                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
+                    JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
             switch (choice) {
                 case 1:
                     createAccount();
@@ -236,7 +235,6 @@ public class MovieTheaterClient {
 
     private void showMainMenu() {
         if (mainMenuFrame != null && mainMenuFrame.isVisible()) {
-            //mainMenuFrame.toFront(); // frame already exists
             return;
         }
 
@@ -254,7 +252,6 @@ public class MovieTheaterClient {
 
         // Button panel
         JPanel panel = new JPanel();
-        // Panel layout(grid)
         panel.setLayout(new GridLayout(3, 2, 10, 10));
 
         JButton btnViewSchedule = new JButton("View Movie Schedule");
@@ -272,16 +269,12 @@ public class MovieTheaterClient {
         panel.add(btnDeleteAccount);
         panel.add(btnLogout);
 
-
         mainMenuFrame.add(panel, BorderLayout.CENTER);
 
-        // --- ACTION LISTENERS for the buttons. They use lambda version of Action Listeners. Feel free to change them
-        // if it is confusing. More information can be found in the Java docs
-        // Commented out code are methods which are not compatible with the current implementation of the main menu
         btnViewSchedule.addActionListener(e -> viewMovieSchedule());
         btnReserveSeats.addActionListener(e -> reserveSeats());
         btnViewReservations.addActionListener(e -> viewMyReservations());
-        //btnCancelReservation.addActionListener(e -> cancelReservation());
+        btnCancelReservation.addActionListener(e -> cancelReservation());
         btnDeleteAccount.addActionListener(e -> {
             deleteAccount();
             mainMenuFrame.dispose();
@@ -372,7 +365,7 @@ public class MovieTheaterClient {
         username = "";
         password = "";
         JOptionPane.showMessageDialog(null, "Logged out successfully. Thank you for using Movie Reservation Manager.",
-            TITLE, JOptionPane.INFORMATION_MESSAGE);
+                TITLE, JOptionPane.INFORMATION_MESSAGE);
         keepGoing = false;
     }
 
@@ -382,7 +375,7 @@ public class MovieTheaterClient {
         content.setLayout(new BorderLayout());
         JPanel north = new JPanel();
         JLabel deleteLabel = new JLabel("<html>To delete your account, please enter your password " +
-            "or click \"Cancel\" to cancel.<br>Warning: This cannot be undone!</html>");
+                "or click \"Cancel\" to cancel.<br>Warning: This cannot be undone!</html>");
         north.add(deleteLabel);
         content.add(north, BorderLayout.NORTH);
         JPanel center = new JPanel();
@@ -419,7 +412,6 @@ public class MovieTheaterClient {
             if (parts[0].equals("EMPTY")) {
                 JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
             } else if (parts[0].equals("SCHEDULE")) {
-                // Create a frame to display the schedule
                 JFrame scheduleFrame = new JFrame("Movie Schedule");
                 scheduleFrame.setSize(900, 600);
                 scheduleFrame.setLayout(new BorderLayout());
@@ -435,8 +427,8 @@ public class MovieTheaterClient {
                     JPanel moviePanel = new JPanel();
                     moviePanel.setLayout(new BorderLayout());
                     moviePanel.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(Color.GRAY, 1),
-                        BorderFactory.createEmptyBorder(10, 10, 10, 10)
+                            BorderFactory.createLineBorder(Color.GRAY, 1),
+                            BorderFactory.createEmptyBorder(10, 10, 10, 10)
                     ));
 
                     String eventInfo = parts[i];
@@ -450,7 +442,7 @@ public class MovieTheaterClient {
 
                     moviePanel.add(movieDetails, BorderLayout.CENTER);
                     moviesPanel.add(moviePanel);
-                    moviesPanel.add(Box.createRigidArea(new java.awt.Dimension(0, 10))); // Spacing
+                    moviesPanel.add(Box.createRigidArea(new java.awt.Dimension(0, 10)));
                 }
 
                 JScrollPane scrollPane = new JScrollPane(moviesPanel);
@@ -468,7 +460,7 @@ public class MovieTheaterClient {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                TITLE, JOptionPane.ERROR_MESSAGE);
+                    TITLE, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -487,19 +479,18 @@ public class MovieTheaterClient {
             }
 
             if (parts[0].equals("SCHEDULE")) {
-                JFrame reserveFrame = new JFrame("Reserve Seats");
-                reserveFrame.setSize(900, 600);
-                reserveFrame.setLayout(new BorderLayout());
+                JFrame selectMovieFrame = new JFrame("Select Movie");
+                selectMovieFrame.setSize(900, 600);
+                selectMovieFrame.setLayout(new BorderLayout());
 
-                JLabel headerLabel = new JLabel("Select Movie and Enter Seat Details", SwingConstants.CENTER);
+                JLabel headerLabel = new JLabel("Select a Movie Screening", SwingConstants.CENTER);
                 headerLabel.setFont(new Font("Arial", Font.BOLD, 18));
-                reserveFrame.add(headerLabel, BorderLayout.NORTH);
-
-                JPanel mainPanel = new JPanel();
-                mainPanel.setLayout(new BorderLayout());
+                headerLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+                selectMovieFrame.add(headerLabel, BorderLayout.NORTH);
 
                 JPanel moviesPanel = new JPanel();
                 moviesPanel.setLayout(new BoxLayout(moviesPanel, BoxLayout.Y_AXIS));
+                moviesPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
                 ButtonGroup group = new ButtonGroup();
                 JRadioButton[] radioButtons = new JRadioButton[parts.length - 1];
@@ -507,9 +498,13 @@ public class MovieTheaterClient {
                 for (int i = 1; i < parts.length; i++) {
                     JPanel moviePanel = new JPanel();
                     moviePanel.setLayout(new BorderLayout());
-                    moviePanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+                    moviePanel.setBorder(BorderFactory.createCompoundBorder(
+                            BorderFactory.createLineBorder(Color.LIGHT_GRAY, 1),
+                            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+                    ));
 
                     JRadioButton radioButton = new JRadioButton();
+                    radioButton.setPreferredSize(new Dimension(30, 30));
                     radioButtons[i - 1] = radioButton;
                     group.add(radioButton);
 
@@ -519,39 +514,23 @@ public class MovieTheaterClient {
                     movieDetails.setLineWrap(true);
                     movieDetails.setFont(new Font("Arial", Font.PLAIN, 12));
                     movieDetails.setBackground(moviePanel.getBackground());
+                    movieDetails.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
 
                     moviePanel.add(radioButton, BorderLayout.WEST);
                     moviePanel.add(movieDetails, BorderLayout.CENTER);
                     moviesPanel.add(moviePanel);
+                    moviesPanel.add(Box.createRigidArea(new Dimension(0, 10)));
                 }
 
                 JScrollPane scrollPane = new JScrollPane(moviesPanel);
                 scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-                mainPanel.add(scrollPane, BorderLayout.CENTER);
-
-                JPanel inputPanel = new JPanel();
-                inputPanel.setLayout(new GridLayout(2, 2, 10, 10));
-                inputPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
-
-                JLabel rowLabel = new JLabel("Row:");
-                JTextField rowField = new JTextField();
-
-                JLabel seatLabel = new JLabel("Seat Number:");
-                JTextField seatField = new JTextField();
-
-                inputPanel.add(rowLabel);
-                inputPanel.add(rowField);
-                inputPanel.add(seatLabel);
-                inputPanel.add(seatField);
-
-                mainPanel.add(inputPanel, BorderLayout.SOUTH);
-                reserveFrame.add(mainPanel, BorderLayout.CENTER);
+                selectMovieFrame.add(scrollPane, BorderLayout.CENTER);
 
                 JPanel buttonPanel = new JPanel();
-                JButton reserveButton = new JButton("Reserve");
+                JButton nextButton = new JButton("Next");
                 JButton cancelButton = new JButton("Cancel");
 
-                reserveButton.addActionListener(e -> {
+                nextButton.addActionListener(e -> {
                     int selectedIndex = -1;
                     for (int i = 0; i < radioButtons.length; i++) {
                         if (radioButtons[i].isSelected()) {
@@ -566,59 +545,26 @@ public class MovieTheaterClient {
                         return;
                     }
 
-                    try {
-                        String row = rowField.getText().trim();
-                        int seatNum = Integer.parseInt(seatField.getText().trim());
+                    String eventInfo = parts[selectedIndex + 1];
 
-                        if (row.isEmpty()) {
-                            JOptionPane.showMessageDialog(null, "Please enter a row.",
-                                    TITLE, JOptionPane.WARNING_MESSAGE);
-                            return;
-                        }
+                    // Parse the event info to get details
+                    String movieName = extractMovieName(eventInfo);
+                    String date = extractDate(eventInfo);
+                    String time = extractStartTime(eventInfo);
+                    double price = extractPrice(eventInfo);
 
-                        String eventInfo = parts[selectedIndex + 1];
-                        int theaterNum = extractTheaterNumber(eventInfo);
-                        String time = extractStartTime(eventInfo);
-                        double price = extractPrice(eventInfo);
-
-                        int confirm = JOptionPane.showConfirmDialog(null,
-                                String.format("Confirm reservation:\nSeat: %s%d\nPrice: $%.2f", row, seatNum, price),
-                                TITLE, JOptionPane.YES_NO_OPTION);
-
-                        if (confirm == JOptionPane.YES_OPTION) {
-                            pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" + theaterNum + "|" +
-                                    time + "|" + price);
-                            pw.flush();
-
-                            String reserveResponse = br.readLine();
-                            String[] reserveParts = reserveResponse.split("\\|");
-
-                            if (reserveParts[0].equals("SUCCESS")) {
-                                JOptionPane.showMessageDialog(null, reserveParts[1], TITLE,
-                                        JOptionPane.INFORMATION_MESSAGE);
-                                reserveFrame.dispose();
-                            } else {
-                                JOptionPane.showMessageDialog(null, reserveParts[0], TITLE,
-                                        JOptionPane.ERROR_MESSAGE);
-                            }
-                        }
-                    } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(null, "Please enter a valid seat number.",
-                                TITLE, JOptionPane.ERROR_MESSAGE);
-                    } catch (IOException ex) {
-                        JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                                TITLE, JOptionPane.ERROR_MESSAGE);
-                    }
+                    selectMovieFrame.dispose();
+                    showSeatSelectionWithLookup(movieName, date, time, price);
                 });
 
-                cancelButton.addActionListener(e -> reserveFrame.dispose());
+                cancelButton.addActionListener(e -> selectMovieFrame.dispose());
 
-                buttonPanel.add(reserveButton);
+                buttonPanel.add(nextButton);
                 buttonPanel.add(cancelButton);
-                reserveFrame.add(buttonPanel, BorderLayout.SOUTH);
+                selectMovieFrame.add(buttonPanel, BorderLayout.SOUTH);
 
-                reserveFrame.setLocationRelativeTo(null);
-                reserveFrame.setVisible(true);
+                selectMovieFrame.setLocationRelativeTo(null);
+                selectMovieFrame.setVisible(true);
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
@@ -627,9 +573,207 @@ public class MovieTheaterClient {
         }
     }
 
-    private int extractTheaterNumber(String eventInfo) {
-        return Integer.parseInt(eventInfo.substring(eventInfo.indexOf("Theater Room ") + 13,
-                eventInfo.indexOf("Theater Room ") + 14));
+    private void showSeatSelection(int theaterNum, String time, double price) {
+        try {
+            pw.println("GET_SEATING|" + theaterNum + "|" + time);
+            pw.flush();
+
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            if (parts[0].equals("ERROR")) {
+                JOptionPane.showMessageDialog(null, "Could not load seating information.",
+                        TITLE, JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int rows = Integer.parseInt(parts[1]);
+            int seatsPerRow = Integer.parseInt(parts[2]);
+            String[] seatStatus = parts[3].split(",");
+
+            JFrame seatFrame = new JFrame("Select Your Seat");
+            seatFrame.setSize(800, 600);
+            seatFrame.setLayout(new BorderLayout());
+
+            JLabel headerLabel = new JLabel("Click on an available seat - Price: $" +
+                    String.format("%.2f", price), SwingConstants.CENTER);
+            headerLabel.setFont(new Font("Arial", Font.BOLD, 16));
+            seatFrame.add(headerLabel, BorderLayout.NORTH);
+
+            JPanel seatingPanel = new JPanel();
+            seatingPanel.setLayout(new GridLayout(rows + 1, seatsPerRow + 1, 5, 5));
+            seatingPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+            seatingPanel.add(new JLabel(""));
+            for (int i = 1; i <= seatsPerRow; i++) {
+                JLabel colLabel = new JLabel(String.valueOf(i), SwingConstants.CENTER);
+                colLabel.setFont(new Font("Arial", Font.BOLD, 12));
+                seatingPanel.add(colLabel);
+            }
+
+            JButton[][] seatButtons = new JButton[rows][seatsPerRow];
+            int statusIndex = 0;
+
+            for (int i = 0; i < rows; i++) {
+                String rowLabel = getRowLabel(i);
+                JLabel label = new JLabel(rowLabel, SwingConstants.CENTER);
+                label.setFont(new Font("Arial", Font.BOLD, 12));
+                seatingPanel.add(label);
+
+                for (int j = 0; j < seatsPerRow; j++) {
+                    JButton seatButton = new JButton();
+                    seatButton.setPreferredSize(new Dimension(40, 40));
+
+                    String status = seatStatus[statusIndex];
+                    statusIndex++;
+
+                    if (status.equals("A")) {
+                        seatButton.setBackground(Color.GREEN);
+                        seatButton.setText("O");
+                        final String finalRow = rowLabel;
+                        final int finalSeat = j + 1;
+                        seatButton.addActionListener(e -> {
+                            int confirm = JOptionPane.showConfirmDialog(null,
+                                    String.format("Confirm reservation:\nSeat: %s%d\nPrice: $%.2f",
+                                            finalRow, finalSeat, price),
+                                    TITLE, JOptionPane.YES_NO_OPTION);
+
+                            if (confirm == JOptionPane.YES_OPTION) {
+                                reserveSeatOnServer(finalRow, finalSeat, theaterNum, time, price, seatFrame);
+                            }
+                        });
+                    } else if (status.equals("B")) {
+                        seatButton.setBackground(Color.RED);
+                        seatButton.setText("X");
+                        seatButton.setEnabled(false);
+                    } else if (status.equals("L")) {
+                        seatButton.setBackground(Color.GRAY);
+                        seatButton.setText("L");
+                        seatButton.setEnabled(false);
+                    }
+
+                    seatButtons[i][j] = seatButton;
+                    seatingPanel.add(seatButton);
+                }
+            }
+
+            JScrollPane scrollPane = new JScrollPane(seatingPanel);
+            seatFrame.add(scrollPane, BorderLayout.CENTER);
+
+            JPanel legendPanel = new JPanel();
+            legendPanel.setLayout(new FlowLayout());
+
+            JButton availableLabel = new JButton("O Available");
+            availableLabel.setBackground(Color.GREEN);
+            availableLabel.setEnabled(false);
+
+            JButton bookedLabel = new JButton("X Booked");
+            bookedLabel.setBackground(Color.RED);
+            bookedLabel.setEnabled(false);
+
+            JButton lockedLabel = new JButton("L Locked");
+            lockedLabel.setBackground(Color.GRAY);
+            lockedLabel.setEnabled(false);
+
+            legendPanel.add(availableLabel);
+            legendPanel.add(bookedLabel);
+            legendPanel.add(lockedLabel);
+
+            JPanel bottomPanel = new JPanel();
+            bottomPanel.setLayout(new BorderLayout());
+            bottomPanel.add(legendPanel, BorderLayout.CENTER);
+
+            JPanel buttonPanel = new JPanel();
+            JButton backButton = new JButton("Back");
+            backButton.addActionListener(e -> {
+                seatFrame.dispose();
+                reserveSeats();
+            });
+            buttonPanel.add(backButton);
+            bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+            seatFrame.add(bottomPanel, BorderLayout.SOUTH);
+
+            seatFrame.setLocationRelativeTo(null);
+            seatFrame.setVisible(true);
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                    TITLE, JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error displaying seats.",
+                    TITLE, JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }
+
+    private void reserveSeatOnServer(String row, int seatNum, int theaterNum, String time,
+                                     double price, JFrame seatFrame) {
+        try {
+            pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" +
+                    theaterNum + "|" + time + "|" + price);
+            pw.flush();
+
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            if (parts[0].equals("SUCCESS")) {
+                JOptionPane.showMessageDialog(null, parts[1], TITLE,
+                        JOptionPane.INFORMATION_MESSAGE);
+                seatFrame.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, parts[0], TITLE,
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                    TITLE, JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private String getRowLabel(int rowIndex) {
+        if (rowIndex < 26) {
+            return String.valueOf((char) ('A' + rowIndex));
+        } else {
+            return getRowLabel(rowIndex / 26 - 1) + String.valueOf((char) ('A' + (rowIndex % 26)));
+        }
+    }
+
+    private void showSeatSelectionWithLookup(String movieName, String date, String time, double price) {
+        try {
+            pw.println("FIND_EVENT|" + movieName + "|" + date + "|" + time);
+            pw.flush();
+
+            String response = br.readLine();
+            String[] parts = response.split("\\|");
+
+            if (parts[0].equals("ERROR")) {
+                JOptionPane.showMessageDialog(null, "Could not find movie event.",
+                        TITLE, JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int theaterNum = Integer.parseInt(parts[1]);
+            showSeatSelection(theaterNum, time, price);
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                    TITLE, JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }
+
+    private String extractMovieName(String eventInfo) {
+        int startIndex = eventInfo.indexOf("Movie Name: '") + 13;
+        int endIndex = eventInfo.indexOf("'", startIndex);
+        return eventInfo.substring(startIndex, endIndex);
+    }
+
+    private String extractDate(String eventInfo) {
+        int startIndex = eventInfo.indexOf("Date: '") + 7;
+        int endIndex = eventInfo.indexOf("'", startIndex);
+        return eventInfo.substring(startIndex, endIndex);
     }
 
     private String extractStartTime(String eventInfo) {
@@ -648,7 +792,6 @@ public class MovieTheaterClient {
         System.out.println("\nMy Reservations");
 
         try {
-            // User's reservations Request
             pw.println("VIEW_RESERVATIONS|" + currentUser);
             pw.flush();
 
@@ -661,8 +804,18 @@ public class MovieTheaterClient {
                 return;
             }
 
-            // Parse and display each reservation
             if (parts[0].equals("RESERVATIONS")) {
+                JFrame reservationsFrame = new JFrame("My Reservations");
+                reservationsFrame.setSize(600, 400);
+                reservationsFrame.setLayout(new BorderLayout());
+
+                JLabel headerLabel = new JLabel("Your Reservations", SwingConstants.CENTER);
+                headerLabel.setFont(new Font("Arial", Font.BOLD, 18));
+                reservationsFrame.add(headerLabel, BorderLayout.NORTH);
+
+                JPanel reservationsPanel = new JPanel();
+                reservationsPanel.setLayout(new BoxLayout(reservationsPanel, BoxLayout.Y_AXIS));
+
                 for (int i = 1; i < parts.length; i++) {
                     String[] reservationData = parts[i].split(",");
                     String row = reservationData[0];
@@ -671,49 +824,153 @@ public class MovieTheaterClient {
                     String time = reservationData[3];
                     double price = Double.parseDouble(reservationData[4]);
 
-                    System.out.printf("%d. Seat %s%d - %s - Theater %d - $%.2f%n",
-                        i, row, seatNum, time, theaterNum, price);
+                    JPanel reservationPanel = new JPanel();
+                    reservationPanel.setLayout(new BorderLayout());
+                    reservationPanel.setBorder(BorderFactory.createCompoundBorder(
+                            BorderFactory.createLineBorder(Color.GRAY, 1),
+                            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+                    ));
+
+                    JLabel reservationLabel = new JLabel(String.format("%d. Seat %s%d - %s - Theater %d - $%.2f",
+                            i, row, seatNum, time, theaterNum, price));
+                    reservationLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+
+                    reservationPanel.add(reservationLabel, BorderLayout.CENTER);
+                    reservationsPanel.add(reservationPanel);
+                    reservationsPanel.add(Box.createRigidArea(new java.awt.Dimension(0, 10)));
                 }
+
+                JScrollPane scrollPane = new JScrollPane(reservationsPanel);
+                scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+                reservationsFrame.add(scrollPane, BorderLayout.CENTER);
+
+                JPanel buttonPanel = new JPanel();
+                JButton closeButton = new JButton("Close");
+                closeButton.addActionListener(e -> reservationsFrame.dispose());
+                buttonPanel.add(closeButton);
+                reservationsFrame.add(buttonPanel, BorderLayout.SOUTH);
+
+                reservationsFrame.setLocationRelativeTo(null);
+                reservationsFrame.setVisible(true);
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                TITLE, JOptionPane.ERROR_MESSAGE);
+                    TITLE, JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    private void cancelReservation(Scanner scan) {
-        System.out.println("\nCancel Reservation");
-
-        viewMyReservations();
-
-        System.out.println("\nSelect reservation to cancel (enter number):");
-        int choice;
-
+    private void cancelReservation() {
         try {
-            choice = Integer.parseInt(scan.nextLine().trim());
-
-            System.out.println("Are you sure you want to cancel this reservation? (y/n):");
-            String confirmation = scan.nextLine().trim().toLowerCase();
-
-            if (confirmation.equals("n")) {
-                System.out.println("Cancellation aborted.");
-                return;
-            }
-
-            // Send cancel request to server
-            pw.println("CANCEL_RESERVATION|" + currentUser + "|" + (choice - 1));
+            pw.println("VIEW_RESERVATIONS|" + currentUser);
             pw.flush();
 
             String response = br.readLine();
             String[] parts = response.split("\\|");
 
-            System.out.println(parts[1]);
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "Please enter a valid number.",
-                TITLE, JOptionPane.ERROR_MESSAGE);
+            if (parts[0].equals("EMPTY")) {
+                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+
+            if (parts[0].equals("RESERVATIONS")) {
+                JFrame cancelFrame = new JFrame("Cancel Reservation");
+                cancelFrame.setSize(600, 400);
+                cancelFrame.setLayout(new BorderLayout());
+
+                JLabel headerLabel = new JLabel("Select Reservation to Cancel", SwingConstants.CENTER);
+                headerLabel.setFont(new Font("Arial", Font.BOLD, 18));
+                cancelFrame.add(headerLabel, BorderLayout.NORTH);
+
+                JPanel reservationsPanel = new JPanel();
+                reservationsPanel.setLayout(new BoxLayout(reservationsPanel, BoxLayout.Y_AXIS));
+
+                ButtonGroup group = new ButtonGroup();
+                JRadioButton[] radioButtons = new JRadioButton[parts.length - 1];
+
+                for (int i = 1; i < parts.length; i++) {
+                    String[] reservationData = parts[i].split(",");
+                    String row = reservationData[0];
+                    int seatNum = Integer.parseInt(reservationData[1]);
+                    int theaterNum = Integer.parseInt(reservationData[2]);
+                    String time = reservationData[3];
+                    double price = Double.parseDouble(reservationData[4]);
+
+                    JPanel reservationPanel = new JPanel();
+                    reservationPanel.setLayout(new BorderLayout());
+                    reservationPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+                    JRadioButton radioButton = new JRadioButton(String.format("Seat %s%d - %s - Theater %d - $%.2f",
+                            row, seatNum, time, theaterNum, price));
+                    radioButton.setFont(new Font("Arial", Font.PLAIN, 14));
+                    radioButtons[i - 1] = radioButton;
+                    group.add(radioButton);
+
+                    reservationPanel.add(radioButton, BorderLayout.CENTER);
+                    reservationsPanel.add(reservationPanel);
+                }
+
+                JScrollPane scrollPane = new JScrollPane(reservationsPanel);
+                scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+                cancelFrame.add(scrollPane, BorderLayout.CENTER);
+
+                JPanel buttonPanel = new JPanel();
+                JButton cancelResButton = new JButton("Cancel Reservation");
+                JButton closeButton = new JButton("Close");
+
+                cancelResButton.addActionListener(e -> {
+                    int selectedIndex = -1;
+                    for (int i = 0; i < radioButtons.length; i++) {
+                        if (radioButtons[i].isSelected()) {
+                            selectedIndex = i;
+                            break;
+                        }
+                    }
+
+                    if (selectedIndex == -1) {
+                        JOptionPane.showMessageDialog(null, "Please select a reservation to cancel.",
+                                TITLE, JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+
+                    int confirm = JOptionPane.showConfirmDialog(null,
+                            "Are you sure you want to cancel this reservation?",
+                            TITLE, JOptionPane.YES_NO_OPTION);
+
+                    if (confirm == JOptionPane.YES_OPTION) {
+                        try {
+                            pw.println("CANCEL_RESERVATION|" + currentUser + "|" + selectedIndex);
+                            pw.flush();
+
+                            String cancelResponse = br.readLine();
+                            String[] cancelParts = cancelResponse.split("\\|");
+
+                            if (cancelParts[0].equals("SUCCESS")) {
+                                JOptionPane.showMessageDialog(null, cancelParts[1],
+                                        TITLE, JOptionPane.INFORMATION_MESSAGE);
+                                cancelFrame.dispose();
+                            } else {
+                                JOptionPane.showMessageDialog(null, cancelParts[0],
+                                        TITLE, JOptionPane.ERROR_MESSAGE);
+                            }
+                        } catch (IOException ex) {
+                            JOptionPane.showMessageDialog(null, "Error communicating with server.",
+                                    TITLE, JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                });
+
+                closeButton.addActionListener(e -> cancelFrame.dispose());
+
+                buttonPanel.add(cancelResButton);
+                buttonPanel.add(closeButton);
+                cancelFrame.add(buttonPanel, BorderLayout.SOUTH);
+
+                cancelFrame.setLocationRelativeTo(null);
+                cancelFrame.setVisible(true);
+            }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                TITLE, JOptionPane.ERROR_MESSAGE);
+                    TITLE, JOptionPane.ERROR_MESSAGE);
         }
     }
 }
