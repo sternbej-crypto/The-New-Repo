@@ -11,5 +11,4 @@ jade3|delme|
 testuser|testpass|
 MyAccount|myPassword|
 myName|myPass|
-JuwonA|pass|A;1;00:00;2;10.00;D;5;00:00;2;10.00;A;10;00:00;2;10.00;|
-JuwonA|pass|
+Duke|javajava|

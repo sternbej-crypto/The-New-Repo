@@ -40,7 +40,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
         // Load all the data once when server starts
         accountDatabase = new AccountDatabase("accounts.txt");
         try {
-            movieSchedule = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();
+            movieSchedule = movieSchedule.readCinemaHallMovieScheduleFromFile();
             if (movieSchedule == null) {
                 movieSchedule = new CinemaHallMovieSchedule();
             }
@@ -684,7 +684,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
             // Save everything to files
             accountDatabase.toFile("accounts.txt");
-            movieSchedule.cinemaHallMovieScheduleWrite();
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
 
             return "SUCCESS|Seat reserved successfully!";
         } catch (AccountNotFoundException e) {
@@ -749,7 +749,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
             // Save changes
             accountDatabase.toFile("accounts.txt");
-            movieSchedule.cinemaHallMovieScheduleWrite();
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
 
             return "SUCCESS|Reservation cancelled successfully!";
         } catch (AccountNotFoundException e) {

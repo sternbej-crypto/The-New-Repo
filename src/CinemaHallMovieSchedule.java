@@ -335,7 +335,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
         } catch (FileNotFoundException e) {
             // Log the exception: file doesn't exist
-            System.err.println("Error: CinemaHallMovieEvents.ser file not found.");
+            System.out.println("Error: CinemaHallMovieEvents.ser file not found.");
             e.printStackTrace();
         } catch (EOFException e) {
             // Log that the file is empty or malformed
