@@ -40,14 +40,19 @@ public class Account implements AccountInterface, Serializable {
         this.admin = admin;
     }
 
-    /**
-     * Default constructor with blank username and password
-     */
     public Account(String username, String password) {
         this.username = username;
         this.password = password;
         this.reservations = new ArrayList<>();
         this.admin = false;
+    }
+
+    /**
+     * Default constructor with blank username and password
+     */
+    public Account() {
+        username = "";
+        password = "";
     }
 
     /**
@@ -58,20 +63,20 @@ public class Account implements AccountInterface, Serializable {
     public Account(String line) {
         try {
             int userIndex = line.indexOf("|");
-            String newUsername = line.substring(0, userIndex);
+            String username = line.substring(0, userIndex);
             String temp = line.substring(userIndex + 1);
             int passwordIndex = temp.indexOf("|");
-            String newPassword = temp.substring(0, passwordIndex);
-            List<Reservation> newReservations = new ArrayList<>();
+            String password = temp.substring(0, passwordIndex);
+            List<Reservation> reservations = new ArrayList<>();
             while (true) {
                 temp = temp.substring(temp.indexOf("|") + 1);
                 if (temp.indexOf("|") == temp.length() - 1) {
                     break;
                 }
             }
-            this.username = newUsername;
-            this.password = newPassword;
-            this.reservations = newReservations;
+            this.username = username;
+            this.password = password;
+            this.reservations = reservations;
         } catch (Exception e) {
             this.username = "";
             this.password = "";
@@ -91,6 +96,23 @@ public class Account implements AccountInterface, Serializable {
 
     public List<Reservation> getReservations() {
         return reservations;
+    }
+
+    public String viewMyReservations() {
+        String toReturn = "";
+        if (reservations == null || reservations.size() == 0) {
+            toReturn = toReturn + "You have no current reservations!";
+            return toReturn;
+        }
+        for (int i = 0; i < reservations.size(); i++) {
+            if (reservations.get(i) != null) {
+                toReturn = toReturn + reservations.get(i).toString();
+                if (i != reservations.size() - 1) {
+                    toReturn = toReturn + "\n";
+                }
+            }
+        }
+        return toReturn;
     }
 
     public boolean isAdmin() {

@@ -1,4 +1,5 @@
-import java.io.Serializable;
+import java.util.*;
+import java.io.*;
 
 /**
  * CS 18000 Group Project -- Seat class

@@ -309,7 +309,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public synchronized void writeCinemaHallMovieScheduleToFile() {
-        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieSchedule.ser"); // File to save schedule
+        try (FileOutputStream fos = new FileOutputStream("CinemaHallMovieEvents.ser"); // File to save schedule
              ObjectOutputStream oos = new ObjectOutputStream(fos)) {
             oos.writeObject(this); // Write the entire CinemaHallMovieSchedule object to the file
             System.out.println("CinemaHallMovieSchedule object has been serialized and saved to file.");
@@ -325,7 +325,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
      */
 
     public static CinemaHallMovieSchedule readCinemaHallMovieScheduleFromFile() {
-        try (FileInputStream fis = new FileInputStream("CinemaHallMovieSchedule.ser");
+        try (FileInputStream fis = new FileInputStream("CinemaHallMovieEvents.ser");
              ObjectInputStream ois = new ObjectInputStream(fis)) {
 
             CinemaHallMovieSchedule scheduleToReturn = (CinemaHallMovieSchedule) ois.readObject();
@@ -335,7 +335,7 @@ public class CinemaHallMovieSchedule implements CinemaHallMovieScheduleInterface
 
         } catch (FileNotFoundException e) {
             // Log the exception: file doesn't exist
-            System.err.println("Error: CinemaHallMovieSchedule.ser file not found.");
+            System.err.println("Error: CinemaHallMovieEvents.ser file not found.");
             e.printStackTrace();
         } catch (EOFException e) {
             // Log that the file is empty or malformed

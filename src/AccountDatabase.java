@@ -95,6 +95,20 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
         }
     }
 
+    /**
+     * username-only getAccount method to be used by server
+     * @param username Username of account
+     * @return returns account
+     */
+    public synchronized Account getAccount(String username) {
+        for (int i = 0; i < accounts.size(); i++) {
+            if (accounts.get(i).getUsername().equals(username)) {
+                return accounts.get(i);
+            }
+        }
+        throw new AccountNotFoundException("Error: Account Not Found");
+    }
+
     public synchronized Account getAccount(int index) {
         if ((index >= accounts.size()) || index < 0) {
             return null;

@@ -1,20 +1,18 @@
 import java.util.List;
 import java.io.*;
 import java.util.ArrayList;
-import java.io.Serializable;
 
 /**
  * CS 18000 Group Project -- CinemaHall class
- *
+ * <p>
  * Each CinemaHall object represents a specific CinemaHall and its seating arrangement
- *
+ * <p>
  * The CinemaHall object stores attributes such as its theater room number, its total rows, its seats per row, and the
  * theater's total seats. Rows have a string value such as A, B, ... AA, AB value associated with them. This class also
  * contains basic methods to get attributes, but to also compare Cinema hall objects. It also has methods to get
  * specifically requested seats from its seating arrangement and to display its seating arrangement.
  *
  * @author Jacob Young, L27
- *
  * @version November 2, 2025
  *
  */
@@ -26,12 +24,13 @@ public class CinemaHall implements TheaterRoom, Serializable {
     protected int seatsPerRow; // Number of seats per row
     protected ArrayList<ArrayList<Seat>> seatsArray; // 2D ArrayList representing the seating arrangement
     protected int totalSeats; // Represents the total amount of seats available in the CinemaHall
-    
+
     /**
      * Constructor to initialize CinemaHall with given theater room number, total rows, and seats per row
+     *
      * @param theaterRoomNumber integer representing the theater room number
-     * @param totalRows integer representing the total number of rows
-     * @param seatsPerRow integer representing the number of seats per row
+     * @param totalRows         integer representing the total number of rows
+     * @param seatsPerRow       integer representing the number of seats per row
      */
 
 
@@ -41,11 +40,11 @@ public class CinemaHall implements TheaterRoom, Serializable {
         this.totalSeats = seatsPerRow * totalRows;
         this.seatsArray = new ArrayList<>();
         this.seatsPerRow = seatsPerRow;
-        
+
         // Initialize seats
 
         for (int i = 0; i < totalRows; i++) {
-            ArrayList<Seat> row = new ArrayList<>(); // creates the the nested arraylist for each row
+            ArrayList<Seat> row = new ArrayList<>(); // creates the nested arraylist for each row
             seatsArray.add(row);
 
             for (int j = 0; j < seatsPerRow; j++) {
@@ -72,14 +71,15 @@ public class CinemaHall implements TheaterRoom, Serializable {
         this.seatsArray = new ArrayList<>();
         this.seatsPerRow = -1;
         this.totalSeats = 0;
-        
+
     }
 
     /**
      * Method to generate row labels
      * Ex. 26th row would be 'AA', 27th 'AB', etc.
-     * Uses recursion to build the additional row labels. 
+     * Uses recursion to build the additional row labels.
      * Keeps calling the itself until the rowIndex is less than 26.
+     *
      * @param rowIndex
      * @return String representing additional row labels
      */
@@ -89,14 +89,15 @@ public class CinemaHall implements TheaterRoom, Serializable {
             return String.valueOf((char) ('A' + rowIndex));
         } else {
             return rowLabelGenerator(rowIndex / 26 - 1) + String.valueOf((char) ('A' + (rowIndex % 26)));
-                // Concatenates the result of the next recursive call with the character for the current rowIndex
-                // mod 26
+            // Concatenates the result of the next recursive call with the character for the current rowIndex
+            // mod 26
         }
     }
 
     /**
      * Getter method to get details of a specific seat
-     * @param row String representing the row of the seat
+     *
+     * @param row  String representing the row of the seat
      * @param seat integer representing the seat number
      * @return Returns requested Seat object
      */
@@ -113,7 +114,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
             // Validate seat number
             if (seat <= 0 || seat > seatsPerRow) {
                 throw new SeatNotFoundException("Seat number " + seat + " in row " + row + " does not exist in " +
-                        "this cinema hall.");
+                    "this cinema hall.");
             }
 
 
@@ -128,7 +129,8 @@ public class CinemaHall implements TheaterRoom, Serializable {
 
     /**
      * Getter method to get details of a specific seat as a String
-     * @param row String representing the row of the seat
+     *
+     * @param row  String representing the row of the seat
      * @param seat integer representing the seat number
      * @return Returns requested Seat details as a String
      */
@@ -148,11 +150,12 @@ public class CinemaHall implements TheaterRoom, Serializable {
      * Helper method to convert row label to its corresponding index
      * Subtracting 'A' from the character gives its position in the alphabet
      * Reminder: 'A' = 65 in ASCII
-     * Simple Exmaple: 'C' - 'A' = 2(Represents the 3rd row)
+     * Simple Example: 'C' - 'A' = 2(Represents the 3rd row)
+     *
      * @param row
      * @return integer representing the index of the row
      */
-    
+
     public int getRowIndex(String row) {
         int index = 0;
         for (int i = 0; i < row.length(); i++) {
@@ -162,7 +165,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
         }
         return index - 1; // convert to zero-based index
     }
-    
+
     /**
      * Method to display the seating chart of the cinema hall
      * 'O' indicates available seats(which is all seats)
@@ -178,11 +181,12 @@ public class CinemaHall implements TheaterRoom, Serializable {
             }
             System.out.println(); // New line after each row
         }
-        
+
     }
 
     /**
      * Simple getter method to get TheaterRoomNumber
+     *
      * @return integer value that represents the TheaterRoomNumber
      */
 
@@ -192,6 +196,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
 
     /**
      * Method checks to see if the CinemaHall is the same as the one in the parameter
+     *
      * @param cinemaHall CinemaHall to check for equality
      * @return returns true if the same and false if not the same
      */
@@ -202,6 +207,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
 
     /**
      * Simple getter method which returns the amount of seats in the CinemaHall
+     *
      * @return integer value that represents total amount of seats in CinemaHall
      */
 
@@ -211,6 +217,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
 
     /**
      * Simple getter method which returns the seats per row in CinemaHall
+     *
      * @return integer value that represents the seats per row
      */
 
@@ -220,6 +227,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
 
     /**
      * Simple getter method which returns total rows in the CinemaHall
+     *
      * @return integer value that represents the total amount of rows in the CinemaHall
      */
 
@@ -229,6 +237,7 @@ public class CinemaHall implements TheaterRoom, Serializable {
 
     /**
      * Simple getter method to return the seats array
+     *
      * @return SeatsArray which represents to seat in the theater
      */
 

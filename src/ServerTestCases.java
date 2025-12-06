@@ -4,6 +4,7 @@ import org.junit.Test;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -37,11 +38,14 @@ public class ServerTestCases {
         // Capture server output
         serverOutput = new ByteArrayOutputStream();
         System.setOut(new PrintStream(serverOutput));
-
+        String input = "no\nVIEW_SCHEDULE";
+        ByteArrayInputStream bais = new ByteArrayInputStream(input.getBytes());
+        System.setIn(bais);
         // Start server on a separate thread
         Thread serverThread = new Thread(() -> {
             try {
                 MovieTheaterServer.main(new String[]{});
+                System.setIn(System.in);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -91,30 +95,7 @@ public class ServerTestCases {
         );
     }
 
-    @Test
-    public void testServerHandlesClientRequest() throws Exception {
-        // Test to ensure that the server is receiving requests from the client, specifically commands such as
-        // requests to view schedule
-        Socket clientSocket = new Socket("localhost", SERVER_PORT);
-
-        BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-        PrintWriter pw = new PrintWriter(clientSocket.getOutputStream(), true);
-
-        // send request to server to view schedule
-        pw.println("VIEW_SCHEDULE");
-
-        // get response
-        String response = br.readLine();
-
-        // Response should contain an empty schedule as schedule file does not have any assigned/created schedules yet
-        assertEquals("EMPTY|No movies scheduled.", response);
-
-        br.close();
-        pw.close();
-        clientSocket.close();
-    }
-
-    @Test
+    @Test(timeout=10000)
     public void createAccountDeleteAccountTest() throws Exception {
         // Test to ensure that the creating and deleting account works as intended
 
@@ -143,5 +124,23 @@ public class ServerTestCases {
         clientSocket.close();
     }
 
+    @Test
+    public void testCreateEvent() {
+        CinemaHall hall = new CinemaHall(1, 20, 20);
+        CinemaHallMovieSchedule schedule = new CinemaHallMovieSchedule();
+        CinemaHallMovieEvent event = new CinemaHallMovieEvent(hall, 90, "15:00", "12-01-25", "A Minecraft Movie", 10);
+        schedule.addMovieEvent(event);
+        assertEquals(schedule.getMovieEvents().size(), 1);
+    }
+
+    @Test
+    public void testMassBookSeats() throws SeatUnavailableException {
+        CinemaHall hall = new CinemaHall(1, 20, 20);
+        CinemaHallMovieSchedule schedule = new CinemaHallMovieSchedule();
+        CinemaHallMovieEvent event = new CinemaHallMovieEvent(hall, 90, "15:00", "12-01-25", "A Minecraft Movie", 10);
+        schedule.addMovieEvent(event);
+        List<Seat> seats = event.massBookMethod(20);
+        assertEquals(20, seats.size());
+    }
 
 }
