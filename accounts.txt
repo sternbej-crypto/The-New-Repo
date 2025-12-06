@@ -11,3 +11,4 @@ jade3|delme|
 testuser|testpass|
 MyAccount|myPassword|
 myName|myPass|
+Duke|javajava|

@@ -40,7 +40,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
         // Load all the data once when server starts
         accountDatabase = new AccountDatabase("accounts.txt");
         try {
-            movieSchedule = CinemaHallMovieSchedule.readCinemaHallMovieScheduleFromFile();
+            movieSchedule = movieSchedule.readCinemaHallMovieScheduleFromFile();
             if (movieSchedule == null) {
                 movieSchedule = new CinemaHallMovieSchedule();
             }
@@ -454,6 +454,19 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     String response = cancelReservation(username, index);
                     pw.println(response);
                     pw.flush();
+                } else if (command.equals("GET_SEATING")) {
+                    int theaterNum = Integer.parseInt(parts[1]);
+                    String time = parts[2];
+                    String response = getSeatingChart(theaterNum, time);
+                    pw.println(response);
+                    pw.flush();
+                } else if (command.equals("FIND_EVENT")) {
+                    String movieName = parts[1];
+                    String date = parts[2];
+                    String time = parts[3];
+                    String response = findEventTheater(movieName, date, time);
+                    pw.println(response);
+                    pw.flush();
                 } else if (command.equals("ADMIN")) {
                     System.out.println("Enter admin code");
                     String inp = parts[6];
@@ -671,7 +684,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
             // Save everything to files
             accountDatabase.toFile("accounts.txt");
-            movieSchedule.cinemaHallMovieScheduleWrite();
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
 
             return "SUCCESS|Seat reserved successfully!";
         } catch (AccountNotFoundException e) {
@@ -736,7 +749,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
             // Save changes
             accountDatabase.toFile("accounts.txt");
-            movieSchedule.cinemaHallMovieScheduleWrite();
+            movieSchedule.writeCinemaHallMovieScheduleToFile();
 
             return "SUCCESS|Reservation cancelled successfully!";
         } catch (AccountNotFoundException e) {
@@ -1155,6 +1168,68 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             else {
                 System.out.println("Error: Invalid input.");
             }
+        }
+    }
+
+    private synchronized String getSeatingChart(int theaterNum, String time) {
+        try {
+            // Find the matching movie event
+            CinemaHallMovieEvent matchingEvent = null;
+            for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
+                if (event.getTheaterNumber() == theaterNum && event.getStartTime().equals(time)) {
+                    matchingEvent = event;
+                    break;
+                }
+            }
+
+            if (matchingEvent == null) {
+                return "ERROR|Event not found";
+            }
+
+            CinemaHallReservations hall = matchingEvent.getCinemaHallReservations();
+            int rows = hall.getTotalRows();
+            int seatsPerRow = hall.getSeatsPerRow();
+
+            StringBuilder seatStatus = new StringBuilder();
+            ArrayList<ArrayList<Seat>> seatsArray = hall.getSeatsArray();
+
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < seatsPerRow; j++) {
+                    Seat seat = seatsArray.get(i).get(j);
+                    if (seat.isLockedOut()) {
+                        seatStatus.append("L");
+                    } else if (seat.isAvailable()) {
+                        seatStatus.append("A");
+                    } else {
+                        seatStatus.append("B");
+                    }
+
+                    if (i != rows - 1 || j != seatsPerRow - 1) {
+                        seatStatus.append(",");
+                    }
+                }
+            }
+
+            return "SUCCESS|" + rows + "|" + seatsPerRow + "|" + seatStatus.toString();
+
+        } catch (Exception e) {
+            return "ERROR|" + e.getMessage();
+        }
+    }
+
+    private synchronized String findEventTheater(String movieName, String date, String time) {
+        try {
+            for (CinemaHallMovieEvent event : movieSchedule.getMovieEvents()) {
+                if (event.getMovieName().equals(movieName) &&
+                        event.getDate().equals(date) &&
+                        event.getStartTime().equals(time)) {
+                    return "SUCCESS|" + event.getTheaterNumber();
+                }
+            }
+            return "ERROR|Event not found";
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "ERROR|" + e.getMessage();
         }
     }
 }
