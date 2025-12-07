@@ -10,4 +10,4 @@ jade2|pass2|
 jade3|delme|
 testuser|testpass|
 MyAccount|myPassword|
-myName|myPass|
+myName|myPass|A;10;10:00;1;10.00;|
