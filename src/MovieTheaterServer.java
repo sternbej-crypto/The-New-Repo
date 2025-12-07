@@ -429,27 +429,23 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     int seatNum = Integer.parseInt(parts[3]);
                     int theaterNum = Integer.parseInt(parts[4]);
                     String time = parts[5];
-                    String[] times = parts[5].split(":");
-                    int timeHour = Integer.parseInt(times[0]);
-                    int timeMinute = Integer.parseInt(times[1]);
-                    //Duration duration = Duration.parse(parts[5]);
-                    //long num = duration.toMillis();
-                    String[] open = this.openingHours.split(":");
-                    String[] close = this.closingHours.split(":");
-                    /*
-                    int openHour = Integer.parseInt(open[0]);
-                    int closeHour = Integer.parseInt(close[0]);
-                    int openMinutes = Integer.parseInt(open[1]);
-                    int closeMinutes = Integer.parseInt(close[1]);
-                    if (timeHour < openHour || timeHour > closeHour) {
-                        // Here is condition for invalid time. This reset may not work idk.
-                        System.out.println("Invalid time!");
-                        continue;
-                    }
-                     */
-
                     double price = Double.parseDouble(parts[6]);
-                    String response = reserveSeat(username, row, seatNum, theaterNum, time, price);
+
+                    // Extract payment info (last 4 parameters)
+                    String card = "";
+                    String expiry = "";
+                    String cvv = "";
+                    String name = "";
+
+                    if (parts.length > 10) {
+                        card = parts[7];
+                        expiry = parts[8];
+                        cvv = parts[9];
+                        name = parts[10];
+                    }
+
+                    String response = reserveSeat(username, row, seatNum, theaterNum, time, price,
+                            card, expiry, cvv, name);
                     pw.println(response);
                     pw.flush();
                 } else if (command.equals("CANCEL_RESERVATION")) {
@@ -649,9 +645,16 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
     }
 
     private synchronized String reserveSeat(String username, String row, int seatNum, int theaterNum,
-                                            String time, double price) {
+                                            String time, double price,
+                                            String card, String expiry, String cvv, String name) {
         try {
             Account account = accountDatabase.getAccount(username);
+
+            // Validate payment info
+            String paymentError = validatePayment(card, expiry, cvv, name, price);
+            if (paymentError != null) {
+                return "ERROR|" + paymentError;
+            }
 
             // Find the movie event that matches theater and time
             CinemaHallMovieEvent matchingEvent = null;
@@ -679,6 +682,11 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             Seat seat = new Seat(row, rowIndex, seatNum, theaterNum);
             Reservation reservation = new Reservation(seat, time, price);
 
+            // Add payment info to reservation (optional - you can store it if needed)
+            System.out.println("Payment processed for " + name +
+                    ": Card ending in " + card.substring(Math.max(0, card.length() - 4)) +
+                    " Amount: $" + price);
+
             // Add reservation to account's list
             Object reservationsObj = account.getReservations();
             if (reservationsObj instanceof List) {
@@ -690,7 +698,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             accountDatabase.toFile("accounts.txt");
             movieSchedule.writeCinemaHallMovieScheduleToFile();
 
-            return "SUCCESS|Seat reserved successfully!";
+            return "SUCCESS|Seat reserved successfully! Payment processed for " + name;
         } catch (AccountNotFoundException e) {
             e.printStackTrace();
             return "Error: Account not found.";
@@ -701,6 +709,61 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
         } catch (Exception e) {
             return "Error: " + e.getMessage();
         }
+    }
+
+    private String validatePayment(String card, String expiry, String cvv, String name, double price) {
+        if (card == null || card.trim().isEmpty()) {
+            return "Card number is required";
+        }
+
+        if (expiry == null || expiry.trim().isEmpty()) {
+            return "Expiry date is required";
+        }
+
+        if (cvv == null || cvv.trim().isEmpty()) {
+            return "CVV is required";
+        }
+
+        if (name == null || name.trim().isEmpty()) {
+            return "Cardholder name is required";
+        }
+
+        if (price <= 0) {
+            return "Invalid price amount";
+        }
+
+        // Validate card number
+        if (!card.matches("\\d{13,16}")) {
+            return "Card number must be 13-16 digits";
+        }
+
+        // Validate expiry
+        if (!expiry.matches("(0[1-9]|1[0-2])/\\d{2}")) {
+            return "Expiry must be in MM/YY format";
+        }
+
+        // Validate CVV
+        if (!cvv.matches("\\d{3,4}")) {
+            return "CVV must be 3 or 4 digits";
+        }
+
+        // Expiry check (not expired)
+        try {
+            String[] parts = expiry.split("/");
+            int month = Integer.parseInt(parts[0]);
+            int year = Integer.parseInt(parts[1]) + 2000; // Convert YY to YYYY
+
+            java.time.LocalDate now = java.time.LocalDate.now();
+            java.time.YearMonth expiryYM = java.time.YearMonth.of(year, month);
+
+            if (expiryYM.isBefore(java.time.YearMonth.from(now))) {
+                return "Card has expired";
+            }
+        } catch (Exception e) {
+            return "Invalid expiry date";
+        }
+
+        return null; // No errors
     }
 
     private synchronized String cancelReservation(String username, int index) {

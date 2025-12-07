@@ -639,7 +639,66 @@ public class MovieTheaterClient {
                                     TITLE, JOptionPane.YES_NO_OPTION);
 
                             if (confirm == JOptionPane.YES_OPTION) {
-                                reserveSeatOnServer(finalRow, finalSeat, theaterNum, time, price, seatFrame);
+                                // Show  payment input dialog
+                                JPanel paymentPanel = new JPanel(new GridLayout(4, 2, 5, 5));
+                                JTextField cardField = new JTextField(16);
+                                JTextField expiryField = new JTextField(5);
+                                JTextField cvvField = new JPasswordField(3);
+                                JTextField nameField = new JTextField(20);
+
+                                paymentPanel.add(new JLabel("Card Number:"));
+                                paymentPanel.add(cardField);
+                                paymentPanel.add(new JLabel("Expiry (MM/YY):"));
+                                paymentPanel.add(expiryField);
+                                paymentPanel.add(new JLabel("CVV:"));
+                                paymentPanel.add(cvvField);
+                                paymentPanel.add(new JLabel("Name on Card:"));
+                                paymentPanel.add(nameField);
+
+                                int paymentResult = JOptionPane.showConfirmDialog(seatFrame, paymentPanel,
+                                        "Payment Information - $" + String.format("%.2f", price),
+                                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+                                if (paymentResult == JOptionPane.OK_OPTION) {
+                                    String card = cardField.getText().trim();
+                                    String expiry = expiryField.getText().trim();
+                                    String cvv = cvvField.getText().trim();
+                                    String name = nameField.getText().trim();
+
+                                    // Basic validation
+                                    if (card.isEmpty() || expiry.isEmpty() || cvv.isEmpty() || name.isEmpty()) {
+                                        JOptionPane.showMessageDialog(seatFrame,
+                                                "All payment fields are required!",
+                                                "Payment Error", JOptionPane.ERROR_MESSAGE);
+                                        return;
+                                    }
+
+                                    // Regex validation
+                                    if (!card.matches("\\d{13,16}")) {
+                                        JOptionPane.showMessageDialog(seatFrame,
+                                                "Card number must be 13-16 digits!",
+                                                "Payment Error", JOptionPane.ERROR_MESSAGE);
+                                        return;
+                                    }
+
+                                    if (!expiry.matches("(0[1-9]|1[0-2])/\\d{2}")) {
+                                        JOptionPane.showMessageDialog(seatFrame,
+                                                "Expiry must be MM/YY format!",
+                                                "Payment Error", JOptionPane.ERROR_MESSAGE);
+                                        return;
+                                    }
+
+                                    if (!cvv.matches("\\d{3,4}")) {
+                                        JOptionPane.showMessageDialog(seatFrame,
+                                                "CVV must be 3 or 4 digits!",
+                                                "Payment Error", JOptionPane.ERROR_MESSAGE);
+                                        return;
+                                    }
+
+                                    // If validation passes, send to server with payment info
+                                    reserveSeatOnServer(finalRow, finalSeat, theaterNum, time, price,
+                                            seatFrame, card, expiry, cvv, name);
+                                }
                             }
                         });
                     } else if (status.equals("B")) {
@@ -709,10 +768,13 @@ public class MovieTheaterClient {
     }
 
     private void reserveSeatOnServer(String row, int seatNum, int theaterNum, String time,
-                                     double price, JFrame seatFrame) {
+                                     double price, JFrame seatFrame,
+                                     String card, String expiry, String cvv, String name) {
         try {
+            // Send payment info along with reservation
             pw.println("RESERVE_SEAT|" + currentUser + "|" + row + "|" + seatNum + "|" +
-                    theaterNum + "|" + time + "|" + price);
+                    theaterNum + "|" + time + "|" + price + "|" +
+                    card + "|" + expiry + "|" + cvv + "|" + name);
             pw.flush();
 
             String response = br.readLine();
@@ -723,7 +785,7 @@ public class MovieTheaterClient {
                         JOptionPane.INFORMATION_MESSAGE);
                 seatFrame.dispose();
             } else {
-                JOptionPane.showMessageDialog(null, parts[0], TITLE,
+                JOptionPane.showMessageDialog(null, parts[1], TITLE,
                         JOptionPane.ERROR_MESSAGE);
             }
         } catch (IOException ex) {
