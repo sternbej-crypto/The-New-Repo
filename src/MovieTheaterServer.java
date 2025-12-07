@@ -266,7 +266,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                                 String[] result = operationResult.split(": ");
                                 if (result[0].equals("Error")) {
                                     System.out.println(result[1]);
-                                } else if(result[0].equals("Success")) {
+                                } else if (result[0].equals("Success")) {
                                     System.out.println(result[1]);
                                 }
                                 break;
@@ -342,7 +342,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                                     String[] result = operationResult.split(": ");
                                     if (result[0].equals("Error")) {
                                         System.out.println(result[1]);
-                                    } else if(result[0].equals("Success")) {
+                                    } else if (result[0].equals("Success")) {
                                         System.out.println(result[1]);
                                     }
                                     break;
@@ -1204,8 +1204,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                 }
                 createCinemaHall(cinemaHallNumber, rows, seatsPerRow);
                 System.out.println("Success: Cinema Hall created successfully!");
-            }
-            else if (response.equals("2")) {
+            } else if (response.equals("2")) {
                 int cinemaHallNumber = -1;
                 while (true) {
                     System.out.println("Enter cinema hall number");
@@ -1227,12 +1226,9 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
                     }
                     break;
                 }
-
-            }
-            else if (response.equals("3")) {
+            } else if (response.equals("3")) {
                 break;
-            }
-            else {
+            } else {
                 System.out.println("Error: Invalid input.");
             }
         }

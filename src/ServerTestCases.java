@@ -95,7 +95,7 @@ public class ServerTestCases {
         );
     }
 
-    @Test(timeout=10000)
+    @Test(timeout = 10000)
     public void createAccountDeleteAccountTest() throws Exception {
         // Test to ensure that the creating and deleting account works as intended
 

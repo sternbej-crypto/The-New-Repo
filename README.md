@@ -225,10 +225,9 @@ All Exceptions implement CustomErrorInterface.
 - **SeatUnavailableException:** Thrown for invalid booking or cancellation attempts. Extends Exception.
 ___
 ### Phase 3 Functionality Summary
-- Swing GUIs to handle client input and output.
+- Swing GUIs to handle client input and output. (Server-side administration features still use the console.)
 - Client sends and receives information with Server.
 - Server opens up on port 4443 and accepts multiple Sockets as needed.
-- All input and output is done through the terminal.
 - User account creation, login, and deletion with password protection
 - Day and time selection for reservations (up to 7 days ahead)
 - Display of available, booked, and locked seats
