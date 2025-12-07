@@ -38,7 +38,21 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
     public static void main(String[] args) {
         // Load all the data once when server starts
-        accountDatabase = new AccountDatabase("accounts.txt");
+
+        // First load the theater
+        try {
+            theater = Theater.readTheaterFromFile();
+            theaterExists = true;
+        } catch (NullPointerException e) {
+            System.out.println("Theater file is empty or corrupted.");
+            theaterExists = false;
+        } catch (Exception e) {
+            theaterExists = false;
+        }
+
+        // Now load accounts WITH the theater context
+        accountDatabase = new AccountDatabase("accounts.txt", theater);
+
         try {
             movieSchedule = movieSchedule.readCinemaHallMovieScheduleFromFile();
             if (movieSchedule == null) {
@@ -50,16 +64,6 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
             cinemaHallScheduleExists = false;
         } catch (Exception e) {
             cinemaHallScheduleExists = false;
-        }
-        try {
-            theater = Theater.readTheaterFromFile();
-            theaterExists = true;
-        } catch (NullPointerException e) {
-            System.out.println("Theater file is empty or corrupted.");
-            theaterExists = false;
-        }  catch (Exception e) {
-            theaterExists = false;
-
         }
 
         try {
@@ -701,7 +705,7 @@ public class MovieTheaterServer implements MovieTheaterServerInterface, Runnable
 
     private synchronized String cancelReservation(String username, int index) {
         try {
-            Account account = accountDatabase.getAccount(username, "");
+            Account account = accountDatabase.getAccount(username);
             Object reservationsObj = account.getReservations();
 
             if (reservationsObj == null) {

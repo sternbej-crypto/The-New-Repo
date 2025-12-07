@@ -37,7 +37,7 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
      *
      * @param file File to read from
      */
-    public AccountDatabase(String file) {
+    public AccountDatabase(String file, Theater theater) {
         List<Account> accs = new ArrayList<>();
         try {
             FileReader fr = new FileReader(file);
@@ -47,11 +47,12 @@ public class AccountDatabase implements AccountDatabaseInterface, Serializable {
                 if (line == null) {
                     break;
                 }
-                accs.add(new Account(line));
+                accs.add(new Account(line, theater)); // Pass theater to constructor
             }
             bfr.close();
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            // If file doesn't exist, create empty database
+            System.out.println("Accounts file not found, creating new database.");
         } catch (IOException e) {
             e.printStackTrace();
         } finally {

@@ -60,29 +60,66 @@ public class Account implements AccountInterface, Serializable {
      * To be used in tandem with AccountDatabase's toFile method and File constructor
      * @param line Line of text to generate account from
      */
-    public Account(String line) {
+    public Account(String line, Theater theater) {
         try {
-            int userIndex = line.indexOf("|");
-            String username = line.substring(0, userIndex);
-            String temp = line.substring(userIndex + 1);
-            int passwordIndex = temp.indexOf("|");
-            String password = temp.substring(0, passwordIndex);
-            List<Reservation> reservations = new ArrayList<>();
-            while (true) {
-                temp = temp.substring(temp.indexOf("|") + 1);
-                if (temp.indexOf("|") == temp.length() - 1) {
-                    break;
+            String[] parts = line.split("\\|");
+
+            if (parts.length < 2) {
+                this.username = "";
+                this.password = "";
+                this.reservations = new ArrayList<>();
+                return;
+            }
+
+            this.username = parts[0];
+            this.password = parts[1];
+            this.reservations = new ArrayList<>();
+
+            // Parse reservations if they exist
+            if (parts.length > 2 && theater != null) {
+                String reservationData = parts[2];
+                if (!reservationData.isEmpty()) {
+                    // Split individual reservations
+                    String[] reservationStrings = reservationData.split(";");
+
+                    // Each reservation has 5 fields: row;seat;time;theater;price
+                    for (int i = 0; i < reservationStrings.length; i += 5) {
+                        if (i + 4 < reservationStrings.length) {
+                            try {
+                                String row = reservationStrings[i];
+                                int seatNumber = Integer.parseInt(reservationStrings[i + 1]);
+                                String time = reservationStrings[i + 2];
+                                int theaterRoom = Integer.parseInt(reservationStrings[i + 3]);
+                                double price = Double.parseDouble(reservationStrings[i + 4]);
+
+                                // Try to find the cinema hall
+                                CinemaHall cinema = theater.findCinemaHall(theaterRoom);
+
+                                // Create the seat
+                                int rowIndex = 0;
+                                for (int j = 0; j < row.length(); j++) {
+                                    char rowLetter = row.toUpperCase().charAt(j);
+                                    rowIndex = rowIndex * 26 + (rowLetter - 'A' + 1);
+                                }
+                                rowIndex = rowIndex - 1;
+
+                                Seat seat = new Seat(row, rowIndex, seatNumber, theaterRoom);
+                                Reservation reservation = new Reservation(seat, time, price);
+                                this.reservations.add(reservation);
+                            } catch (Exception e) {
+                                System.err.println("Error parsing reservation: " + e.getMessage());
+                                // Skip this reservation
+                            }
+                        }
+                    }
                 }
             }
-            this.username = username;
-            this.password = password;
-            this.reservations = reservations;
         } catch (Exception e) {
+            System.err.println("Error parsing account line: " + e.getMessage());
             this.username = "";
             this.password = "";
             this.reservations = new ArrayList<>();
         }
-
     }
 
 
