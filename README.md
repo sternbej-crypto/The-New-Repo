@@ -25,8 +25,8 @@ Repeat the second line as needed to open more clients.
 
 **Admin Login**  
 In order to access admin menu:  
-- After running the server, type "yes" when prompted to access the admin login. 
-- Login using an account created on a client. (If you do not have an account, skip the admin menu and create an account on the client side, then restart the server and login with that account.)
+- After running the server, type "yes"/"y" when prompted to access the admin login. 
+- Login using an account created on a client. This can be done using an account created on the client side or any login included in accounts.txt. (If you do not have an account or accounts.txt is blank, skip the admin menu and create an account on the client side, then restart the server and login with that account.)
 - If this is the first time accessing the admin menu, type "yes" when prompted to perform first-time setup. Type in the theater name.
 - Type in the number of the option you want to access. Follow prompts as needed.
 - After you are done, type "7" to exit. The server will automatically open up for clients to access afterwards.
@@ -35,7 +35,7 @@ In order to access admin menu:
 You can test the functionality by adding CinemaHalls and events via the admin menu, and then booking seats on the client side.
 ___
 ## Submission Details
-Submitted on November 24, 2025 by Jade Driscoll  
+Submitted on December 7, 2025 by **[TODO]**  
 **Authors:**  
 Juwon Adeyiolu  
 Jade Driscoll  
@@ -47,11 +47,13 @@ ___
 ### MovieTheaterClient.java
 **Functionality**
 - Client-side main movie theater reservations to be run by clients.
+- Includes fully-developed Swing GUIs for user input.
 - Handles account creation, login, deletion, seat reservations, and payment processing.  
 
 **Testing**
 - ClientTestCases.java tests various inputs, methods, and console outputs via reflection.
-- Connection to server tested manually  
+- Connection to server tested manually.
+- Swing GUIs tested manually.  
 
 **Relationships**
 - Implements MovieTheaterClientInterface
@@ -62,11 +64,13 @@ ___
 - Server-side program to be run by a server
 - Opens up a connection at port 4443 and creates threads for each connected socket.
 - Allows access to "admin menu" to perform first-time setup and change various settings related to the theater.
+- Admin menu uses console input.
 
 **Testing**
 - ServerTestCases.java contains tests for receiving and processing simple inputs that would be sent by clients.
 - Much of the testing related to communicating with clients has been done manually.
-- Functionality with multiple clients connected tested manually  
+- Functionality with multiple clients connected tested manually.
+- - Note about running the ServerTestCases: Do not run the ServerTestCases if the MovieTheaterServerClass is running or run the MovieTheaterServer class if the ServerTestCases is currently running. Doing so will result in a binding error.
 
 **Relationships**
 - Implements MovieTheaterServerInterface and Runnable
@@ -220,7 +224,8 @@ All Exceptions implement CustomErrorInterface.
 - **SeatNotFoundException:** Thrown when a non-existent seat is accessed. Extends Exception.
 - **SeatUnavailableException:** Thrown for invalid booking or cancellation attempts. Extends Exception.
 ___
-### Phase 2 Functionality Summary
+### Phase 3 Functionality Summary
+- Swing GUIs to handle client input and output.
 - Client sends and receives information with Server.
 - Server opens up on port 4443 and accepts multiple Sockets as needed.
 - All input and output is done through the terminal.
@@ -231,6 +236,3 @@ ___
 - Viewable pricing information per seat type
 - Server-side control over seating layouts and operating hours
 - Support for variable seating arrangements per event
-
-
-* Note about running the ServerTestCases: Do not run the ServerTestCases if the MovieTheaterServerClass is running or run the MovieTheaterServer class if the ServerTestCases is currently running. Doing so will result in a binding error.
