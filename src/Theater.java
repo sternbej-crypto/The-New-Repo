@@ -134,7 +134,7 @@ public class Theater implements TheaterInterface, Serializable {
     public CinemaHall cinemaHallGet(CinemaHall myHall) {
         CinemaHall myHallToReturn;
         try (FileInputStream fis = new FileInputStream("CinemaHallObjects.ser");
-             ObjectInputStream ois = new ObjectInputStream(fis);) {
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
             List<CinemaHall> hall = (List<CinemaHall>) ois.readObject();
             if (hall.size() == 0) {
                 return null;
