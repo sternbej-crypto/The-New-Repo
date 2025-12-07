@@ -17,7 +17,7 @@ import javax.swing.*;
  */
 
 public class MovieTheaterClient {
-    private final String TITLE = "Movie Reservation Manager";
+    private final String title = "Movie Reservation Manager";
     private Socket socket;
     private BufferedReader br;
     private PrintWriter pw;
@@ -60,13 +60,13 @@ public class MovieTheaterClient {
                         System.out.println(parts[1]);
                     } else {
                         JOptionPane.showMessageDialog(null, "Username or Password is incorrect.",
-                                TITLE, JOptionPane.ERROR_MESSAGE);
+                            title, JOptionPane.ERROR_MESSAGE);
                         username = "";
                         password = "";
                     }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                            TITLE, JOptionPane.ERROR_MESSAGE);
+                        title, JOptionPane.ERROR_MESSAGE);
                     ex.printStackTrace();
                 }
                 frame.setVisible(false);
@@ -79,7 +79,7 @@ public class MovieTheaterClient {
                 password = passwordField.getText();
                 if (username.isEmpty() || password.isEmpty()) {
                     JOptionPane.showMessageDialog(null, "Username and password cannot be empty.",
-                            TITLE, JOptionPane.ERROR_MESSAGE);
+                        title, JOptionPane.ERROR_MESSAGE);
                     username = "";
                     password = "";
                     return;
@@ -100,7 +100,7 @@ public class MovieTheaterClient {
                     }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                            TITLE, JOptionPane.ERROR_MESSAGE);
+                        title, JOptionPane.ERROR_MESSAGE);
                     ex.printStackTrace();
                 }
                 frame.setVisible(false);
@@ -131,14 +131,14 @@ public class MovieTheaterClient {
                     if (parts[0].equals("SUCCESS")) {
                         frame.dispose();
                         JOptionPane.showMessageDialog(null, "Account deleted successfully. Thank you for using " +
-                                "Movie Reservation Manager.", TITLE, JOptionPane.INFORMATION_MESSAGE);
+                                "Movie Reservation Manager.", title, JOptionPane.INFORMATION_MESSAGE);
                         currentUser = null;
                     } else {
-                        JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(null, parts[1], title, JOptionPane.ERROR_MESSAGE);
                     }
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                            TITLE, JOptionPane.ERROR_MESSAGE);
+                        title, JOptionPane.ERROR_MESSAGE);
                 }
                 synchronized (gatekeeper) {
                     gatekeeper.notifyAll();
@@ -162,7 +162,7 @@ public class MovieTheaterClient {
 
             } catch (IOException e) {
                 Object[] options = {"Retry", "Exit"};
-                int option = JOptionPane.showInternalOptionDialog(null, "Error connecting to server.", TITLE,
+                int option = JOptionPane.showInternalOptionDialog(null, "Error connecting to server.", title,
                         JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE, null, options, options[0]);
                 System.out.println(option);
                 if (Math.abs(option) == 1) {
@@ -198,7 +198,7 @@ public class MovieTheaterClient {
         while (true) {
             if (!running) {
                 JOptionPane.showMessageDialog(null, "Thank you for using Cinema Hall Reservations!",
-                    TITLE, JOptionPane.INFORMATION_MESSAGE);
+                    title, JOptionPane.INFORMATION_MESSAGE);
                 try {
                     socket.close();
                 } catch (IOException e) {
@@ -213,7 +213,7 @@ public class MovieTheaterClient {
         Object[] options = {"Login", "Create Account", "Exit"};
         int choice = -1;
         do {
-            choice = JOptionPane.showInternalOptionDialog(null, "Please select an option:", TITLE,
+            choice = JOptionPane.showInternalOptionDialog(null, "Please select an option:", title,
                     JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
             switch (choice) {
                 case 1:
@@ -247,7 +247,7 @@ public class MovieTheaterClient {
         mainMenuFrame.setSize(400, 350);
         mainMenuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainMenuFrame.setLayout(new BorderLayout());
-        mainMenuFrame.setTitle(TITLE);
+        mainMenuFrame.setTitle(title);
 
         // Header
         JLabel welcomeLabel = new JLabel("Welcome, " + currentUser + "!", SwingConstants.CENTER);
@@ -323,7 +323,7 @@ public class MovieTheaterClient {
         center.add(passwordField);
         content.add(center, BorderLayout.CENTER);
 
-        frame.setTitle(TITLE);
+        frame.setTitle(title);
         frame.setSize(400, 150);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -359,7 +359,7 @@ public class MovieTheaterClient {
         center.add(passwordField);
         content.add(center, BorderLayout.CENTER);
 
-        frame.setTitle(TITLE);
+        frame.setTitle(title);
         frame.setSize(400, 150);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -372,7 +372,7 @@ public class MovieTheaterClient {
         password = "";
         keepGoing = false;
         JOptionPane.showMessageDialog(null, "Logged out successfully. Thank you for using Movie Reservation Manager.",
-                TITLE, JOptionPane.INFORMATION_MESSAGE);
+            title, JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void deleteAccount() {
@@ -400,7 +400,7 @@ public class MovieTheaterClient {
         south.add(cancelButton);
         content.add(south, BorderLayout.SOUTH);
 
-        frame.setTitle(TITLE);
+        frame.setTitle(title);
         frame.setSize(500, 150);
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -416,7 +416,7 @@ public class MovieTheaterClient {
             String[] parts = response.split("\\|");
 
             if (parts[0].equals("EMPTY")) {
-                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, parts[1], title, JOptionPane.INFORMATION_MESSAGE);
             } else if (parts[0].equals("SCHEDULE")) {
                 JFrame scheduleFrame = new JFrame("Movie Schedule");
                 scheduleFrame.setSize(900, 600);
@@ -466,7 +466,7 @@ public class MovieTheaterClient {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -480,7 +480,7 @@ public class MovieTheaterClient {
             String[] parts = response.split("\\|");
 
             if (parts[0].equals("EMPTY")) {
-                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, parts[1], title, JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
 
@@ -534,7 +534,7 @@ public class MovieTheaterClient {
 
                 JPanel buttonPanel = new JPanel();
                 JButton nextButton = new JButton("Next");
-                JButton cancelButton = new JButton("Cancel");
+                JButton cancelJButton = new JButton("Cancel");
 
                 nextButton.addActionListener(e -> {
                     int selectedIndex = -1;
@@ -547,7 +547,7 @@ public class MovieTheaterClient {
 
                     if (selectedIndex == -1) {
                         JOptionPane.showMessageDialog(null, "Please select a movie screening.",
-                                TITLE, JOptionPane.WARNING_MESSAGE);
+                            title, JOptionPane.WARNING_MESSAGE);
                         return;
                     }
 
@@ -563,10 +563,10 @@ public class MovieTheaterClient {
                     showSeatSelectionWithLookup(movieName, date, time, price);
                 });
 
-                cancelButton.addActionListener(e -> selectMovieFrame.dispose());
+                cancelJButton.addActionListener(e -> selectMovieFrame.dispose());
 
                 buttonPanel.add(nextButton);
-                buttonPanel.add(cancelButton);
+                buttonPanel.add(cancelJButton);
                 selectMovieFrame.add(buttonPanel, BorderLayout.SOUTH);
 
                 selectMovieFrame.setLocationRelativeTo(null);
@@ -574,7 +574,7 @@ public class MovieTheaterClient {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -589,7 +589,7 @@ public class MovieTheaterClient {
 
             if (parts[0].equals("ERROR")) {
                 JOptionPane.showMessageDialog(null, "Could not load seating information.",
-                        TITLE, JOptionPane.ERROR_MESSAGE);
+                    title, JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -642,7 +642,7 @@ public class MovieTheaterClient {
                             int confirm = JOptionPane.showConfirmDialog(null,
                                     String.format("Confirm reservation:\nSeat: %s%d\nPrice: $%.2f",
                                             finalRow, finalSeat, price),
-                                    TITLE, JOptionPane.YES_NO_OPTION);
+                                title, JOptionPane.YES_NO_OPTION);
 
                             if (confirm == JOptionPane.YES_OPTION) {
                                 // Show  payment input dialog
@@ -764,11 +764,11 @@ public class MovieTheaterClient {
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Error displaying seats.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -787,16 +787,16 @@ public class MovieTheaterClient {
             String[] parts = response.split("\\|");
 
             if (parts[0].equals("SUCCESS")) {
-                JOptionPane.showMessageDialog(null, parts[1], TITLE,
+                JOptionPane.showMessageDialog(null, parts[1], title,
                         JOptionPane.INFORMATION_MESSAGE);
                 seatFrame.dispose();
             } else {
-                JOptionPane.showMessageDialog(null, parts[1], TITLE,
+                JOptionPane.showMessageDialog(null, parts[1], title,
                         JOptionPane.ERROR_MESSAGE);
             }
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -818,7 +818,7 @@ public class MovieTheaterClient {
 
             if (parts[0].equals("ERROR")) {
                 JOptionPane.showMessageDialog(null, "Could not find movie event.",
-                        TITLE, JOptionPane.ERROR_MESSAGE);
+                    title, JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -827,7 +827,7 @@ public class MovieTheaterClient {
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
@@ -868,7 +868,7 @@ public class MovieTheaterClient {
             System.out.println(parts[0]);
             if (parts[0].equals("EMPTY")) {
                 System.out.println(parts[1]);
-                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, parts[1], title, JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
 
@@ -923,7 +923,7 @@ public class MovieTheaterClient {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -936,7 +936,7 @@ public class MovieTheaterClient {
             String[] parts = response.split("\\|");
 
             if (parts[0].equals("EMPTY")) {
-                JOptionPane.showMessageDialog(null, parts[1], TITLE, JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, parts[1], title, JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
 
@@ -996,13 +996,13 @@ public class MovieTheaterClient {
 
                     if (selectedIndex == -1) {
                         JOptionPane.showMessageDialog(null, "Please select a reservation to cancel.",
-                                TITLE, JOptionPane.WARNING_MESSAGE);
+                            title, JOptionPane.WARNING_MESSAGE);
                         return;
                     }
 
                     int confirm = JOptionPane.showConfirmDialog(null,
                             "Are you sure you want to cancel this reservation?",
-                            TITLE, JOptionPane.YES_NO_OPTION);
+                        title, JOptionPane.YES_NO_OPTION);
 
                     if (confirm == JOptionPane.YES_OPTION) {
                         try {
@@ -1014,15 +1014,15 @@ public class MovieTheaterClient {
 
                             if (cancelParts[0].equals("SUCCESS")) {
                                 JOptionPane.showMessageDialog(null, cancelParts[1],
-                                        TITLE, JOptionPane.INFORMATION_MESSAGE);
+                                    title, JOptionPane.INFORMATION_MESSAGE);
                                 cancelFrame.dispose();
                             } else {
                                 JOptionPane.showMessageDialog(null, cancelParts[0],
-                                        TITLE, JOptionPane.ERROR_MESSAGE);
+                                    title, JOptionPane.ERROR_MESSAGE);
                             }
                         } catch (IOException ex) {
                             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                                    TITLE, JOptionPane.ERROR_MESSAGE);
+                                title, JOptionPane.ERROR_MESSAGE);
                         }
                     }
                 });
@@ -1038,7 +1038,7 @@ public class MovieTheaterClient {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Error communicating with server.",
-                    TITLE, JOptionPane.ERROR_MESSAGE);
+                title, JOptionPane.ERROR_MESSAGE);
         }
     }
 }

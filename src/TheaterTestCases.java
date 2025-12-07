@@ -96,7 +96,8 @@ public class TheaterTestCases {
 
             assertNotNull(loadedHall, "The loaded hall should not be null.");
             assertEquals(2, loadedHall.getTheaterRoomNumber(), "The loaded hall should be Room 2.");
-            assertEquals(400, loadedHall.getTotalSeats(), "The seat count of the loaded Hall 2 should match the saved count.");
+            assertEquals(400, loadedHall.getTotalSeats(), "The seat count of the loaded Hall 2 " +
+                "should match the saved count.");
 
         } catch (CinemaHallNotFoundException e) {
             fail("cinemaHallGet should not throw an exception when the object is present in the file.");

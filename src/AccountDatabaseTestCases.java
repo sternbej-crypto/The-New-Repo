@@ -276,9 +276,9 @@ public class AccountDatabaseTestCases {
         Account a1FromSer = serDatabase.getAccount("user1", "pass1");
         Account a2FromSer = serDatabase.getAccount("user2", "pass2");
 
-        assertTrue (a1FromSer.getUsername().equals(account1.getUsername()));
-        assertTrue (a2FromSer.getPassword().equals(account2.getPassword()));
-        assertFalse (a1FromSer.getUsername().equals(account1.getPassword()));
-        assertFalse (a1FromSer.getUsername().equals(a2FromSer.getUsername()));
+        assertTrue(a1FromSer.getUsername().equals(account1.getUsername()));
+        assertTrue(a2FromSer.getPassword().equals(account2.getPassword()));
+        assertFalse(a1FromSer.getUsername().equals(account1.getPassword()));
+        assertFalse(a1FromSer.getUsername().equals(a2FromSer.getUsername()));
     }
 }
