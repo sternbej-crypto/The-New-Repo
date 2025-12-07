@@ -186,26 +186,30 @@ public class MovieTheaterClient {
     public void run() {
         System.out.println("Welcome to Cinema Hall Reservation");
         boolean running = true;
-
+        showLoginMenu();
         // Main loop - show login or main menu based on login status
-        while (running) {
+        /* while (running) {
             if (currentUser == null) {
                 running = showLoginMenu();
             } else {
                 showMainMenu();
             }
-        }
-
-        JOptionPane.showMessageDialog(null, "Thank you for using Cinema Hall Reservations!",
-                TITLE, JOptionPane.INFORMATION_MESSAGE);
-        try {
-            socket.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+        } */
+        while (true) {
+            if (!running) {
+                JOptionPane.showMessageDialog(null, "Thank you for using Cinema Hall Reservations!",
+                    TITLE, JOptionPane.INFORMATION_MESSAGE);
+                try {
+                    socket.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                break;
+            }
         }
     }
 
-    private boolean showLoginMenu() {
+    private void showLoginMenu() {
         Object[] options = {"Login", "Create Account", "Exit"};
         int choice = -1;
         do {
@@ -219,7 +223,7 @@ public class MovieTheaterClient {
                     login();
                     break;
                 case 2:
-                    return false;
+                    return;
             }
 
             synchronized (gatekeeper) {
@@ -230,7 +234,7 @@ public class MovieTheaterClient {
                 }
             }
         } while (choice != -1 && currentUser == null);
-        return true;
+        showMainMenu();
     }
 
     private void showMainMenu() {
@@ -280,7 +284,9 @@ public class MovieTheaterClient {
             mainMenuFrame.dispose();
         });
         btnLogout.addActionListener(e -> {
+            keepGoing = false;
             mainMenuFrame.dispose();
+            mainMenuFrame = null;
             logout();
         });
 
@@ -364,9 +370,9 @@ public class MovieTheaterClient {
         currentUser = null;
         username = "";
         password = "";
+        keepGoing = false;
         JOptionPane.showMessageDialog(null, "Logged out successfully. Thank you for using Movie Reservation Manager.",
                 TITLE, JOptionPane.INFORMATION_MESSAGE);
-        keepGoing = false;
     }
 
     private void deleteAccount() {
