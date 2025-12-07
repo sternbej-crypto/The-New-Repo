@@ -35,7 +35,7 @@ In order to access admin menu:
 You can test the functionality by adding CinemaHalls and events via the admin menu, and then booking seats on the client side.
 ___
 ## Submission Details
-Submitted on December 7, 2025 by **[TODO]**  
+Submitted on December 7, 2025 by Jade Driscoll  
 **Authors:**  
 Juwon Adeyiolu  
 Jade Driscoll  
